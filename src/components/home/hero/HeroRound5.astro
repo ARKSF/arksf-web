@@ -1,0 +1,235 @@
+---
+// Round 5 (17–18): heroes after current web trends.
+//   17 Stories    an inset, rounded full-screen photo card that plays like Instagram stories:
+//                 four slides (fyzio, tréninky, skupinové lekce, tým), progress bars you can click,
+//                 slow zoom on the active photo; headline and buttons bottom left.
+//   18 Editorial  an oversized headline across the page, text and buttons on one line below,
+//                 and an endless, slowly moving strip of photos with // captions under each.
+// prefers-reduced-motion: stories do not auto-advance, the strip stands still (scrollable).
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Button from '../../Button.astro';
+import Icon from '../../Icon.astro';
+import { home, site, photos } from '../../../lib/content';
+
+interface Props { offset: number; chosen: number; }
+const { offset, chosen } = Astro.props;
+const tools = import.meta.env.PUBLIC_DESIGN_TOOLS === '1';
+const COUNT = 2;
+const all_ = Array.from({ length: COUNT }, (_, i) => i + 1);
+const variants = tools ? all_ : all_.filter((v) => offset + v === chosen);
+
+const pics = import.meta.glob<{ default: ImageMetadata }>('../../../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
+const pic = (f: string) => {
+  const hit = pics[`../../../assets/photos/${f}`];
+  if (!hit) throw new Error(`Hero photo "${f}" not found in src/assets/photos/`);
+  return hit.default;
+};
+const hv = photos.heroVariants.r5;
+const { hero } = home;
+---
+{variants.map((v) => (
+<section class:list={['hero', `hero--v${v}`]} data-hero={offset + v} hidden={tools && offset + v !== chosen ? true : undefined}>
+
+    {v === 1 && (
+        <div class="h17-card" data-stories>
+            {hv.stories.map((s, i) => (
+                <Image src={pic(s.file)} alt="" class:list={['h17-slide', i === 0 && 'is-on']} style={`object-position: ${s.position};`}
+                    widths={[960, 1440, 1920, 2560]} sizes="100vw" quality={86} loading={i === 0 ? 'eager' : 'lazy'} />
+            ))}
+            <span class="h17-shade" aria-hidden="true"></span>
+            <nav class="h17-bars" aria-label="Co u nás děláme">
+                {hv.stories.map((s, i) => (
+                    <a href={s.href} class:list={['h17-bar', i === 0 && 'is-on']} data-story={i}>
+                        <span class="h17-track"><span class="h17-fill"></span></span>
+                        <span class="h17-label">{s.label}</span>
+                    </a>
+                ))}
+            </nav>
+            <div class="h17-content">
+                <span class="section-label h17-kicker">// {site.district}</span>
+                <h1>{hero.titleBefore}{' '}<span class="highlight">{hero.titleHighlight}</span>{' '}{hero.titleAfter}</h1>
+                <p class="h17-text">{hero.text}</p>
+                <div class="h17-actions">
+                    <Button href={hero.cta.href} variant="accent" size="lg">{hero.cta.label} <Icon name="arrow-right" strokeWidth="2.5" /></Button>
+                    <a href={hero.secondary.href} class="h17-secondary">{hero.secondary.text}{' '}<strong>{hero.secondary.label} →</strong></a>
+                </div>
+            </div>
+        </div>
+    )}
+
+    {v === 2 && (
+        <>
+            <div class="container h18-top">
+                <span class="section-label">// {site.district}</span>
+                <h1>{hero.titleBefore}{' '}<span class="highlight">{hero.titleHighlight}</span>{' '}{hero.titleAfter}</h1>
+                <div class="h18-row">
+                    <p class="h18-text">{hero.text}</p>
+                    <div class="h18-actions">
+                        <a href={hero.secondary.href} class="h18-secondary">{hero.secondary.text}{' '}<strong>{hero.secondary.label} →</strong></a>
+                        <Button href={hero.cta.href} variant="primary" size="lg">{hero.cta.label} <Icon name="arrow-right" strokeWidth="2.5" /></Button>
+                    </div>
+                </div>
+            </div>
+            <div class="h18-strip" data-strip>
+                <ul class="h18-track">
+                    {[0, 1].map((copy) => hv.strip.map((s, i) => (
+                        <li class={`h18-item h18-item--${(i % 3) + 1}`} aria-hidden={copy === 1 ? 'true' : undefined}>
+                            <span class="h18-photo"><Image src={pic(s.file)} alt={copy === 0 ? s.label : ''} widths={[400, 600, 800]} sizes="320px" quality={84} loading={i < 4 && copy === 0 ? 'eager' : 'lazy'} /></span>
+                            <span class="h18-caption">// {s.label}</span>
+                        </li>
+                    )))}
+                </ul>
+            </div>
+        </>
+    )}
+</section>
+))}
+
+<script>
+    // Stories: advance every 6 s, click a bar to jump; paused while the tab is hidden.
+    document.querySelectorAll('[data-stories]').forEach((card) => {
+        const slides = [...card.querySelectorAll('.h17-slide')];
+        const bars = [...card.querySelectorAll('.h17-bar')];
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let current = 0;
+        let timer;
+        const go = (n) => {
+            current = (n + slides.length) % slides.length;
+            slides.forEach((s, i) => { s.classList.toggle('is-on', i === current); if (i === current) s.loading = 'eager'; });
+            bars.forEach((b, i) => {
+                b.classList.toggle('is-on', i === current);
+                b.classList.toggle('is-done', i < current);
+                const fill = b.querySelector('.h17-fill');
+                fill.style.animation = 'none'; void fill.offsetWidth; fill.style.animation = '';
+            });
+            clearTimeout(timer);
+            if (!still) timer = setTimeout(() => { if (!document.hidden) go(current + 1); else go(current); }, 6000);
+        };
+        bars.forEach((b, i) => b.addEventListener('click', (e) => { e.preventDefault(); go(i); }));
+        card.classList.toggle('is-still', still);
+        go(0);
+    });
+</script>
+
+<style>
+    .hero { position: relative; overflow: hidden; background: var(--color-surface-alt); }
+    .hero[hidden] { display: none; }
+    .hero h1 .highlight {
+        background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* ── 17 Stories ── */
+    .hero--v1 { padding: calc(var(--header-height) + var(--space-12)) var(--space-12) var(--space-12); }
+    .h17-card {
+        position: relative;
+        height: calc(100vh - var(--header-height) - var(--space-24));
+        min-height: 560px;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        background: var(--color-surface-inverse);
+        isolation: isolate;
+    }
+    .h17-card :global(.h17-slide) {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity var(--duration-reveal) var(--ease-standard);
+    }
+    .h17-card :global(.h17-slide.is-on) { opacity: 1; animation: h17Zoom 7s linear both; } /* lint-allow: slow zoom spans one story */
+    @keyframes h17Zoom { from { scale: 1.08; } to { scale: 1; } }
+    .h17-shade {
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(90deg, var(--color-scrim-90) 0%, var(--color-scrim-45) 40%, var(--color-scrim-0) 65%),
+            linear-gradient(0deg, var(--color-scrim-90) 0%, var(--color-scrim-0) 45%),
+            linear-gradient(180deg, var(--color-scrim-45) 0%, var(--color-scrim-0) 22%);
+    }
+    .h17-bars {
+        position: absolute;
+        top: var(--space-24);
+        left: var(--space-32);
+        right: var(--space-32);
+        z-index: var(--z-raised);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-12);
+    }
+    .h17-bar { display: flex; flex-direction: column; gap: var(--space-8); color: var(--color-text-inverse-muted); font-family: var(--font-heading); font-weight: var(--fw-semibold); font-size: var(--text-sm); }
+    .h17-bar.is-on, .h17-bar:hover { color: var(--color-text-inverse); }
+    .h17-bar:focus-visible { outline: none; }
+    .h17-bar:focus-visible .h17-track { box-shadow: var(--focus-ring); }
+    .h17-track { height: 3px; border-radius: var(--radius-pill); background: var(--color-border-inverse-strong); overflow: hidden; }
+    .h17-fill { display: block; height: 100%; width: 0; background: var(--color-text-inverse); }
+    .h17-bar.is-done .h17-fill { width: 100%; }
+    .h17-bar.is-on .h17-fill { animation: h17Fill 6s linear both; } /* lint-allow: one story */
+    .is-still .h17-bar.is-on .h17-fill { animation: none; width: 100%; }
+    @keyframes h17Fill { from { width: 0; } to { width: 100%; } }
+    .h17-content {
+        position: absolute;
+        left: var(--space-48);
+        bottom: var(--space-48);
+        z-index: var(--z-raised);
+        max-width: 720px;
+        color: var(--color-text-inverse);
+    }
+    .h17-kicker { color: var(--color-text-inverse-strong); margin-bottom: var(--space-16); }
+    .h17-content h1 { font-size: var(--text-display-sm); line-height: var(--leading-none); letter-spacing: var(--tracking-tight); margin-bottom: var(--space-20); }
+    .h17-text { color: var(--color-text-inverse-strong); font-size: var(--text-lg); max-width: 520px; margin-bottom: var(--space-32); }
+    .h17-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16) var(--space-24); }
+    .h17-secondary { font-size: var(--text-sm); color: var(--color-text-inverse-muted); }
+    .h17-secondary strong { color: var(--color-text-inverse); }
+    .h17-secondary:hover strong { text-decoration: underline; }
+
+    /* ── 18 Editorial ── */
+    .hero--v2 { padding: calc(var(--header-height) + var(--space-48)) 0 var(--space-64); }
+    .h18-top h1 { font-size: var(--text-display-sm); line-height: var(--leading-none); letter-spacing: var(--tracking-tight); margin: var(--space-16) 0 var(--space-32); max-width: 18ch; }
+    .h18-row { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-32); padding-top: var(--space-24); border-top: 1px solid var(--color-border); }
+    .h18-text { color: var(--color-text-muted); font-size: var(--text-lg); max-width: 520px; }
+    .h18-actions { display: flex; align-items: center; gap: var(--space-24); flex-shrink: 0; }
+    .h18-secondary { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .h18-secondary strong { color: var(--color-brand); }
+    .h18-secondary:hover strong { text-decoration: underline; }
+    .h18-strip { margin-top: var(--space-48); overflow: hidden; }
+    .h18-track { list-style: none; display: flex; gap: var(--space-16); width: max-content; animation: h18Move 60s linear infinite; } /* lint-allow: slow gallery drift */
+    .h18-strip:hover .h18-track { animation-play-state: paused; }
+    @keyframes h18Move { from { transform: translateX(0); } to { transform: translateX(calc(-50% - var(--space-8))); } }
+    .h18-item { display: flex; flex-direction: column; gap: var(--space-12); }
+    .h18-photo { display: block; height: 300px; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-brand-subtle); }
+    .h18-item--1 .h18-photo { width: 260px; }
+    .h18-item--2 .h18-photo { width: 420px; }
+    .h18-item--3 .h18-photo { width: 320px; }
+    .h18-photo :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--duration-reveal) var(--ease-standard); }
+    .h18-item:hover .h18-photo :global(img) { transform: scale(1.04); }
+    .h18-caption { font-family: var(--font-heading); font-weight: var(--fw-semibold); font-size: var(--text-sm); color: var(--color-brand); }
+
+    @media (prefers-reduced-motion: reduce) {
+        .h17-card :global(.h17-slide.is-on) { animation: none; }
+        .h18-track { animation: none; }
+        .h18-strip { overflow-x: auto; }
+    }
+
+    @media (max-width: 900px) {
+        .hero--v1 { padding: calc(var(--header-height) + var(--space-8)) var(--space-8) var(--space-8); }
+        .h17-card { height: calc(100svh - var(--header-height) - var(--space-16)); min-height: 520px; }
+        .h17-bars { left: var(--space-16); right: var(--space-16); top: var(--space-16); gap: var(--space-8); }
+        .h17-label { display: none; }
+        .h17-content { left: var(--space-20); right: var(--space-20); bottom: var(--space-24); }
+        .h17-text { font-size: var(--text-base); margin-bottom: var(--space-24); }
+        .hero--v2 { padding-top: calc(var(--header-height) + var(--space-40)); }
+        .h18-row { flex-direction: column; align-items: flex-start; }
+        .h18-actions { flex-direction: column-reverse; align-items: flex-start; gap: var(--space-16); }
+        .h18-photo { height: 240px; }
+        .h18-item--1 .h18-photo { width: 180px; }
+        .h18-item--2 .h18-photo { width: 300px; }
+        .h18-item--3 .h18-photo { width: 220px; }
+        .h18-strip { margin-top: var(--space-40); }
+    }
+</style>

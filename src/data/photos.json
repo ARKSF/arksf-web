@@ -79,6 +79,64 @@
           }
         ]
       ]
+    },
+    "r5": {
+      "stories": [
+        {
+          "file": "fyzio-lehatko.jpg",
+          "position": "40% 45%",
+          "label": "Fyzio 1:1",
+          "href": "spoluprace.html#konzultace"
+        },
+        {
+          "file": "individualni-trenink.jpg",
+          "position": "50% 42%",
+          "label": "Individuální tréninky",
+          "href": "spoluprace.html#treninky"
+        },
+        {
+          "file": "skupinova-lekce.jpg",
+          "position": "50% 40%",
+          "label": "Skupinové lekce",
+          "href": "spoluprace.html#skupinove"
+        },
+        {
+          "file": "kontakt-tym.jpg",
+          "position": "50% 35%",
+          "label": "Náš tým",
+          "href": "o-nas.html#tym"
+        }
+      ],
+      "strip": [
+        {
+          "file": "akce-trx-cely.jpg",
+          "label": "Trénink se seniorem"
+        },
+        {
+          "file": "skupinova-lekce.jpg",
+          "label": "Skupinové lekce"
+        },
+        {
+          "file": "fyzio-lehatko.jpg",
+          "label": "Fyzio 1:1"
+        },
+        {
+          "file": "akce-vypad.jpg",
+          "label": "Síla"
+        },
+        {
+          "file": "kontakt-tym.jpg",
+          "label": "Náš tým"
+        },
+        {
+          "file": "individualni-trenink.jpg",
+          "label": "Individuální tréninky"
+        },
+        {
+          "file": "prostor-gym.jpg",
+          "label": "Náš prostor"
+        }
+      ]
     }
   }
 }
