@@ -64,8 +64,6 @@ const { services } = home;
         overflow: clip;
         background: var(--color-surface-inverse);
         color: var(--color-text-inverse);
-        border-top-left-radius: var(--radius-xl);
-        border-top-right-radius: var(--radius-xl);
         padding: var(--space-section) 0;
         box-shadow: var(--shadow-xl);
     }
@@ -97,21 +95,20 @@ const { services } = home;
     .services-head p { color: var(--color-text-inverse-muted); font-size: var(--text-lg); }
 
     /* Stacking cards */
-    .stack { list-style: none; max-width: 920px; margin: 0 auto; }
+    .stack { list-style: none; max-width: 720px; margin: 0 auto; }
     .stack-card {
         --covered: 0;
         position: sticky;
         top: calc(var(--header-height) + var(--space-40) + var(--i) * var(--space-24));
         display: grid;
         grid-template-columns: auto 1fr;
-        gap: var(--space-48);
+        gap: var(--space-32);
         align-items: start;
-        min-height: 300px;
-        padding: var(--space-48);
+        padding: var(--space-32) var(--space-40);
         margin-bottom: 28vh;
         background: var(--color-surface);
         color: var(--color-text);
-        border-radius: var(--radius-xl);
+        border-radius: var(--radius-lg);
         box-shadow: var(--shadow-xl);
         transform-origin: center top;
         transform: scale(calc(1 - var(--covered) * 0.06));
@@ -121,7 +118,7 @@ const { services } = home;
     .stack-num {
         font-family: var(--font-heading);
         font-weight: var(--fw-bold);
-        font-size: var(--text-display);
+        font-size: var(--text-4xl);
         line-height: var(--leading-none);
         letter-spacing: var(--tracking-tight);
         background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-accent) 100%);
@@ -130,18 +127,18 @@ const { services } = home;
         background-clip: text;
     }
     .stack-icon {
-        width: 56px; height: 56px;
+        width: 40px; height: 40px;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: var(--space-20);
+        margin-bottom: var(--space-12);
         border-radius: var(--radius-md);
         background: var(--color-brand-subtle);
         color: var(--color-brand);
     }
-    .stack-icon :global(svg) { width: 28px; height: 28px; }
-    .stack-body h3 { font-size: var(--text-2xl); margin-bottom: var(--space-12); }
-    .stack-body p { font-size: var(--text-lg); color: var(--color-text-muted); line-height: var(--leading-relaxed); max-width: 560px; }
+    .stack-icon :global(svg) { width: 20px; height: 20px; }
+    .stack-body h3 { font-size: var(--text-xl); margin-bottom: var(--space-8); }
+    .stack-body p { font-size: var(--text-base); color: var(--color-text-muted); line-height: var(--leading-relaxed); max-width: 520px; }
 
     @media (max-width: 768px) {
         .services { padding: var(--space-section-mobile) 0; }
@@ -154,9 +151,9 @@ const { services } = home;
             top: calc(var(--header-height) + var(--space-16) + var(--i) * var(--space-16));
             margin-bottom: 20vh;
         }
-        .stack-num { font-size: var(--text-3xl); }
+        .stack-num { font-size: var(--text-2xl); }
         .stack-icon { display: none; }
-        .stack-body h3 { font-size: var(--text-xl); }
-        .stack-body p { font-size: var(--text-base); }
+        .stack-body h3 { font-size: var(--text-lg); }
+        .stack-body p { font-size: var(--text-sm); }
     }
 </style>
