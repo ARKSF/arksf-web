@@ -19,8 +19,12 @@ import CtaBand from '../components/CtaBand.astro';
 >
     <Navbar />
     <main>
-        <HomeHero />
-        <Services />
+        <!-- The hero stays in place while "Jak vám můžeme pomoci" slides up over it.
+             The wrapper ends after that section, so the hero never shows behind later ones. -->
+        <div class="hero-pair">
+            <div class="hero-stick" data-hero-stick><HomeHero /></div>
+            <Services />
+        </div>
         <ServicePaths />
         <About more />
         <Reviews />
@@ -31,3 +35,20 @@ import CtaBand from '../components/CtaBand.astro';
     </main>
     <Footer />
 </Base>
+
+<script>
+    // Pin the hero so the next section slides over it. A hero taller than the screen is pinned
+    // by its bottom edge (negative top), so all of it is seen before it gets covered.
+    const stick = document.querySelector('[data-hero-stick]');
+    if (stick) {
+        const fit = () => { stick.style.top = Math.min(0, window.innerHeight - stick.offsetHeight) + 'px'; };
+        fit();
+        window.addEventListener('resize', fit);
+        new ResizeObserver(fit).observe(stick);
+    }
+</script>
+
+<style>
+    .hero-pair { position: relative; }
+    .hero-stick { position: sticky; top: 0; z-index: var(--z-base); }
+</style>

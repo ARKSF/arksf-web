@@ -1,78 +1,162 @@
 ---
-import SectionHeader from '../SectionHeader.astro';
+// "Jak vám můžeme pomoci" on the home page. The section slides up over the pinned hero (see index.astro)
+// on a slowly moving gradient of the brand colours. Its three points are cards that stack while you
+// scroll: each one stops under the header and the next slides over it; the covered card steps back.
+// prefers-reduced-motion: the gradient stands still and the cards do not step back.
 import Icon from '../Icon.astro';
 import { home } from '../../lib/content';
 const { services } = home;
 ---
-<section class="services section" id="sluzby">
-    <div class="container">
-        <SectionHeader label={services.label} title={services.title} subtitle={services.subtitle} />
+<section class="services" id="sluzby">
+    <span class="services-glow services-glow--a" aria-hidden="true"></span>
+    <span class="services-glow services-glow--b" aria-hidden="true"></span>
+    <div class="container services-inner">
+        <header class="services-head">
+            <span class="section-label">{services.label}</span>
+            <h2 class="section-title">{services.title}</h2>
+            <p>{services.subtitle}</p>
+        </header>
 
-        <div class="services-grid">
+        <ol class="stack" data-stack>
             {services.items.map((item, i) => (
-                <div class={`service-card reveal delay-${i + 1}`}>
-                    <div class="service-icon">
-                        <Icon name={item.icon as any} />
+                <li class="stack-card" style={`--i: ${i};`}>
+                    <span class="stack-num" aria-hidden="true">0{i + 1}</span>
+                    <div class="stack-body">
+                        <span class="stack-icon"><Icon name={item.icon as any} /></span>
+                        <h3>{item.title}</h3>
+                        <p>{item.text}</p>
                     </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                </div>
+                </li>
             ))}
-        </div>
+        </ol>
     </div>
 </section>
 
+<script>
+    // As the next card slides over, the covered one steps back a little (scale and dim).
+    const stack = document.querySelector('[data-stack]');
+    if (stack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const cards = [...stack.querySelectorAll('.stack-card')];
+        let ticking = false;
+        const update = () => {
+            ticking = false;
+            cards.forEach((card, i) => {
+                const next = cards[i + 1];
+                if (!next) return;
+                const pinned = parseFloat(getComputedStyle(card).top);
+                const gap = next.getBoundingClientRect().top - pinned;
+                const h = card.offsetHeight;
+                const p = Math.min(1, Math.max(0, 1 - gap / h));
+                card.style.setProperty('--covered', p.toFixed(3));
+            });
+        };
+        const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+    }
+</script>
+
 <style>
-    .services { background: var(--color-surface); }
-    .services-grid {
+    .services {
+        position: relative;
+        z-index: var(--z-raised);
+        overflow: clip;
+        background: var(--color-surface-inverse);
+        color: var(--color-text-inverse);
+        border-top-left-radius: var(--radius-xl);
+        border-top-right-radius: var(--radius-xl);
+        padding: var(--space-section) 0;
+        box-shadow: var(--shadow-xl);
+    }
+
+    /* Moving brand gradient: two large soft lights drifting over the dark base */
+    .services-glow {
+        position: absolute;
+        width: 70vw;
+        height: 70vw;
+        max-width: 1100px;
+        max-height: 1100px;
+        border-radius: var(--radius-round);
+        pointer-events: none;
+        opacity: 0.55;
+    }
+    .services-glow--a { top: -20%; left: -15%; background: radial-gradient(circle, var(--color-brand) 0%, transparent 62%); }
+    .services-glow--b { bottom: -25%; right: -20%; background: radial-gradient(circle, var(--color-accent) 0%, transparent 60%); opacity: 0.4; }
+    @media (prefers-reduced-motion: no-preference) {
+        .services-glow--a { animation: glowA 22s ease-in-out infinite alternate; } /* lint-allow: slow ambient drift */
+        .services-glow--b { animation: glowB 26s ease-in-out infinite alternate; } /* lint-allow: slow ambient drift */
+    }
+    @keyframes glowA { from { transform: translate(0, 0) scale(1); } to { transform: translate(35vw, 40vh) scale(1.15); } }
+    @keyframes glowB { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(-40vw, -50vh) scale(0.9); } }
+
+    .services-inner { position: relative; z-index: var(--z-raised); }
+    .services-head { text-align: center; max-width: 640px; margin: 0 auto var(--space-64); }
+    .services-head .section-label { color: var(--color-accent); }
+    .services-head .section-title { color: var(--color-text-inverse); }
+    .services-head p { color: var(--color-text-inverse-muted); font-size: var(--text-lg); }
+
+    /* Stacking cards */
+    .stack { list-style: none; max-width: 920px; margin: 0 auto; }
+    .stack-card {
+        --covered: 0;
+        position: sticky;
+        top: calc(var(--header-height) + var(--space-40) + var(--i) * var(--space-24));
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: var(--space-24);
+        grid-template-columns: auto 1fr;
+        gap: var(--space-48);
+        align-items: start;
+        min-height: 300px;
+        padding: var(--space-48);
+        margin-bottom: 28vh;
+        background: var(--color-surface);
+        color: var(--color-text);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-xl);
+        transform-origin: center top;
+        transform: scale(calc(1 - var(--covered) * 0.06));
+        filter: brightness(calc(1 - var(--covered) * 0.25));
     }
-    .service-card {
-        background: var(--color-surface-alt);
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-lg);
-        padding: var(--space-32);
-        transition: all var(--duration-slow) var(--ease-standard);
+    .stack-card:last-child { margin-bottom: 0; }
+    .stack-num {
+        font-family: var(--font-heading);
+        font-weight: var(--fw-bold);
+        font-size: var(--text-display);
+        line-height: var(--leading-none);
+        letter-spacing: var(--tracking-tight);
+        background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
     }
-    .service-card:hover {
-        transform: translateY(-8px);
-        box-shadow: var(--shadow-lg);
-        border-color: var(--color-brand);
-    }
-    .service-icon {
-        width: 48px; height: 48px;
-        background: var(--color-brand-subtle);
-        border-radius: var(--radius-sm);
+    .stack-icon {
+        width: 56px; height: 56px;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: var(--space-16);
-        transition: all var(--duration-base) var(--ease-standard);
-    }
-    .service-card:hover .service-icon {
-        background: var(--color-brand);
-        transform: scale(1.1);
-    }
-    .service-icon svg {
-        width: 24px; height: 24px;
+        margin-bottom: var(--space-20);
+        border-radius: var(--radius-md);
+        background: var(--color-brand-subtle);
         color: var(--color-brand);
-        transition: color var(--duration-base) var(--ease-standard);
     }
-    .service-card:hover .service-icon svg { color: var(--color-text-inverse); }
-    .service-card h3 {
-        font-size: var(--text-lg);
-        margin-bottom: var(--space-8);
-        transition: color var(--duration-base) var(--ease-standard);
-    }
-    .service-card:hover h3 { color: var(--color-brand); }
-    .service-card p { color: var(--color-text-muted); font-size: var(--text-base); }
+    .stack-icon :global(svg) { width: 28px; height: 28px; }
+    .stack-body h3 { font-size: var(--text-2xl); margin-bottom: var(--space-12); }
+    .stack-body p { font-size: var(--text-lg); color: var(--color-text-muted); line-height: var(--leading-relaxed); max-width: 560px; }
 
-    @media (max-width: 900px) {
-        .services-grid { grid-template-columns: 1fr 1fr; }
-    }
     @media (max-width: 768px) {
-        .services-grid { grid-template-columns: 1fr; }
+        .services { padding: var(--space-section-mobile) 0; }
+        .services-head { margin-bottom: var(--space-40); }
+        .stack-card {
+            grid-template-columns: 1fr;
+            gap: var(--space-16);
+            min-height: 0;
+            padding: var(--space-card-mobile);
+            top: calc(var(--header-height) + var(--space-16) + var(--i) * var(--space-16));
+            margin-bottom: 20vh;
+        }
+        .stack-num { font-size: var(--text-3xl); }
+        .stack-icon { display: none; }
+        .stack-body h3 { font-size: var(--text-xl); }
+        .stack-body p { font-size: var(--text-base); }
     }
 </style>
