@@ -108,7 +108,7 @@ const { services } = home;
     .stack::after { content: ''; display: block; height: 40vh; margin-top: calc(-1 * var(--travel)); }
     .stack-card {
         position: sticky;
-        top: calc(var(--header-height) + var(--space-40) + var(--i) * (var(--card-h) + var(--card-gap)));
+        top: calc(var(--header-height) + var(--space-96) + var(--i) * (var(--card-h) + var(--card-gap)));
         height: var(--card-h);
         /* Reserve room for the cards below this one, so all three release at the same moment */
         margin-bottom: calc((2 - var(--i)) * (var(--card-h) + var(--card-gap)));
@@ -157,7 +157,7 @@ const { services } = home;
             gap: var(--space-4);
             align-content: center;
             padding: 0 var(--space-20);
-            top: calc(var(--header-height) + var(--space-16) + var(--i) * (var(--card-h) + var(--card-gap)));
+            top: calc(var(--header-height) + var(--space-40) + var(--i) * (var(--card-h) + var(--card-gap)));
         }
         .stack-num { font-size: var(--text-lg); }
         .stack-icon { display: none; }
