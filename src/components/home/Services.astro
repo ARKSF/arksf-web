@@ -1,9 +1,9 @@
 ---
 // "Jak vám můžeme pomoci" on the home page. The section slides up over the pinned hero (see index.astro)
 // on a living mesh gradient of the brand colours: soft violet, coral and lavender lights that drift,
-// swell and blend over the dark base, with a fine grain on top. The mesh stays in view while the cards scroll. Its three points are cards that stack while you
-// scroll: each one stops under the header and the next slides over it; the covered card steps back.
-// prefers-reduced-motion: the gradient stands still and the cards do not step back.
+// swell and blend over the dark base, with a fine grain on top; the mesh stays in view while scrolling.
+// Its three points are cards that line up while you scroll: each stops just below the one before,
+// until all three sit in a list, then they leave together. prefers-reduced-motion: the gradient is still.
 import Icon from '../Icon.astro';
 import { home } from '../../lib/content';
 const { services } = home;
@@ -28,8 +28,7 @@ const { services } = home;
                 <li class="stack-card" style={`--i: ${i};`}>
                     <span class="stack-num" aria-hidden="true">0{i + 1}</span>
                     <div class="stack-body">
-                        <span class="stack-icon"><Icon name={item.icon as any} /></span>
-                        <h3>{item.title}</h3>
+                        <h3><span class="stack-icon"><Icon name={item.icon as any} /></span>{item.title}</h3>
                         <p>{item.text}</p>
                     </div>
                 </li>
@@ -38,30 +37,6 @@ const { services } = home;
     </div>
 </section>
 
-<script>
-    // As the next card slides over, the covered one steps back a little (scale and dim).
-    const stack = document.querySelector('[data-stack]');
-    if (stack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const cards = [...stack.querySelectorAll('.stack-card')];
-        let ticking = false;
-        const update = () => {
-            ticking = false;
-            cards.forEach((card, i) => {
-                const next = cards[i + 1];
-                if (!next) return;
-                const pinned = parseFloat(getComputedStyle(card).top);
-                const gap = next.getBoundingClientRect().top - pinned;
-                const h = card.offsetHeight;
-                const p = Math.min(1, Math.max(0, 1 - gap / h));
-                card.style.setProperty('--covered', p.toFixed(3));
-            });
-        };
-        const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
-        update();
-    }
-</script>
 
 <style>
     .services {
@@ -122,25 +97,22 @@ const { services } = home;
     .services-head .section-title { color: var(--color-text-inverse); }
     .services-head p { color: var(--color-text-inverse-muted); font-size: var(--text-lg); }
 
-    /* Stacking cards */
-    .stack { list-style: none; max-width: 720px; margin: 0 auto; }
+    /* Cards that line up: each sticks one card-height lower than the one before */
+    .stack { list-style: none; max-width: 720px; margin: 0 auto; --card-h: 132px; --card-gap: var(--space-12); }
     .stack-card {
-        --covered: 0;
         position: sticky;
-        top: calc(var(--header-height) + var(--space-40) + var(--i) * var(--space-24));
+        top: calc(var(--header-height) + var(--space-40) + var(--i) * (var(--card-h) + var(--card-gap)));
+        height: var(--card-h);
         display: grid;
-        grid-template-columns: auto 1fr;
-        gap: var(--space-32);
-        align-items: start;
-        padding: var(--space-32) var(--space-40);
-        margin-bottom: 28vh;
+        grid-template-columns: 72px 1fr;
+        gap: var(--space-24);
+        align-items: center;
+        padding: 0 var(--space-32);
+        margin-bottom: 30vh;
         background: var(--color-surface);
         color: var(--color-text);
         border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-xl);
-        transform-origin: center top;
-        transform: scale(calc(1 - var(--covered) * 0.06));
-        filter: brightness(calc(1 - var(--covered) * 0.25));
+        box-shadow: var(--shadow-lg);
     }
     .stack-card:last-child { margin-bottom: 0; }
     .stack-num {
@@ -155,31 +127,33 @@ const { services } = home;
         background-clip: text;
     }
     .stack-icon {
-        width: 40px; height: 40px;
-        display: flex;
+        width: 32px; height: 32px;
+        display: inline-flex;
+        vertical-align: middle;
         align-items: center;
         justify-content: center;
-        margin-bottom: var(--space-12);
+        margin-right: var(--space-12);
         border-radius: var(--radius-md);
         background: var(--color-brand-subtle);
         color: var(--color-brand);
     }
-    .stack-icon :global(svg) { width: 20px; height: 20px; }
-    .stack-body h3 { font-size: var(--text-xl); margin-bottom: var(--space-8); }
+    .stack-icon :global(svg) { width: 18px; height: 18px; }
+    .stack-body h3 { font-size: var(--text-xl); margin-bottom: var(--space-8); display: flex; align-items: center; }
     .stack-body p { font-size: var(--text-base); color: var(--color-text-muted); line-height: var(--leading-relaxed); max-width: 520px; }
 
     @media (max-width: 768px) {
         .services-inner { padding: var(--space-section-mobile) var(--space-16); }
         .services-head { margin-bottom: var(--space-40); }
+        .stack { --card-h: 150px; --card-gap: var(--space-8); }
         .stack-card {
             grid-template-columns: 1fr;
-            gap: var(--space-16);
-            min-height: 0;
-            padding: var(--space-card-mobile);
-            top: calc(var(--header-height) + var(--space-16) + var(--i) * var(--space-16));
-            margin-bottom: 20vh;
+            gap: var(--space-4);
+            align-content: center;
+            padding: 0 var(--space-20);
+            top: calc(var(--header-height) + var(--space-16) + var(--i) * (var(--card-h) + var(--card-gap)));
+            margin-bottom: 22vh;
         }
-        .stack-num { font-size: var(--text-2xl); }
+        .stack-num { font-size: var(--text-lg); }
         .stack-icon { display: none; }
         .stack-body h3 { font-size: var(--text-lg); }
         .stack-body p { font-size: var(--text-sm); }
