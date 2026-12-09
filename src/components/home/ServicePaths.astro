@@ -1,13 +1,11 @@
 ---
 // Home: the three ways to work with ARK as tall photos cut on the "//" slant, text below each photo.
 // The cut is a fixed pixel offset (--slant), so the gaps stay parallel when a hovered panel widens.
-// On phones the panels stack.
+// The whole card is the link (no separate buttons). On phones the panels stack.
 // Each panel links to its part of the Spolupráce page. Photos from src/data/photos.json.
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import SectionHeader from '../SectionHeader.astro';
-import Button from '../Button.astro';
-import Icon from '../Icon.astro';
 import { home, photos } from '../../lib/content';
 
 const { paths } = home;
@@ -30,13 +28,9 @@ const fileFor: Record<string, string> = { konzultace: photos.konzultace, trenink
                         <span class="panel-num">0{i + 1} //</span>
                         <span class="panel-title">{item.title}</span>
                         <span class="panel-text">{item.text}</span>
-                        <span class="panel-more">{paths.more} <Icon name="arrow-right" strokeWidth="2.5" /></span>
                     </span>
                 </a>
             ))}
-        </div>
-        <div class="paths-more">
-            <Button href="spoluprace.html" variant="secondary">{paths.action} <Icon name="arrow-right" strokeWidth="2.5" /></Button>
         </div>
     </div>
 </section>
@@ -85,12 +79,8 @@ const fileFor: Record<string, string> = { konzultace: photos.konzultace, trenink
     .panel-num { font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--text-sm); color: var(--color-brand); letter-spacing: var(--tracking-label); }
     .panel-title { font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--text-xl); line-height: var(--leading-snug); transition: color var(--duration-base) var(--ease-standard); }
     .panel-text { color: var(--color-text-muted); }
-    .panel-more { display: inline-flex; align-items: center; gap: var(--space-8); margin-top: var(--space-4); font-family: var(--font-heading); font-weight: var(--fw-semibold); color: var(--color-brand); }
-    .panel-more :global(svg) { width: 18px; height: 18px; transition: transform var(--duration-base) var(--ease-standard); }
     .panel:hover .panel-title, .panel:focus-visible .panel-title { color: var(--color-brand); }
-    .panel:hover .panel-more :global(svg), .panel:focus-visible .panel-more :global(svg) { transform: translateX(4px); }
     .panel:focus-visible .panel-photo { box-shadow: var(--focus-ring); }
-    .paths-more { display: flex; justify-content: center; margin-top: var(--space-48); }
 
     @media (max-width: 900px) {
         .panels { flex-direction: column; gap: var(--space-40); }
