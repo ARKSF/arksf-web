@@ -98,23 +98,30 @@ const { services } = home;
     .services-head p { color: var(--color-text-inverse-muted); font-size: var(--text-lg); }
 
     /* Cards that line up: each sticks one card-height lower than the one before */
-    .stack { list-style: none; max-width: 720px; margin: 0 auto; --card-h: 132px; --card-gap: var(--space-12); }
+    .stack {
+        list-style: none; max-width: 720px; margin: 0 auto;
+        --card-h: 132px; --card-gap: var(--space-12); --travel: 30vh;
+        /* Gap (not card margins): sticky cards keep their place until the list ends */
+        display: flex; flex-direction: column; gap: var(--travel);
+    }
+    /* Hold: all three stay lined up for a while before leaving together */
+    .stack::after { content: ''; display: block; height: 40vh; margin-top: calc(-1 * var(--travel)); }
     .stack-card {
         position: sticky;
         top: calc(var(--header-height) + var(--space-40) + var(--i) * (var(--card-h) + var(--card-gap)));
         height: var(--card-h);
+        /* Reserve room for the cards below this one, so all three release at the same moment */
+        margin-bottom: calc((2 - var(--i)) * (var(--card-h) + var(--card-gap)));
         display: grid;
         grid-template-columns: 72px 1fr;
         gap: var(--space-24);
         align-items: center;
         padding: 0 var(--space-32);
-        margin-bottom: 30vh;
         background: var(--color-surface);
         color: var(--color-text);
         border-radius: var(--radius-lg);
         box-shadow: var(--shadow-lg);
     }
-    .stack-card:last-child { margin-bottom: 0; }
     .stack-num {
         font-family: var(--font-heading);
         font-weight: var(--fw-bold);
@@ -144,14 +151,13 @@ const { services } = home;
     @media (max-width: 768px) {
         .services-inner { padding: var(--space-section-mobile) var(--space-16); }
         .services-head { margin-bottom: var(--space-40); }
-        .stack { --card-h: 150px; --card-gap: var(--space-8); }
+        .stack { --card-h: 150px; --card-gap: var(--space-8); --travel: 22vh; }
         .stack-card {
             grid-template-columns: 1fr;
             gap: var(--space-4);
             align-content: center;
             padding: 0 var(--space-20);
             top: calc(var(--header-height) + var(--space-16) + var(--i) * (var(--card-h) + var(--card-gap)));
-            margin-bottom: 22vh;
         }
         .stack-num { font-size: var(--text-lg); }
         .stack-icon { display: none; }
