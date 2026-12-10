@@ -66,12 +66,17 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
         -webkit-backdrop-filter: blur(20px);
         border-bottom: 1px solid var(--color-border-subtle);
     }
+    /* Full width: logo at the left edge, everything else at the right edge, at any screen size */
     .navbar-inner {
         display: flex;
         justify-content: space-between;
         align-items: center;
         height: var(--header-height);
+        max-width: none;
+        padding: 0 var(--space-48);
     }
+    @media (max-width: 1024px) { .navbar-inner { padding: 0 var(--space-32); } }
+    @media (max-width: 768px) { .navbar-inner { padding: 0 var(--space-16); } }
     .progress-bar {
         position: absolute;
         bottom: 0;
