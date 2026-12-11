@@ -16,7 +16,7 @@ const f = contact.form;
 <div class:list={['contact-form', className]}>
     <div class="booking-banner">
         <span class="booking-banner-text">{contact.bookingBanner.text}</span>
-        <Button href={contact.bookingBanner.href} variant="primary" size="sm">{contact.bookingBanner.action} <Icon name="arrow-right" strokeWidth="2.5" /></Button>
+        <Button href={contact.bookingBanner.href} variant="accent" size="sm" class="booking-banner-btn">{contact.bookingBanner.action} <Icon name="arrow-right" strokeWidth="2.5" /></Button>
     </div>
     <h3>{contact.formTitle}</h3>
     <form id="contactForm" action={site.formspree} method="POST" data-sending={f.sending} data-success-title={f.successTitle} data-success-text={f.successText} data-error={`${f.error} ${site.email}`}>
@@ -117,15 +117,18 @@ const f = contact.form;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: wrap;
-        gap: var(--space-12);
-        background: var(--color-brand-subtle);
-        border: 1px solid var(--color-brand-border);
+        gap: var(--space-16);
+        background: var(--color-surface-inverse);
         border-radius: var(--radius-md);
-        padding: var(--space-12) var(--space-12) var(--space-12) var(--space-20);
-        margin-bottom: var(--space-24);
+        padding: var(--space-16) var(--space-16) var(--space-16) var(--space-24);
+        margin-bottom: var(--space-32);
     }
-    .booking-banner-text { font-size: var(--text-sm); color: var(--color-text); }
+    /* Dark strip with a coral button, like the "Začněme" card: stands out above the form */
+    .booking-banner-text { font-family: var(--font-heading); font-weight: var(--fw-semibold); font-size: var(--text-base); line-height: var(--leading-snug); color: var(--color-text-inverse); }
+    .booking-banner :global(.booking-banner-btn) { flex-shrink: 0; white-space: nowrap; }
+    @media (max-width: 768px) {
+        .booking-banner { flex-direction: column; align-items: flex-start; padding: var(--space-20); }
+    }
 
     /* Thank-you note that replaces the form (inserted by the script, hence :global) */
     .contact-form :global(.form-success) { text-align: center; padding: var(--space-32) 0; font-size: var(--text-lg); color: var(--color-brand); font-weight: var(--fw-semibold); }
