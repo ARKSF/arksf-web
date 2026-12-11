@@ -6,7 +6,7 @@
   ],
   "footerLinks": [
     { "href": "index.html", "label": "Home" },
-    { "href": "services.html#konzultace", "label": "Consultation & 1:1 physio" },
+    { "href": "services.html#konzultace", "label": "1:1 consultation" },
     { "href": "services.html#treninky", "label": "Personal training" },
     { "href": "services.html#skupinove", "label": "Small-group classes" },
     { "href": "about.html", "label": "About" },

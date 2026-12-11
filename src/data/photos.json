@@ -58,7 +58,7 @@
           {
             "file": "fyzio-lehatko-cc.jpg",
             "focus": 42,
-            "alt": "Fyzioterapie 1:1 na lehátku"
+            "alt": "Konzultace 1:1 na lehátku"
           }
         ],
         [
@@ -85,7 +85,7 @@
         {
           "file": "fyzio-lehatko-cc.jpg",
           "position": "40% 45%",
-          "label": "Fyzio 1:1",
+          "label": "Konzultace 1:1",
           "href": "spoluprace.html#konzultace"
         },
         {
@@ -118,7 +118,7 @@
         },
         {
           "file": "fyzio-lehatko-cc.jpg",
-          "label": "Fyzio 1:1"
+          "label": "Konzultace 1:1"
         },
         {
           "file": "akce-vypad.jpg",

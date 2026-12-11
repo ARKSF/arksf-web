@@ -21,7 +21,7 @@
     "services": [
       {
         "href": "services.html#konzultace",
-        "label": "Consultation & 1:1 physio",
+        "label": "1:1 consultation",
         "text": "We find out what's going on, and you get a plan."
       },
       {
@@ -60,7 +60,7 @@
         "author": "Petr S."
       },
       "ribbon": [
-        "1:1 physio",
+        "1:1 consultation",
         "Personal training",
         "Small-group classes",
         "Coming back after injury",
@@ -98,9 +98,9 @@
     "items": [
       {
         "id": "konzultace",
-        "title": "Consultation & 1:1 physio",
+        "title": "1:1 consultation",
         "text": "We get to know your situation and you get a plan you can follow on your own.",
-        "photoLabel": "Photo: 1:1 physio"
+        "photoLabel": "Photo: 1:1 consultation"
       },
       {
         "id": "treninky",
