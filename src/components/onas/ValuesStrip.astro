@@ -1,0 +1,66 @@
+---
+// O nás page: the four ARK values (home.json "about") as one slim violet band instead of the full
+// "Proč ARK?" module, which already sits on the home page. Coral pill, title and one line each.
+import { home } from '../../lib/content';
+const { about } = home;
+---
+<section class="values" aria-label={about.title}>
+    <div class="container">
+        <span class="values-label">{about.label.replace('O nás', about.title.replace('?', ''))}</span>
+        <ul class="values-list">
+            {about.values.map((v, i) => (
+                <li class:list={['reveal', `delay-${i + 1}`]}>
+                    <i aria-hidden="true"></i>
+                    <h3>{v.title}</h3>
+                    <p>{v.text}</p>
+                </li>
+            ))}
+        </ul>
+    </div>
+</section>
+
+<style>
+    .values {
+        background: var(--color-brand);
+        color: var(--color-text-inverse);
+        padding: var(--space-64) 0;
+    }
+    .values-label {
+        display: block;
+        font-family: var(--font-heading);
+        font-weight: var(--fw-bold);
+        font-size: var(--text-sm);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        margin-bottom: var(--space-32);
+    }
+    .values-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-32);
+    }
+    .values-list i {
+        display: block;
+        width: 40px;
+        height: 10px;
+        border-radius: var(--radius-pill);
+        background: var(--color-accent);
+        margin-bottom: var(--space-20);
+    }
+    .values-list h3 {
+        font-size: var(--text-xl);
+        line-height: var(--leading-snug);
+        color: var(--color-text-inverse);
+        margin-bottom: var(--space-4);
+    }
+    .values-list p { font-size: var(--text-base); color: var(--color-text-inverse-strong); }
+
+    @media (max-width: 900px) {
+        .values-list { grid-template-columns: 1fr 1fr; gap: var(--space-32) var(--space-24); }
+    }
+    @media (max-width: 768px) {
+        .values { padding: var(--space-48) 0; }
+        .values-list h3 { font-size: var(--text-lg); }
+    }
+</style>

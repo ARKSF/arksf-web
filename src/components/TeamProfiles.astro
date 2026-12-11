@@ -1,9 +1,11 @@
 ---
-// About page: every team member fully open, no pop-ups: photo, name, role, focus tags and story.
+// About page: one card per team member: photo, "// 0N", name, role, focus tags as pills and the first
+// paragraph of the story; the rest opens with "Číst celý příběh" (native <details>, works without JS).
 // Each profile has an anchor (#tomas, #david …) that the home page team cards link to.
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import SectionHeader from './SectionHeader.astro';
+import Icon from './Icon.astro';
 import { home, team } from '../lib/content';
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/team/*.{jpg,jpeg,png,webp}', { eager: true });
@@ -18,15 +20,26 @@ const people = team.map((p) => {
         <SectionHeader label={home.team.label} title={home.team.title} subtitle={home.team.previewSubtitle} />
         <div class="profiles-list">
             {people.map((p, i) => (
-                <article class:list={['profile reveal', i % 2 === 1 && 'profile--flip']} id={p.id}>
+                <article class="profile reveal" id={p.id}>
                     <div class="profile-photo">
-                        <Image src={p.img} alt={p.fullName} widths={[360, 540, 720]} sizes="(max-width: 900px) 100vw, 360px" loading="lazy" />
+                        <Image src={p.img} alt={p.fullName} widths={[320, 480, 640]} sizes="(max-width: 768px) 100vw, 300px" loading="lazy" />
                     </div>
                     <div class="profile-body">
+                        <span class="profile-num" aria-hidden="true">// 0{i + 1}</span>
                         <h3>{p.fullName}</h3>
                         <p class="profile-role">{p.roleFull}</p>
-                        <ul class="profile-tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
-                        <div class="profile-bio">{p.bio.map((para) => <p>{para}</p>)}</div>
+                        <ul class="profile-tags" aria-label="Zaměření">{p.tags.map((t) => <li>{t}</li>)}</ul>
+                        <p class="profile-intro">{p.bio[0]}</p>
+                        {p.bio.length > 1 && (
+                            <details class="profile-more">
+                                <summary>
+                                    <span class="more-open">Číst celý příběh</span>
+                                    <span class="more-close">Sbalit</span>
+                                    <Icon name="arrow-right" strokeWidth="2.5" />
+                                </summary>
+                                <div class="profile-bio">{p.bio.slice(1).map((para) => <p>{para}</p>)}</div>
+                            </details>
+                        )}
                     </div>
                 </article>
             ))}
@@ -36,43 +49,90 @@ const people = team.map((p) => {
 
 <style>
     .profiles { background: var(--color-surface); }
-    .profiles-list { display: grid; gap: var(--space-80); }
+    .profiles-list { display: grid; gap: var(--space-24); }
     .profile {
         display: grid;
-        grid-template-columns: 360px 1fr;
-        gap: var(--space-64);
+        grid-template-columns: 300px 1fr;
+        gap: var(--space-48);
         align-items: start;
+        padding: var(--space-24);
+        background: var(--color-surface-alt);
+        border-radius: var(--radius-xl);
         scroll-margin-top: calc(var(--header-height) + var(--space-24));
     }
-    .profile--flip { grid-template-columns: 1fr 360px; }
-    .profile--flip .profile-photo { order: 2; }
     .profile-photo {
-        position: sticky;
-        top: calc(var(--header-height) + var(--space-24));
         aspect-ratio: 3 / 4;
-        border-radius: var(--radius-xl);
+        border-radius: var(--radius-lg);
         overflow: hidden;
         background: var(--color-brand-subtle);
     }
     .profile-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .profile-body h3 { font-size: var(--text-2xl); margin-bottom: var(--space-4); }
+    .profile-body { padding: var(--space-16) var(--space-16) var(--space-16) 0; }
+    .profile-num {
+        display: block;
+        font-family: var(--font-heading);
+        font-weight: var(--fw-bold);
+        font-size: var(--text-sm);
+        letter-spacing: var(--tracking-label);
+        color: var(--color-accent);
+        margin-bottom: var(--space-12);
+    }
+    .profile-body h3 { font-size: var(--text-3xl); line-height: var(--leading-tight); margin-bottom: var(--space-4); }
     .profile-role { color: var(--color-brand); font-weight: var(--fw-semibold); margin-bottom: var(--space-20); }
     .profile-tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-8); margin-bottom: var(--space-24); }
     .profile-tags li {
         font-size: var(--text-xs);
         font-weight: var(--fw-medium);
-        background: var(--color-brand-subtle);
-        color: var(--color-brand-hover);
+        background: var(--color-surface);
+        color: var(--color-text);
+        border: 1px solid var(--color-border);
         padding: var(--space-4) var(--space-12);
         border-radius: var(--radius-pill);
     }
-    .profile-bio p { color: var(--color-text-muted); line-height: var(--leading-relaxed); }
-    .profile-bio p + p { margin-top: var(--space-16); }
+    .profile-intro, .profile-bio p { color: var(--color-text-muted); line-height: var(--leading-relaxed); }
+    .profile-intro { font-size: var(--text-lg); color: var(--color-text); }
+    .profile-bio p { margin-top: var(--space-16); }
+
+    .profile-more { margin-top: var(--space-16); }
+    .profile-more summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-8);
+        cursor: pointer;
+        font-family: var(--font-heading);
+        font-weight: var(--fw-semibold);
+        color: var(--color-brand);
+        padding: var(--space-8) 0;
+    }
+    .profile-more summary::-webkit-details-marker { display: none; }
+    .profile-more summary::before {
+        content: '';
+        width: 24px;
+        height: 6px;
+        border-radius: var(--radius-pill);
+        background: var(--color-accent);
+        transition: width var(--duration-base) var(--ease-standard);
+    }
+    .profile-more summary:hover::before { width: 40px; }
+    .profile-more summary :global(svg) { width: 16px; height: 16px; transform: rotate(90deg); transition: transform var(--duration-base) var(--ease-standard); }
+    .profile-more[open] summary :global(svg) { transform: rotate(-90deg); }
+    .more-close { display: none; }
+    .profile-more[open] .more-open { display: none; }
+    .profile-more[open] .more-close { display: inline; }
+    .profile-more[open] summary { order: 2; }
+    .profile-more[open] { display: flex; flex-direction: column; align-items: flex-start; }
+    .profile-more[open] .profile-bio { order: 1; animation: bio-in var(--duration-base) var(--ease-standard); }
+    @keyframes bio-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
     @media (max-width: 900px) {
-        .profile, .profile--flip { grid-template-columns: 1fr; gap: var(--space-24); }
-        .profile--flip .profile-photo { order: 0; }
-        .profile-photo { position: static; max-width: 360px; }
-        .profiles-list { gap: var(--space-64); }
+        .profile { grid-template-columns: 220px 1fr; gap: var(--space-32); }
+        .profile-body h3 { font-size: var(--text-2xl); }
+    }
+    @media (max-width: 768px) {
+        .profile { grid-template-columns: 1fr; gap: var(--space-20); padding: var(--space-16); }
+        .profile-photo { aspect-ratio: 1 / 1; }
+        .profile-body { padding: 0 var(--space-8) var(--space-8); }
+        .profile-intro { font-size: var(--text-base); }
     }
 </style>
