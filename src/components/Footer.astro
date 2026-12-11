@@ -18,7 +18,7 @@ import nav from '../data/nav.json';
                 <div>
                     <LogoExtended class="logo-extended" />
                     <p class="footer-tagline">{site.tagline}</p>
-                    <a href={site.instagram} target="_blank" rel="noopener" class="footer-insta"><Icon name="instagram" /> @ark_sila_fyzio</a>
+                    <a href={site.instagram} target="_blank" rel="noopener" class="footer-insta" aria-label="Instagram @ark_sila_fyzio" title="@ark_sila_fyzio"><Icon name="instagram" /></a>
                 </div>
             </div>
             <div class="footer-nav-columns">
@@ -57,21 +57,20 @@ import nav from '../data/nav.json';
 
     .footer-brand { display: flex; gap: var(--space-20); align-items: flex-start; }
     .footer-tagline { font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--color-text-inverse-muted); max-width: 280px; margin-bottom: var(--space-16); }
+    /* Instagram: a small round icon button, no handle */
     .footer-insta {
         display: inline-flex;
         align-items: center;
-        gap: var(--space-8);
-        font-family: var(--font-heading);
-        font-weight: var(--fw-semibold);
-        font-size: var(--text-sm);
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-round);
         color: var(--color-text-inverse);
-        padding: var(--space-8) var(--space-16);
-        border-radius: var(--radius-pill);
         background: var(--color-fill-inverse);
-        transition: background var(--duration-base) var(--ease-standard), translate var(--duration-base) var(--ease-out-expo);
+        transition: background var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard), translate var(--duration-base) var(--ease-out-expo);
     }
     .footer-insta:hover { background: var(--color-accent); color: var(--color-text-on-accent); translate: 0 -2px; }
-    .footer-insta :global(svg) { width: 16px; height: 16px; }
+    .footer-insta :global(svg) { width: 18px; height: 18px; }
 
     .footer-art { perspective: 800px; }
     .footer-art :global(.footer-illustration) {
@@ -136,17 +135,17 @@ import nav from '../data/nav.json';
     @media (max-width: 900px) {
         .footer-grid { grid-template-columns: 1fr; gap: var(--space-40); }
     }
-    /* Phones: one clear left edge. Illustration and logo side by side, tagline and Instagram under them,
+    /* Phones: one clear left edge. Illustration, logo and the Instagram icon in one row, tagline under them,
        the two link columns, then contact (address, phone, e-mail) and the small print in one column */
     @media (max-width: 768px) {
         .footer { padding-top: var(--space-48); }
         .footer-grid { gap: var(--space-32); margin-bottom: var(--space-32); }
-        .footer-brand { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-16); align-items: center; }
+        .footer-brand { display: grid; grid-template-columns: auto 1fr auto; column-gap: var(--space-16); align-items: center; }
         .footer-brand > div:last-child { display: contents; }
         .footer-art :global(.footer-illustration) { width: 64px; }
         .footer-brand .logo-extended { height: 36px; margin: 0; }
-        .footer-tagline { grid-column: 1 / -1; max-width: none; margin: var(--space-16) 0 var(--space-16); }
-        .footer-insta { grid-column: 1 / -1; justify-self: start; }
+        .footer-tagline { grid-column: 1 / -1; grid-row: 2; max-width: none; margin: var(--space-16) 0 0; }
+        .footer-insta { grid-column: 3; grid-row: 1; }
         .footer-nav-columns { gap: var(--space-24); padding-top: var(--space-32); border-top: 1px solid var(--color-border-inverse); }
         .footer-bottom { flex-direction: column; align-items: flex-start; text-align: left; gap: var(--space-4); }
         .footer-bottom p:nth-child(2), .footer-bottom p:nth-child(3), .footer-bottom p:nth-child(4) { order: -1; color: var(--color-text-inverse-strong); }
