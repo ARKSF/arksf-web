@@ -123,10 +123,11 @@ const { hero } = home;
     }
 
     /* ── 17 Stories ── */
-    .hero--v1 { padding: var(--header-height) 0 0; }
+    /* The photo runs under the floating navbar; the story bars sit just below it */
+    .hero--v1 { padding: 0; }
     .h17-card {
         position: relative;
-        height: calc(100vh - var(--header-height));
+        height: 100vh;
         min-height: 560px;
         overflow: hidden;
         background: var(--color-surface-inverse);
@@ -153,7 +154,7 @@ const { hero } = home;
     }
     .h17-bars {
         position: absolute;
-        top: var(--space-24);
+        top: calc(var(--header-height) + var(--space-24));
         left: var(--space-32);
         right: var(--space-32);
         z-index: var(--z-raised);
@@ -216,8 +217,8 @@ const { hero } = home;
     }
 
     @media (max-width: 900px) {
-        .h17-card { height: calc(100svh - var(--header-height)); min-height: 520px; }
-        .h17-bars { left: var(--space-16); right: var(--space-16); top: var(--space-16); gap: var(--space-8); }
+        .h17-card { height: 100svh; min-height: 520px; }
+        .h17-bars { left: var(--space-16); right: var(--space-16); top: calc(var(--header-height) + var(--space-16)); gap: var(--space-8); }
         .h17-label { display: none; }
         .h17-content { left: var(--space-20); right: var(--space-20); bottom: var(--space-24); }
         .h17-text { font-size: var(--text-base); margin-bottom: var(--space-24); }
