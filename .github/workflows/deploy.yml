@@ -1,10 +1,18 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
+# Builds the site and publishes it to GitHub Pages on every push to main and once a day (Instagram).
 # One-time setup in the repository: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+#
+# Preview: the branch design/upravy is built into the same upload under /nahled/ (arksf.cz/nahled/),
+# marked noindex, for sharing the new design before it replaces the live site. A push to that branch
+# starts this workflow on main (see preview.yml on the branch). To stop the preview, delete the two
+# "preview" steps below; if the branch is missing or its build fails, the live site still deploys.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  # Daily rebuild so the latest Instagram posts (fetched at build time) appear on the site.
+  schedule:
+    - cron: '0 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,10 +30,36 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Install, build and upload the site
-        uses: withastro/action@v3
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Build the live site
+        run: npm ci && npm run build
+
+      - name: Check out the preview branch
+        id: preview
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: design/upravy
+          path: preview-src
+      - name: Build the preview into /nahled/
+        if: steps.preview.outcome == 'success'
+        continue-on-error: true
+        working-directory: preview-src
+        env:
+          SITE_BASE: /nahled
+          PUBLIC_NOINDEX: '1'
+        run: |
+          npm ci && npm run build
+          mkdir -p ../dist/nahled && cp -r dist/. ../dist/nahled/
+          rm -f ../dist/nahled/CNAME
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
     needs: build
