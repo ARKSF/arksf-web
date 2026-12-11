@@ -1,23 +1,27 @@
 ---
 // Spolupráce page header, no photo: a brand-violet field like the "Proč ARK?" module and the Instagram
-// posts, the page title large, one line of text, and a row of three slanted tiles (same // lean as the
+// posts, compact: the title with one line of text (price-list link on the right), and a row of three slanted tiles (same // lean as the
 // home cards) that jump to the three ways of working, plus a coral pill to the price list.
 import Icon from '../Icon.astro';
 
 interface Props {
-  label: string;
+  label?: string;
   title: string;
   text: string;
   paths: Array<{ id: string; label: string; title: string }>;
   priceLabel: string;
 }
-const { label, title, text, paths, priceLabel } = Astro.props;
+const { title, text, paths, priceLabel } = Astro.props;
 ---
 <header class="spol-hero">
     <div class="container">
-        <span class="spol-label">{label}</span>
-        <h1>{title}</h1>
-        <p class="spol-lead">{text}</p>
+        <div class="spol-top">
+            <div>
+                <h1>{title}</h1>
+                <p class="spol-lead">{text}</p>
+            </div>
+            <a href="#cenik" class="spol-price"><i aria-hidden="true"></i>{priceLabel} <Icon name="arrow-right" strokeWidth="2.5" /></a>
+        </div>
 
         <ol class="spol-paths">
             {paths.map((p, i) => (
@@ -36,7 +40,6 @@ const { label, title, text, paths, priceLabel } = Astro.props;
             ))}
         </ol>
 
-        <a href="#cenik" class="spol-price"><i aria-hidden="true"></i>{priceLabel} <Icon name="arrow-right" strokeWidth="2.5" /></a>
     </div>
 </header>
 
@@ -44,25 +47,16 @@ const { label, title, text, paths, priceLabel } = Astro.props;
     .spol-hero {
         background: var(--color-brand);
         color: var(--color-text-inverse);
-        padding: calc(var(--header-height) + var(--space-80)) 0 var(--space-80);
-    }
-    .spol-label {
-        display: block;
-        font-family: var(--font-heading);
-        font-weight: var(--fw-bold);
-        font-size: var(--text-sm);
-        letter-spacing: var(--tracking-label);
-        text-transform: uppercase;
-        margin-bottom: var(--space-16);
+        padding: calc(var(--header-height) + var(--space-48)) 0 var(--space-48);
     }
     .spol-hero h1 {
-        font-size: var(--text-display-sm);
-        line-height: var(--leading-none);
-        letter-spacing: var(--tracking-tight);
+        font-size: var(--text-h1);
+        line-height: var(--leading-tight);
         color: var(--color-text-inverse);
-        margin-bottom: var(--space-24);
+        margin-bottom: var(--space-8);
     }
-    .spol-lead { font-size: var(--text-xl); line-height: var(--leading-relaxed); color: var(--color-text-inverse-strong); max-width: 560px; }
+    .spol-top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-24); flex-wrap: wrap; }
+    .spol-lead { font-size: var(--text-lg); line-height: var(--leading-relaxed); color: var(--color-text-inverse-strong); max-width: 560px; }
 
     /* Three slanted tiles */
     .spol-paths {
@@ -70,7 +64,7 @@ const { label, title, text, paths, priceLabel } = Astro.props;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: var(--space-20);
-        margin: var(--space-64) 0 var(--space-32);
+        margin: var(--space-32) 0 0;
         padding: 0 var(--space-12);
     }
     .spol-tile {
@@ -90,13 +84,13 @@ const { label, title, text, paths, priceLabel } = Astro.props;
         grid-template-columns: auto 1fr auto;
         align-items: center;
         gap: var(--space-16);
-        padding: var(--space-24) var(--space-32);
+        padding: var(--space-16) var(--space-32);
         transform: skewX(calc(-1 * var(--slant-angle)));
     }
     .spol-num {
         font-family: var(--font-heading);
         font-weight: var(--fw-bold);
-        font-size: var(--text-3xl);
+        font-size: var(--text-2xl);
         line-height: var(--leading-none);
         background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-accent) 100%);
         -webkit-background-clip: text;
@@ -126,7 +120,7 @@ const { label, title, text, paths, priceLabel } = Astro.props;
         .spol-paths { grid-template-columns: 1fr; gap: var(--space-12); }
     }
     @media (max-width: 768px) {
-        .spol-hero { padding: calc(var(--header-height) + var(--space-48)) 0 var(--space-48); }
+        .spol-hero { padding: calc(var(--header-height) + var(--space-32)) 0 var(--space-32); }
         .spol-lead { font-size: var(--text-lg); }
         .spol-tile-inner { padding: var(--space-16) var(--space-24); }
         .spol-num { font-size: var(--text-2xl); }
