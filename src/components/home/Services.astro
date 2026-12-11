@@ -131,11 +131,19 @@ const { services } = home;
         display: flex;
         align-items: center;
         padding: 0 var(--space-32);
-        background: var(--color-surface);
         color: var(--color-text);
+        isolation: isolate;
+    }
+    /* The white card leans like the // in the logo. Only this backing is skewed: text drawn
+       through a skew and a counter-skew comes out soft, so the content itself is never transformed. */
+    .stack-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1; /* lint-allow: behind the card content */
+        background: var(--color-surface);
         border-radius: var(--radius-md);
         box-shadow: var(--shadow-lg);
-        /* Leans like the // in the logo; the content is straightened back */
         transform: skewX(var(--slant-angle));
     }
     .stack-inner {
@@ -144,7 +152,6 @@ const { services } = home;
         gap: var(--space-24);
         align-items: center;
         width: 100%;
-        transform: skewX(calc(-1 * var(--slant-angle)));
     }
     .stack-num {
         font-family: var(--font-heading);
@@ -179,14 +186,14 @@ const { services } = home;
            room for three to four lines of text, centred; dark readable text */
         .stack { --card-h: 164px; --card-gap: var(--space-8); --travel: 10vh; padding: 0; }
         .stack::after { height: 18vh; }
+        .stack-card::before { transform: none; border-radius: var(--radius-lg); }
         .stack-card {
-            transform: none;
             align-items: center;
             padding: var(--space-20) var(--space-20);
             border-radius: var(--radius-lg);
             top: calc(var(--header-height) + var(--space-16) + var(--i) * (var(--card-h) + var(--card-gap)));
         }
-        .stack-inner { transform: none; grid-template-columns: auto 1fr; column-gap: var(--space-12); row-gap: var(--space-8); align-items: baseline; }
+        .stack-inner { grid-template-columns: auto 1fr; column-gap: var(--space-12); row-gap: var(--space-8); align-items: baseline; }
         .stack-num { font-size: var(--text-xl); }
         .stack-body { display: contents; }
         .stack-icon { display: none; }
