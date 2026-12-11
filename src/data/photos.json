@@ -1,7 +1,7 @@
 {
   "_help": "Fotky ulož do src/assets/photos/ a sem napiš název souboru. Prázdné místo = na webu se ukáže šedý zástupný rámeček.",
   "hero": "hero-trenink-trx.jpg",
-  "konzultace": "fyzio-lehatko.jpg",
+  "konzultace": "fyzio-lehatko-cc.jpg",
   "treninky": "individualni-trenink.jpg",
   "skupinove": "skupinova-lekce.jpg",
   "prostor": [
@@ -20,7 +20,7 @@
     "r2": {
       "arch": "akce-vypad.jpg",
       "steps": [
-        "fyzio-lehatko.jpg",
+        "fyzio-lehatko-cc.jpg",
         "akce-trx.jpg",
         "akce-osa.jpg"
       ],
@@ -36,7 +36,7 @@
       "bento": [
         "skupinova-lekce.jpg",
         "akce-trx.jpg",
-        "fyzio-lehatko.jpg",
+        "fyzio-lehatko-cc.jpg",
         "kontakt-tym.jpg"
       ],
       "team": "kontakt-tym.jpg",
@@ -56,7 +56,7 @@
             "alt": "Individuální trénink s velkou činkou"
           },
           {
-            "file": "fyzio-lehatko.jpg",
+            "file": "fyzio-lehatko-cc.jpg",
             "focus": 42,
             "alt": "Fyzioterapie 1:1 na lehátku"
           }
@@ -83,7 +83,7 @@
     "r5": {
       "stories": [
         {
-          "file": "fyzio-lehatko.jpg",
+          "file": "fyzio-lehatko-cc.jpg",
           "position": "40% 45%",
           "label": "Fyzio 1:1",
           "href": "spoluprace.html#konzultace"
@@ -117,7 +117,7 @@
           "label": "Skupinové lekce"
         },
         {
-          "file": "fyzio-lehatko.jpg",
+          "file": "fyzio-lehatko-cc.jpg",
           "label": "Fyzio 1:1"
         },
         {
@@ -141,7 +141,7 @@
   },
   "prostorMore": [
     "skupinova-lekce.jpg",
-    "fyzio-lehatko.jpg",
+    "fyzio-lehatko-cc.jpg",
     "akce-trx-cely.jpg",
     "spoluprace-konzultace.jpg",
     "kontakt-tym.jpg",
