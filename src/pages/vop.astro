@@ -13,7 +13,7 @@ const withEmail = (text: string) => fill(text.replace('{email}', '\u0000')).spli
 ---
 <Base title={ui.meta.vop.title} description={ui.meta.vop.description}>
     <Navbar />
-    <main class="page-content">
+    <main id="main" tabindex="-1" class="page-content">
         <div class="container">
             {ui.terms.note && <p class="terms-note">{ui.terms.note}</p>}
             <PageHeader size="md" label={terms.header.label} title={terms.header.title} text={fill(terms.header.text)} />

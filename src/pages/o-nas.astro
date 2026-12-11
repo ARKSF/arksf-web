@@ -16,7 +16,7 @@ const page = pages.onas;
 ---
 <Base title={ui.meta['o-nas'].title} description={page.description}>
     <Navbar />
-    <main>
+    <main id="main" tabindex="-1">
         <PageHero title={page.title} text={page.text} link={{ label: ui.hero.book, href: link('rezervace.html') }}
             tiles={[
                 { href: '#pristup', label: approach.label.replace('// ', ''), title: approach.title },

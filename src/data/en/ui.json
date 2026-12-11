@@ -26,7 +26,8 @@
     "home": "Home",
     "closeMenu": "Close menu",
     "openMenu": "Open menu",
-    "heroNav": "What we do"
+    "heroNav": "What we do",
+    "skip": "Skip to content"
   },
   "lang": {
     "label": "Language",
@@ -62,7 +63,10 @@
     "translated": "Translated from Czech"
   },
   "contact": {
-    "hours": "Opening hours"
+    "hours": "Opening hours",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email"
   },
   "instagram": {
     "sample": "Instagram post"
@@ -73,7 +77,8 @@
     "more": "more photos",
     "close": "Close",
     "prev": "Previous photo",
-    "next": "Next photo"
+    "next": "Next photo",
+    "dialog": "Photo gallery of the space"
   },
   "terms": {
     "note": "This is a courtesy translation. The Czech version of these terms is the legally binding one."
@@ -81,5 +86,8 @@
   "call": {
     "prompt": "Prefer to call?",
     "short": "or call"
+  },
+  "values": {
+    "tabs": "ARK values"
   }
 }

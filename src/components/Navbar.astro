@@ -56,12 +56,12 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
     </div>
 </div>
 
-<div class="lang-offer" data-lang-offer data-target={other} hidden lang={other}>
+<aside class="lang-offer" data-lang-offer data-target={other} hidden lang={other} aria-label={otherUi.lang.label}>
     <span class="lang-offer-flag" aria-hidden="true">{other === 'en' ? 'EN' : 'CZ'}</span>
     <span>{otherUi.lang.suggest}</span>
     <a href={other === 'en' ? twins.en : twins.cs} hreflang={other} data-lang-link={other} class="lang-offer-yes">{otherUi.lang.suggestYes}</a>
     <button type="button" class="lang-offer-no" data-lang-offer-close aria-label={otherUi.lang.suggestNo}>×</button>
-</div>
+</aside>
 
 <script>
     // Phone menu

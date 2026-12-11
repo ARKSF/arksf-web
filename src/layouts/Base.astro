@@ -5,7 +5,7 @@ import '../styles/base.css';
 
 import { content, twinPath, toLang, BASE } from '../lib/content';
 const lang = toLang(Astro.currentLocale);
-const { site } = content(lang);
+const { site, ui } = content(lang);
 
 interface Props {
   /** Page title; the site name is added after it. Leave out on the home page. */
@@ -56,6 +56,7 @@ const image = new URL(`${BASE}/favicon.png`, Astro.site).href;
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-layout={layout}>
+    <a class="skip-link" href="#main">{ui.nav.skip}</a>
     <slot />
     <script>
         // Smooth scroll for in-page links
@@ -63,7 +64,12 @@ const image = new URL(`${BASE}/favicon.png`, Astro.site).href;
             a.addEventListener('click', function(e) {
                 e.preventDefault();
                 const t = document.querySelector(this.getAttribute('href'));
-                if (t) t.scrollIntoView({ behavior: 'smooth' });
+                if (!t) return;
+                const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+                // Move keyboard focus with the scroll, so Tab continues from the target
+                if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+                t.focus({ preventScroll: true });
             });
         });
 

@@ -27,7 +27,7 @@ const Heading = asPageTitle ? 'h1' : 'h2';
                             <Icon name="map-pin" />
                         </div>
                         <div>
-                            <h4>Adresa</h4>
+                            <h3>{ui.contact.address}</h3>
                             <p><a href={site.address.mapsUrl} target="_blank" rel="noopener" class="address-link">{site.address.full}</a></p>
                             <p class="contact-note">{site.address.transport}<br>{site.address.parking}</p>
                         </div>
@@ -37,7 +37,7 @@ const Heading = asPageTitle ? 'h1' : 'h2';
                             <Icon name="phone" />
                         </div>
                         <div>
-                            <h4>Telefon</h4>
+                            <h3>{ui.contact.phone}</h3>
                             <p><a href={site.phone.href}>{site.phone.display}</a></p>
                         </div>
                     </li>
@@ -46,7 +46,7 @@ const Heading = asPageTitle ? 'h1' : 'h2';
                             <Icon name="mail" />
                         </div>
                         <div>
-                            <h4>Email</h4>
+                            <h3>{ui.contact.email}</h3>
                             <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
                         </div>
                     </li>
@@ -55,7 +55,7 @@ const Heading = asPageTitle ? 'h1' : 'h2';
                             <Icon name="clock-hands" />
                         </div>
                         <div>
-                            <h4>{ui.contact.hours}</h4>
+                            <h3>{ui.contact.hours}</h3>
                             {site.hours.map((h) => <p>{h.days} {h.time}</p>)}
                         </div>
                     </li>
@@ -110,7 +110,7 @@ const Heading = asPageTitle ? 'h1' : 'h2';
         transition: color var(--duration-base) var(--ease-standard);
     }
     .contact-list li:hover .contact-list-icon svg { color: var(--color-text-inverse); }
-    .contact-list h4 { font-size: var(--text-sm); margin-bottom: var(--space-4); }
+    .contact-list h3 { font-size: var(--text-sm); margin-bottom: var(--space-4); }
     .contact-list p { color: var(--color-text-muted); font-size: var(--text-sm); margin: 0; }
     .contact-list p.contact-note { font-size: var(--text-sm); margin-top: var(--space-4); }
     .contact-list a.address-link {

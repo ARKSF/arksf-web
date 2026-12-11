@@ -16,7 +16,7 @@ const { approach } = home;
                     {approach.points.map((point) => (
                         <li>
                             <div class="approach-list-label">//</div>
-                            <h4>{point.title}</h4>
+                            <h3>{point.title}</h3>
                             <p>{point.text}</p>
                         </li>
                     ))}
@@ -61,12 +61,12 @@ const { approach } = home;
         font-size: var(--text-sm);
         margin-bottom: var(--space-8);
     }
-    .approach-list h4 {
+    .approach-list h3 {
         font-size: var(--text-lg);
         margin-bottom: var(--space-8);
         transition: color var(--duration-base) var(--ease-standard);
     }
-    .approach-list li:hover h4 {
+    .approach-list li:hover h3 {
         color: var(--color-brand);
     }
     .approach-list p {

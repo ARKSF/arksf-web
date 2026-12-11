@@ -78,3 +78,17 @@ a { text-decoration: none; color: inherit; }
 
 /* In-page links land below the fixed header */
 section[id], [id].service { scroll-margin-top: var(--header-height); }
+
+/* Accessibility: keyboard focus is always visible; components may style their own */
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* "Skip to content" link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: fixed; top: var(--space-12); left: var(--space-12); z-index: var(--z-modal);
+  padding: var(--space-12) var(--space-20); border-radius: var(--radius-pill);
+  background: var(--color-text); color: var(--color-text-inverse);
+  font-family: var(--font-heading); font-weight: var(--fw-semibold); font-size: var(--text-sm);
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; outline-offset: 2px; }

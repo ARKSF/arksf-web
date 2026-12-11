@@ -26,7 +26,8 @@
     "home": "Úvod",
     "closeMenu": "Zavřít menu",
     "openMenu": "Otevřít menu",
-    "heroNav": "Co u nás děláme"
+    "heroNav": "Co u nás děláme",
+    "skip": "Přeskočit na obsah"
   },
   "lang": {
     "label": "Jazyk",
@@ -62,7 +63,10 @@
     "translated": ""
   },
   "contact": {
-    "hours": "Otevírací doba"
+    "hours": "Otevírací doba",
+    "address": "Adresa",
+    "phone": "Telefon",
+    "email": "Email"
   },
   "instagram": {
     "sample": "Příspěvek z Instagramu"
@@ -73,7 +77,8 @@
     "more": "dalších fotek",
     "close": "Zavřít",
     "prev": "Předchozí fotka",
-    "next": "Další fotka"
+    "next": "Další fotka",
+    "dialog": "Fotogalerie prostoru"
   },
   "terms": {
     "note": ""
@@ -81,5 +86,8 @@
   "call": {
     "prompt": "Raději zavoláte?",
     "short": "nebo zavolejte"
+  },
+  "values": {
+    "tabs": "Hodnoty ARK"
   }
 }

@@ -51,7 +51,7 @@ const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').s
                 {items.map((r, i) => (
                     <li class:list={['review-card', showSamples && 'review-card--sample']}>
                         <div class="review-top">
-                            <div class="review-stars" aria-label={`${r.rating} ${t.outOf5}`}>
+                            <div class="review-stars" role="img" aria-label={`${r.rating} ${t.outOf5}`}>
                                 {Array.from({ length: 5 }, (_, s) => <span class:list={['review-star', s < r.rating && 'is-on']}><Icon name="star" /></span>)}
                             </div>
                             {r.topic && <span class="review-topic">{r.topic}</span>}

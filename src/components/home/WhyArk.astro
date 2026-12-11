@@ -6,7 +6,7 @@
 // pill grows when it comes into view. The About page keeps its own module (About.astro).
 import Icon from '../Icon.astro';
 import { content } from '../../lib/content';
-const { home } = content(Astro.currentLocale);
+const { home, ui } = content(Astro.currentLocale);
 
 const { about } = home;
 const n = about.values.length;
@@ -25,7 +25,7 @@ const n = about.values.length;
             </div>
 
             <div class="why-stage">
-                <div class="why-pills" role="tablist" aria-label="Hodnoty ARK">
+                <div class="why-pills" role="tablist" aria-label={ui.values.tabs}>
                     {about.values.map((v, i) => (
                         <button type="button" class="why-pill" role="tab" data-why-pill={i} aria-label={v.title}><i></i></button>
                     ))}
@@ -197,7 +197,7 @@ const n = about.values.length;
         font-weight: var(--fw-bold);
         font-size: var(--text-sm);
         letter-spacing: var(--tracking-label);
-        color: var(--color-accent);
+        color: var(--color-text-inverse-strong); /* coral fails contrast on violet */
         margin-bottom: var(--space-12);
     }
     .why-item h3 {

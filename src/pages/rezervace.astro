@@ -15,7 +15,7 @@ const links: Record<string, string> = { login: site.fyzion.login };
 ---
 <Base title={ui.meta.rezervace.title} description={ui.meta.rezervace.description}>
     <Navbar />
-    <main>
+    <main id="main" tabindex="-1">
         <PageHero title={booking.header.title} text={booking.header.text} />
         <section class="booking-body">
         <div class="container">

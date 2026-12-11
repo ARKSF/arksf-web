@@ -41,7 +41,7 @@ const { hero } = home;
             <span class="h17-shade" aria-hidden="true"></span>
             <nav class="h17-bars" aria-label={ui.nav.heroNav}>
                 {hv.stories.map((s, i) => (
-                    <a href={s.href} class:list={['h17-bar', i === 0 && 'is-on']} data-story={i}>
+                    <a href={s.href} class:list={['h17-bar', i === 0 && 'is-on']} data-story={i} aria-label={s.label}>
                         <span class="h17-track"><span class="h17-fill"></span></span>
                         <span class="h17-label">{s.label}</span>
                     </a>
@@ -165,6 +165,7 @@ const { hero } = home;
     }
     .h17-bar { display: flex; flex-direction: column; gap: var(--space-8); color: var(--color-text-inverse-muted); font-family: var(--font-heading); font-weight: var(--fw-semibold); font-size: var(--text-sm); }
     .h17-bar.is-on, .h17-bar:hover { color: var(--color-text-inverse); }
+    .h17-bar:focus-visible { outline: 2px solid var(--color-text-inverse); outline-offset: 4px; border-radius: var(--radius-sm); }
     .h17-bar:focus-visible { outline: none; }
     .h17-bar:focus-visible .h17-track { box-shadow: var(--focus-ring); }
     .h17-track { height: 3px; border-radius: var(--radius-pill); background: var(--color-border-inverse-strong); overflow: hidden; }

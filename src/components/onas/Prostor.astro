@@ -46,8 +46,8 @@ const large = await Promise.all(all.map(async (p) => {
         <div class="space-grid" data-gallery>
             {areas.map((area, i) => (
                 <button type="button" class:list={['space-tile reveal', `delay-${(i % 3) + 1}`, area === 'more' && 'space-tile--more']} style={`grid-area: ${area};`} data-open={i}
-                    aria-label={area === 'more' ? g.showAll.replace('{n}', String(all.length)) : `${g.zoom}: ${all[i].label}`}>
-                    <Photo file={all[i].file} alt={all[i].label} ratio="auto" sizes={sizes[i]} widths={[480, 720, 960, 1280]} class="space-photo" />
+                    aria-label={area === 'more' ? `+${rest} ${g.more}: ${g.showAll.replace('{n}', String(all.length))}` : `${g.zoom}: ${all[i].label}`}>
+                    <Photo file={all[i].file} alt="" ratio="auto" sizes={sizes[i]} widths={[480, 720, 960, 1280]} class="space-photo" />
                     {area === 'more'
                       ? <span class="space-more"><strong>+{rest}</strong> {g.more}</span>
                       : <span class="space-cap">{all[i].label}</span>}
@@ -56,7 +56,7 @@ const large = await Promise.all(all.map(async (p) => {
         </div>
     </div>
 
-    <dialog class="lightbox" data-lightbox aria-label="Fotogalerie prostoru">
+    <dialog class="lightbox" data-lightbox aria-label={g.dialog}>
         <div class="lb-top">
             <span class="lb-count" data-count></span>
             <button type="button" class="lb-btn" data-close aria-label={g.close}><Icon name="x" /></button>

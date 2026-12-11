@@ -23,13 +23,13 @@ const { site, nav } = content(Astro.currentLocale);
             </div>
             <div class="footer-nav-columns">
                 <div>
-                    <h4>Navigace</h4>
+                    <h2>Navigace</h2>
                     <ul class="footer-links">
                         {nav.footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
                     </ul>
                 </div>
                 <div>
-                    <h4>Pro klienty</h4>
+                    <h2>Pro klienty</h2>
                     <ul class="footer-links">
                         {nav.clientLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
                     </ul>
@@ -107,7 +107,7 @@ const { site, nav } = content(Astro.currentLocale);
         width: auto;
         margin-bottom: var(--space-12);
     }
-    .footer h4 { font-size: var(--text-sm); margin-bottom: var(--space-16); }
+    .footer h2 { font-size: var(--text-sm); margin-bottom: var(--space-16); }
     .footer-links { list-style: none; }
     .footer-links li { margin-bottom: var(--space-8); }
     .footer-links a {
