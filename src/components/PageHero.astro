@@ -9,10 +9,11 @@ interface Tile { href: string; label: string; title: string; external?: boolean;
 interface Props {
   title: string;
   text: string;
-  tiles: Tile[];
+  /** Optional: Kontakt has none (its details are right below). */
+  tiles?: Tile[];
   link?: { label: string; href: string; down?: boolean };
 }
-const { title, text, tiles, link } = Astro.props;
+const { title, text, tiles = [], link } = Astro.props;
 ---
 <header class="spol-hero">
     <div class="container">
@@ -24,7 +25,7 @@ const { title, text, tiles, link } = Astro.props;
             {link && <a href={link.href} class:list={['spol-price', link.down && 'is-down']}><i aria-hidden="true"></i>{link.label} <Icon name="arrow-right" strokeWidth="2.5" /></a>}
         </div>
 
-        <ol class="spol-paths">
+        {tiles.length > 0 && <ol class="spol-paths">
             {tiles.map((p, i) => (
                 <li>
                     <a href={p.href} class="spol-tile" {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}>
@@ -39,7 +40,7 @@ const { title, text, tiles, link } = Astro.props;
                     </a>
                 </li>
             ))}
-        </ol>
+        </ol>}
 
     </div>
 </header>
