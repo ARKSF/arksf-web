@@ -90,18 +90,36 @@ const { steps, class: className } = Astro.props;
         margin: 0;
     }
 
+    /* Stacked: number and title on one line, text below under the title,
+       a vertical gradient line joins the circles */
     @media (max-width: 900px) {
         .stepper-wrapper { padding: var(--space-24); }
-        .stepper { flex-direction: column; gap: var(--space-32); }
+        .stepper { flex-direction: column; gap: var(--space-24); }
         .stepper::before { display: none; }
-        .step { flex-direction: row; text-align: left; gap: var(--space-20); }
-        .step-number { flex-shrink: 0; margin-bottom: 0; }
-        .step p { max-width: none; }
+        /* Each step draws its own piece of line down to the next circle, so nothing hangs past 3 */
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 23px;
+            top: 48px;
+            bottom: calc(-1 * var(--space-24));
+            width: 2px;
+            background: linear-gradient(180deg, var(--color-brand), var(--color-accent));
+            z-index: var(--z-base);
+        }
+        .step {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            column-gap: var(--space-16);
+            row-gap: var(--space-4);
+            align-items: center;
+            text-align: left;
+        }
+        .step-number { width: 48px; height: 48px; font-size: var(--text-lg); margin-bottom: 0; grid-row: 1 / span 2; align-self: start; background: var(--color-surface); }
+        .step h4 { margin: 0; align-self: end; font-size: var(--text-lg); }
+        .step p { grid-column: 2; max-width: none; font-size: var(--text-base); color: var(--color-text); align-self: start; }
     }
     @media (max-width: 768px) {
-        .stepper-wrapper { padding: var(--space-24) var(--space-16); }
-        .stepper { gap: var(--space-24); }
-        .step { gap: var(--space-16); }
-        .step-number { width: 48px; height: 48px; font-size: var(--text-lg); }
+        .stepper-wrapper { padding: var(--space-24) var(--space-20); }
     }
 </style>
