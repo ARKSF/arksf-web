@@ -1,6 +1,6 @@
 ---
 // Site footer, the same on every page. Links come from src/data/nav.json.
-// Brand column: the ARK illustration as a small tilted sticker (straightens on hover, the coral loop
+// Brand column: the ARK illustration, small and straight (grows a little on hover, the coral loop
 // draws itself when it scrolls in, the dot floats), the logo, tagline and an Instagram pill.
 import LogoExtended from './LogoExtended.astro';
 import HeroIllustration from './home/HeroIllustration.astro';
@@ -79,11 +79,10 @@ import nav from '../data/nav.json';
         width: 120px;
         height: auto;
         overflow: visible;
-        transform: rotate(-6deg);
         transition: transform var(--duration-slow) var(--ease-out-expo);
         filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .35)); /* lint-allow */
     }
-    .footer-art:hover :global(.footer-illustration) { transform: rotate(0deg) scale(1.03); }
+    .footer-art:hover :global(.footer-illustration) { transform: scale(1.04); }
     .footer-art :global(.ark-illustration-card) { stroke: none; }
     /* The loop draws itself once the art scrolls in; the dot floats */
     :global(.js) .footer-art :global(.ark-ill-loop) { stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
