@@ -1,22 +1,35 @@
 ---
-// O nás page: "Kde budeme cvičit". A bento of the space photos (colour-corrected "-cc" copies, see
-// photos.json "prostor": gym, gym-2, therapy, therapy-2, detail) with white caption pills, plus a dark
-// card with the practical info (address, public transport, parking, hours) and a link to the map.
+// O nás page: "Kde budeme cvičit" as a photo gallery. A bento of six tiles (the five colour-corrected
+// space photos, photos.json "prostor", and the first of "prostorMore" with a "+N fotek" overlay); every
+// tile opens a full-screen viewer (<dialog>) with all photos: arrows, keys ← → Esc, swipe, counter.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import Photo from '../Photo.astro';
 import Icon from '../Icon.astro';
-import { pages, photos, site } from '../../lib/content';
+import { pages, photos } from '../../lib/content';
 
 const page = pages.onas;
-const [gym, gym2, therapy, therapy2, detail] = photos.prostor;
 const L = page.spacePhotoLabels;
-const tiles = [
-  { file: gym, label: L[0], area: 'gym', sizes: '(max-width: 768px) 100vw, 640px' },
-  { file: detail, label: L[4], area: 'detail', sizes: '(max-width: 768px) 50vw, 320px' },
-  { file: therapy, label: L[2], area: 'therapy', sizes: '(max-width: 768px) 50vw, 320px' },
-  { file: gym2, label: L[1], area: 'gym2', sizes: '(max-width: 768px) 50vw, 640px' },
-  { file: therapy2, label: L[3], area: 'therapy2', sizes: '(max-width: 768px) 100vw, 640px' },
+const [gym, gym2, therapy, therapy2, detail] = photos.prostor;
+// Viewer order: the space first, then the space in use
+const all = [
+  { file: gym, label: L[0] },
+  { file: detail, label: L[4] },
+  { file: therapy, label: L[2] },
+  { file: therapy2, label: L[3] },
+  { file: gym2, label: L[1] },
+  ...photos.prostorMore.map((file, i) => ({ file, label: page.spaceMoreLabels[i] })),
 ];
-const hours = site.hours.map((h) => `${h.days} ${h.time}`).join(', ');
+const areas = ['gym', 'detail', 'therapy', 'therapy2', 'gym2', 'more'];
+const sizes = ['(max-width: 900px) 100vw, 640px', '(max-width: 900px) 50vw, 320px', '(max-width: 900px) 50vw, 320px', '(max-width: 900px) 50vw, 320px', '(max-width: 900px) 50vw, 640px', '(max-width: 900px) 100vw, 640px'];
+const rest = all.length - areas.length + 1;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
+const large = await Promise.all(all.map(async (p) => {
+  const img = files[`../../assets/photos/${p.file}`].default;
+  const out = await getImage({ src: img, width: Math.min(img.width, 1800), format: 'webp' });
+  return { src: out.src, w: out.attributes.width, h: out.attributes.height, label: p.label };
+}));
 ---
 <section class="space section" id="prostor">
     <div class="container">
@@ -28,27 +41,79 @@ const hours = site.hours.map((h) => `${h.days} ${h.time}`).join(', ');
             <p class="space-lead">{page.spaceText}</p>
         </header>
 
-        <div class="space-grid">
-            {tiles.map((t, i) => (
-                <figure class:list={['space-tile reveal', `delay-${(i % 3) + 1}`]} style={`grid-area: ${t.area};`}>
-                    <Photo file={t.file} alt={t.label} ratio="auto" sizes={t.sizes} widths={[480, 720, 960, 1280]} class="space-photo" />
-                    <figcaption>{t.label}</figcaption>
-                </figure>
+        <div class="space-grid" data-gallery>
+            {areas.map((area, i) => (
+                <button type="button" class:list={['space-tile reveal', `delay-${(i % 3) + 1}`, area === 'more' && 'space-tile--more']} style={`grid-area: ${area};`} data-open={i}
+                    aria-label={area === 'more' ? `Zobrazit všech ${all.length} fotek` : `Zvětšit: ${all[i].label}`}>
+                    <Photo file={all[i].file} alt={all[i].label} ratio="auto" sizes={sizes[i]} widths={[480, 720, 960, 1280]} class="space-photo" />
+                    {area === 'more'
+                      ? <span class="space-more"><strong>+{rest}</strong> dalších fotek</span>
+                      : <span class="space-cap">{all[i].label}</span>}
+                </button>
             ))}
-
-            <div class="space-info reveal delay-3" style="grid-area: info;">
-                <span class="space-info-label">Kde nás najdete</span>
-                <ul>
-                    <li><Icon name="map-pin" /><span>{site.address.full}</span></li>
-                    <li><Icon name="activity" /><span>{site.address.transport}</span></li>
-                    <li><Icon name="check" /><span>{site.address.parking}</span></li>
-                    <li><Icon name="clock" /><span>{hours}</span></li>
-                </ul>
-                <a href={site.address.mapsUrl} target="_blank" rel="noopener" class="space-map">Otevřít mapu <Icon name="arrow-right" strokeWidth="2.5" /></a>
-            </div>
         </div>
     </div>
+
+    <dialog class="lightbox" data-lightbox aria-label="Fotogalerie prostoru">
+        <div class="lb-top">
+            <span class="lb-count" data-count></span>
+            <button type="button" class="lb-btn" data-close aria-label="Zavřít"><Icon name="x" /></button>
+        </div>
+        <figure class="lb-stage">
+            <img data-img alt="" />
+            <figcaption data-cap></figcaption>
+        </figure>
+        <button type="button" class="lb-btn lb-prev" data-prev aria-label="Předchozí fotka"><Icon name="arrow-left" /></button>
+        <button type="button" class="lb-btn lb-next" data-next aria-label="Další fotka"><Icon name="arrow-right" /></button>
+    </dialog>
+    <script type="application/json" data-photos set:html={JSON.stringify(large)} />
 </section>
+
+<script>
+    const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+    const data = document.querySelector('[data-photos]');
+    if (dlg && data) {
+        const list: Array<{ src: string; w: number; h: number; label: string }> = JSON.parse(data.textContent || '[]');
+        const img = dlg.querySelector<HTMLImageElement>('[data-img]')!;
+        const cap = dlg.querySelector('[data-cap]')!;
+        const count = dlg.querySelector('[data-count]')!;
+        let at = 0;
+        const show = (i: number) => {
+            at = (i + list.length) % list.length;
+            const p = list[at];
+            img.classList.remove('is-in');
+            img.src = p.src; img.width = p.w; img.height = p.h; img.alt = p.label;
+            cap.textContent = p.label;
+            count.textContent = `${at + 1} / ${list.length}`;
+            // preload the neighbours
+            [at + 1, at - 1].forEach((n) => { const q = list[(n + list.length) % list.length]; const pre = new Image(); pre.src = q.src; });
+        };
+        img.addEventListener('load', () => img.classList.add('is-in'));
+        document.querySelectorAll<HTMLElement>('[data-open]').forEach((b) => b.addEventListener('click', () => {
+            show(Number(b.dataset.open));
+            dlg.showModal();
+            document.documentElement.style.overflow = 'hidden';
+        }));
+        dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+        dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+        dlg.querySelector('[data-prev]')!.addEventListener('click', () => show(at - 1));
+        dlg.querySelector('[data-next]')!.addEventListener('click', () => show(at + 1));
+        // a click on the dark area around the photo closes
+        dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target as HTMLElement).classList.contains('lb-stage')) dlg.close(); });
+        dlg.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') show(at + 1);
+            if (e.key === 'ArrowLeft') show(at - 1);
+        });
+        let x0: number | null = null;
+        dlg.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+        dlg.addEventListener('touchend', (e) => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+    }
+</script>
 
 <style>
     /* Light grey: alternates with the white team section above */
@@ -69,15 +134,27 @@ const hours = site.hours.map((h) => `${h.days} ${h.time}`).join(', ');
         grid-template-rows: 250px 250px 300px;
         grid-template-areas:
             "gym  detail therapy"
-            "gym  detail info"
-            "gym2 therapy2 therapy2";
+            "gym  detail therapy2"
+            "gym2 more   more";
         gap: var(--space-16);
     }
-    .space-tile { position: relative; margin: 0; min-height: 0; border-radius: var(--radius-lg); overflow: hidden; }
+    .space-tile {
+        position: relative;
+        display: block;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        cursor: zoom-in;
+        background: var(--color-brand-subtle);
+        text-align: left;
+    }
+    .space-tile:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
     .space-tile :global(.space-photo) { width: 100%; height: 100%; border-radius: 0; }
     .space-tile :global(.space-photo img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-slow) var(--ease-standard); }
     .space-tile:hover :global(.space-photo img) { transform: scale(1.04); }
-    .space-tile figcaption {
+    .space-cap {
         position: absolute;
         left: var(--space-16);
         bottom: var(--space-16);
@@ -93,66 +170,125 @@ const hours = site.hours.map((h) => `${h.days} ${h.time}`).join(', ');
         font-size: var(--text-sm);
         box-shadow: var(--shadow-sm);
     }
-    .space-tile figcaption::before {
+    .space-cap::before {
         content: '';
         width: 16px;
         height: 5px;
         border-radius: var(--radius-pill);
         background: var(--color-accent);
     }
-
-    .space-info {
+    /* Last tile: dimmed photo with "+N dalších fotek" */
+    .space-tile--more { cursor: pointer; }
+    .space-tile--more::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--color-surface-inverse);
+        opacity: .55; /* lint-allow */
+        transition: opacity var(--duration-base) var(--ease-standard);
+    }
+    .space-tile--more:hover::after { opacity: .4; /* lint-allow */ }
+    .space-more {
+        position: absolute;
+        inset: 0;
+        z-index: var(--z-raised);
         display: flex;
         flex-direction: column;
-        padding: var(--space-24);
-        border-radius: var(--radius-lg);
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-4);
+        color: var(--color-text-inverse);
+        font-family: var(--font-heading);
+        font-weight: var(--fw-semibold);
+        font-size: var(--text-lg);
+    }
+    .space-more strong { font-size: var(--text-display-sm); line-height: var(--leading-none); }
+
+    /* Viewer */
+    .lightbox {
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
         background: var(--color-surface-inverse);
         color: var(--color-text-inverse);
     }
-    .space-info-label {
-        font-family: var(--font-heading);
-        font-weight: var(--fw-bold);
-        font-size: var(--text-xs);
-        letter-spacing: var(--tracking-label);
-        text-transform: uppercase;
-        color: var(--color-accent);
-        margin-bottom: var(--space-16);
-    }
-    .space-info ul { list-style: none; display: grid; gap: var(--space-8); }
-    .space-info li { display: flex; gap: var(--space-8); align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-text-inverse-strong); }
-    .space-info li :global(svg) { width: 16px; height: 16px; flex-shrink: 0; color: var(--color-accent); margin-top: 1px; /* lint-allow */ }
-    .space-map {
-        margin-top: auto;
-        display: inline-flex;
+    .lightbox::backdrop { background: var(--color-surface-inverse); }
+    .lightbox[open] { display: grid; grid-template-rows: auto 1fr; animation: lb-in var(--duration-base) var(--ease-standard); }
+    @keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+    .lb-top {
+        display: flex;
+        justify-content: space-between;
         align-items: center;
-        gap: var(--space-8);
-        font-family: var(--font-heading);
-        font-weight: var(--fw-semibold);
-        color: var(--color-text-inverse);
-        padding-top: var(--space-16);
+        padding: var(--space-16) var(--space-24);
     }
-    .space-map :global(svg) { width: 16px; height: 16px; transition: transform var(--duration-base) var(--ease-standard); }
-    .space-map:hover :global(svg) { transform: translateX(4px); }
+    .lb-count { font-family: var(--font-heading); font-weight: var(--fw-semibold); color: var(--color-text-inverse-strong); }
+    .lb-stage {
+        margin: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-16);
+        padding: 0 var(--space-96) var(--space-32);
+    }
+    .lb-stage img {
+        max-width: 100%;
+        max-height: calc(100vh - 160px); /* lint-allow */
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: var(--radius-md);
+        opacity: 0;
+        transition: opacity var(--duration-base) var(--ease-standard);
+    }
+    .lb-stage img.is-in { opacity: 1; }
+    .lb-stage figcaption { font-family: var(--font-heading); font-weight: var(--fw-semibold); color: var(--color-text-inverse); }
+    .lb-btn {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: var(--radius-round);
+        background: var(--color-fill-inverse);
+        color: var(--color-text-inverse);
+        cursor: pointer;
+        transition: background var(--duration-base) var(--ease-standard);
+    }
+    .lb-btn:hover { background: var(--color-border-inverse-strong); }
+    .lb-btn :global(svg) { width: 22px; height: 22px; }
+    .lb-prev, .lb-next { position: fixed; top: 50%; transform: translateY(-50%); }
+    .lb-prev { left: var(--space-24); }
+    .lb-next { right: var(--space-24); }
 
     @media (max-width: 1024px) {
-        .space-grid { grid-template-rows: 220px 260px 260px; }
+        .space-grid { grid-template-rows: 220px 220px 260px; }
     }
     @media (max-width: 900px) {
         .space-head { grid-template-columns: 1fr; gap: var(--space-16); margin-bottom: var(--space-32); }
         .space-grid {
             grid-template-columns: 1fr 1fr;
-            grid-template-rows: 260px 200px 200px 220px auto;
+            grid-template-rows: 260px 200px 200px 200px;
             grid-template-areas:
                 "gym gym"
                 "therapy detail"
-                "gym2 detail"
-                "therapy2 therapy2"
-                "info info";
+                "therapy2 detail"
+                "gym2 more";
         }
     }
     @media (max-width: 768px) {
-        .space-grid { gap: var(--space-12); grid-template-rows: 220px 170px 170px 200px auto; }
-        .space-tile figcaption { left: var(--space-8); bottom: var(--space-8); font-size: var(--text-xs); padding: var(--space-4) var(--space-12); }
-        .space-tile figcaption::before { display: none; }
+        .space-grid { gap: var(--space-12); grid-template-rows: 220px 170px 170px 170px; }
+        .space-cap { left: var(--space-8); bottom: var(--space-8); font-size: var(--text-xs); padding: var(--space-4) var(--space-12); }
+        .space-cap::before { display: none; }
+        .space-more { font-size: var(--text-sm); }
+        .space-more strong { font-size: var(--text-3xl); }
+        .lb-stage { padding: 0 var(--space-12) var(--space-24); }
+        .lb-prev, .lb-next { top: auto; bottom: var(--space-24); transform: none; }
+        .lb-stage img { max-height: calc(100vh - 220px); /* lint-allow */ }
     }
 </style>

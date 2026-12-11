@@ -50,7 +50,15 @@
     ],
     "label": "// O nás",
     "title": "O nás",
-    "text": "Fyzioterapeuti a trenéři, kteří vám pomůžou znovu věřit vlastnímu tělu. Kdo jsme, jak přemýšlíme a kde nás najdete."
+    "text": "Fyzioterapeuti a trenéři, kteří vám pomůžou znovu věřit vlastnímu tělu. Kdo jsme, jak přemýšlíme a kde nás najdete.",
+    "spaceMoreLabels": [
+      "Skupinová lekce",
+      "Fyzio 1:1 na lehátku",
+      "Trénink s TRX",
+      "Úvodní konzultace",
+      "Tým ARK",
+      "Kondice na airbiku"
+    ]
   },
   "kontakt": {
     "label": "// Kontakt",

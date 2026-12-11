@@ -138,5 +138,13 @@
         }
       ]
     }
-  }
+  },
+  "prostorMore": [
+    "skupinova-lekce.jpg",
+    "fyzio-lehatko.jpg",
+    "akce-trx-cely.jpg",
+    "spoluprace-konzultace.jpg",
+    "kontakt-tym.jpg",
+    "akce-kolo.jpg"
+  ]
 }
