@@ -26,6 +26,7 @@
   --coral-500: #FF5252;
   --ink-950: #0F0F1A;
   --gray-50: #FAFAFA;
+  --gray-100: #F1F2F4;
   --gray-200: #E5E7EB;
   --gray-600: #4B5563;
   --white: #FFFFFF;
@@ -72,6 +73,7 @@
   /* Surfaces */
   --color-surface: var(--white);
   --color-surface-alt: var(--gray-50);
+  --color-fill-subtle: var(--gray-100);                        /* soft pills on white (current nav page) */
   --color-surface-inverse: var(--ink-950);
   --color-surface-inverse-raised: rgba(255, 255, 255, 0.05);  /* cards on dark */
   --color-surface-inverse-raised-hover: rgba(255, 255, 255, 0.08);
