@@ -47,7 +47,9 @@ const CARD = { widths: [260, 360, 520, 780], sizes: '(max-width: 900px) 50vw, 26
         grid-template-columns: repeat(4, 1fr);
         gap: var(--space-20);
     }
+    .team-card:active { scale: .98; }
     .team-card {
+        transition: scale var(--duration-fast) var(--ease-standard);
         display: block;
         position: relative;
         aspect-ratio: 3 / 4;

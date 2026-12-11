@@ -48,9 +48,13 @@ const classes = [
     cursor: pointer;
     position: relative;
     overflow: hidden;
-    transition: all var(--duration-base) var(--ease-standard);
+    transition: background-color var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard),
+      color var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-out-expo);
   }
   .btn:hover { transform: translateY(-2px); }
+  /* Press: a quick squeeze, so a tap feels answered */
+  .btn:active { transform: translateY(0) scale(.97); transition-duration: var(--duration-fast); }
   .btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   .btn :global(svg) { width: 18px; height: 18px; transition: transform var(--duration-base) var(--ease-standard); }
   .btn:hover :global(svg) { transform: translateX(4px); }

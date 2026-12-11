@@ -87,7 +87,10 @@ const people = team.map((p) => {
     .profile-intro { font-size: var(--text-lg); color: var(--color-text); }
     .profile-bio p { margin-top: var(--space-16); }
 
-    .profile-more { margin-top: var(--space-16); }
+    .profile-more { margin-top: var(--space-16); interpolate-size: allow-keywords; }
+    /* Smooth height when the story opens (browsers that support ::details-content; others just open) */
+    .profile-more::details-content { height: 0; overflow: hidden; transition: height var(--duration-slow) var(--ease-out-expo), content-visibility var(--duration-slow) allow-discrete; }
+    .profile-more[open]::details-content { height: auto; }
     .profile-more summary {
         list-style: none;
         display: inline-flex;

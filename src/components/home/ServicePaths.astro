@@ -45,10 +45,11 @@ const fileFor: Record<string, string> = { konzultace: photos.konzultace, trenink
         flex-direction: column;
         color: var(--color-text);
         margin-left: calc(var(--space-16) - var(--slant));
-        transition: flex-grow var(--duration-slow) var(--ease-standard);
+        transition: flex-grow var(--duration-slow) var(--ease-out-expo), scale var(--duration-fast) var(--ease-standard);
     }
     .panel:first-child { margin-left: 0; }
     .panel:hover, .panel:focus-visible { flex-grow: 1.5; outline: none; }
+    .panel:active { scale: .99; }
     .panel-photo {
         position: relative;
         display: block;

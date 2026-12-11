@@ -17,50 +17,37 @@ h1, h2, h3, h4 {
 }
 a { text-decoration: none; color: inherit; }
 
-/* Scroll reveal. Zero specificity (:where), so any component rule wins over it,
-   exactly as when these rules came first in one stylesheet. Only active when the page's
-   script runs (class "js" on <html>, set in Base.astro): without JavaScript nothing is hidden. */
-:where(.js .reveal) {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all var(--duration-reveal) var(--ease-standard);
+/* Scroll reveal. Zero specificity (:where), so any component rule wins over it. Only active when the
+   page's script runs (class "js" on <html>, set in Base.astro): without JavaScript nothing is hidden.
+   It is a keyframe animation on opacity + the separate `translate` / `scale` properties, so it never
+   fights a component's own `transform` or `transition` (hover lifts stay instant, no inherited delay).
+   .delay-N staggers items; prefers-reduced-motion shows everything at once. */
+:where(.js .reveal, .js .reveal-left, .js .reveal-right, .js .reveal-scale) { opacity: 0; }
+:where(.js .reveal.active) { animation: reveal-up var(--duration-reveal) var(--ease-out-expo) both; }
+:where(.js .reveal-left.active) { animation: reveal-left var(--duration-reveal) var(--ease-out-expo) both; }
+:where(.js .reveal-right.active) { animation: reveal-right var(--duration-reveal) var(--ease-out-expo) both; }
+:where(.js .reveal-scale.active) { animation: reveal-scale var(--duration-reveal) var(--ease-out-expo) both; }
+@keyframes reveal-up { from { opacity: 0; translate: 0 var(--reveal-shift); } to { opacity: 1; translate: none; } }
+@keyframes reveal-left { from { opacity: 0; translate: calc(-1 * var(--reveal-shift)) 0; } to { opacity: 1; translate: none; } }
+@keyframes reveal-right { from { opacity: 0; translate: var(--reveal-shift) 0; } to { opacity: 1; translate: none; } }
+@keyframes reveal-scale { from { opacity: 0; scale: .96; } to { opacity: 1; scale: none; } }
+:where(.delay-1) { animation-delay: calc(var(--duration-stagger) * 1); }
+:where(.delay-2) { animation-delay: calc(var(--duration-stagger) * 2); }
+:where(.delay-3) { animation-delay: calc(var(--duration-stagger) * 3); }
+:where(.delay-4) { animation-delay: calc(var(--duration-stagger) * 4); }
+:where(.delay-5) { animation-delay: calc(var(--duration-stagger) * 5); }
+
+/* Page-to-page: a short cross-fade (browsers with cross-document view transitions); the floating
+   navbar stays put instead of fading. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--duration-base); animation-timing-function: var(--ease-standard); }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.js .reveal, .js .reveal-left, .js .reveal-right, .js .reveal-scale) { opacity: 1; animation: none !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-iteration-count: 1 !important; } /* lint-allow */
+  @view-transition { navigation: none; }
 }
-:where(.js .reveal.active) {
-  opacity: 1;
-  transform: translateY(0);
-}
-:where(.js .reveal-left) {
-  opacity: 0;
-  transform: translateX(-40px);
-  transition: all var(--duration-reveal) var(--ease-standard);
-}
-:where(.js .reveal-left.active) {
-  opacity: 1;
-  transform: translateX(0);
-}
-:where(.js .reveal-right) {
-  opacity: 0;
-  transform: translateX(40px);
-  transition: all var(--duration-reveal) var(--ease-standard);
-}
-:where(.js .reveal-right.active) {
-  opacity: 1;
-  transform: translateX(0);
-}
-:where(.js .reveal-scale) {
-  opacity: 0;
-  transform: scale(0.9);
-  transition: all var(--duration-reveal) var(--ease-standard);
-}
-:where(.js .reveal-scale.active) {
-  opacity: 1;
-  transform: scale(1);
-}
-:where(.delay-1) { transition-delay: calc(var(--duration-stagger) * 1); }
-:where(.delay-2) { transition-delay: calc(var(--duration-stagger) * 2); }
-:where(.delay-3) { transition-delay: calc(var(--duration-stagger) * 3); }
-:where(.delay-4) { transition-delay: calc(var(--duration-stagger) * 4); }
-:where(.delay-5) { transition-delay: calc(var(--duration-stagger) * 5); }
 
 /* Layout */
 .container { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-24); }

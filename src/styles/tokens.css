@@ -175,7 +175,8 @@
   --duration-fast: 0.15s;
   --duration-base: 0.3s;
   --duration-slow: 0.5s;
-  --duration-reveal: 0.8s;
+  --duration-reveal: 0.9s;
+  --reveal-shift: 28px;           /* how far revealed items travel in */
   --duration-entrance: 1.25s;      /* hero entrance moves */
   --duration-stagger: 0.1s;       /* step between revealed items */
   --duration-pulse: 2s;

@@ -42,7 +42,11 @@ const { steps, class: className } = Astro.props;
         height: 2px;
         background: linear-gradient(90deg, var(--color-brand), var(--color-accent));
         z-index: var(--z-base);
+        transform-origin: left;
     }
+    /* The line draws from 1 to 3 once the steps scroll into view */
+    :global(.js) .stepper-wrapper.reveal .stepper::before { transform: scaleX(0); transition: transform var(--duration-entrance) var(--ease-out-expo) var(--duration-slow); }
+    :global(.js) .stepper-wrapper.reveal.active .stepper::before { transform: none; }
     .step {
         display: flex;
         flex-direction: column;

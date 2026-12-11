@@ -17,7 +17,7 @@ const { title, text, tiles = [], link } = Astro.props;
 ---
 <header class="spol-hero">
     <div class="container">
-        <div class="spol-top">
+        <div class="spol-top reveal">
             <div>
                 <h1>{title}</h1>
                 <p class="spol-lead">{text}</p>
@@ -27,7 +27,7 @@ const { title, text, tiles = [], link } = Astro.props;
 
         {tiles.length > 0 && <ol class="spol-paths">
             {tiles.map((p, i) => (
-                <li>
+                <li class={`reveal delay-${i + 1}`}>
                     <a href={p.href} class="spol-tile" {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}>
                         <span class="spol-tile-inner">
                             <span class="spol-num" aria-hidden="true">0{i + 1}</span>
@@ -77,9 +77,10 @@ const { title, text, tiles = [], link } = Astro.props;
         border-radius: var(--radius-md);
         box-shadow: var(--shadow-lg);
         transform: skewX(var(--slant-angle));
-        transition: transform var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard);
+        transition: transform var(--duration-base) var(--ease-out-expo), box-shadow var(--duration-base) var(--ease-standard), scale var(--duration-fast) var(--ease-standard);
     }
     .spol-tile:hover { transform: skewX(var(--slant-angle)) translateY(-4px); box-shadow: var(--shadow-xl); }
+    .spol-tile:active { scale: .98; }
     .spol-tile:focus-visible { outline: 2px solid var(--color-text-inverse); outline-offset: 4px; }
     .spol-tile-inner {
         display: grid;

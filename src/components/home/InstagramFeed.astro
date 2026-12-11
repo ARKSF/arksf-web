@@ -73,7 +73,8 @@ const { label, title, subtitle, handle, action } = home.instagram;
         gap: var(--space-40) var(--space-grid-gap);
         margin-bottom: var(--space-48);
     }
-    .insta-card { display: flex; flex-direction: column; gap: var(--space-12); color: var(--color-text); }
+    .insta-card:not(.insta-card--sample):active { scale: .98; }
+    .insta-card { transition: scale var(--duration-fast) var(--ease-standard); display: flex; flex-direction: column; gap: var(--space-12); color: var(--color-text); }
     .insta-card:focus-visible { outline: none; }
     .insta-card:focus-visible .insta-photo { box-shadow: var(--focus-ring); }
     .insta-photo {

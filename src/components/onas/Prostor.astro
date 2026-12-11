@@ -150,6 +150,8 @@ const large = await Promise.all(all.map(async (p) => {
         background: var(--color-brand-subtle);
         text-align: left;
     }
+    .space-tile { transition: scale var(--duration-fast) var(--ease-standard); }
+    .space-tile:active { scale: .98; }
     .space-tile:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
     .space-tile :global(.space-photo) { width: 100%; height: 100%; border-radius: 0; }
     .space-tile :global(.space-photo img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-slow) var(--ease-standard); }
