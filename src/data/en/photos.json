@@ -2,7 +2,7 @@
   "_help": "Save photos to src/assets/photos/ and write the file name here. Empty value = a gray placeholder frame is shown on the website.",
   "hero": "hero-trenink-trx.jpg",
   "konzultace": "fyzio-lehatko-cc.jpg",
-  "treninky": "individualni-trenink.jpg",
+  "treninky": "trenink-seniorka-cinka.jpg",
   "skupinove": "skupinova-lekce.jpg",
   "prostor": [
     "prostor-gym-cc.jpg",
@@ -89,8 +89,8 @@
           "href": "services.html#konzultace"
         },
         {
-          "file": "individualni-trenink.jpg",
-          "position": "50% 42%",
+          "file": "trenink-senior-trx.jpg",
+          "position": "50% 32%",
           "label": "Personal training",
           "href": "services.html#treninky"
         },
