@@ -1,29 +1,25 @@
 ---
 // Site footer, the same on every page. Links come from src/data/nav.json.
-// Top: the brand line "Bez strachu z pohybu" next to the ARK illustration, set as a tilted sticker:
-// it straightens on hover, the coral loop draws itself when the footer scrolls in and the dot floats.
+// Brand column: the ARK illustration as a small tilted sticker (straightens on hover, the coral loop
+// draws itself when it scrolls in, the dot floats), the logo, tagline and an Instagram pill.
 import LogoExtended from './LogoExtended.astro';
 import HeroIllustration from './home/HeroIllustration.astro';
-import { home } from '../lib/content';
 import Icon from './Icon.astro';
 import site from '../data/site.json';
 import nav from '../data/nav.json';
 ---
 <footer class="footer">
     <div class="container">
-        <div class="footer-hero">
-            <div class="footer-hero-text reveal">
-                <p class="footer-claim">{home.about.badge}.</p>
-                <p class="footer-tagline">{site.tagline}</p>
-                <a href={site.instagram} target="_blank" rel="noopener" class="footer-insta"><Icon name="instagram" /> @ark_sila_fyzio</a>
-            </div>
-            <div class="footer-art reveal-scale delay-2">
-                <HeroIllustration class="footer-illustration" />
-            </div>
-        </div>
         <div class="footer-grid">
             <div class="footer-brand">
-                <LogoExtended class="logo-extended" />
+                <div class="footer-art reveal-scale">
+                    <HeroIllustration class="footer-illustration" />
+                </div>
+                <div>
+                    <LogoExtended class="logo-extended" />
+                    <p class="footer-tagline">{site.tagline}</p>
+                    <a href={site.instagram} target="_blank" rel="noopener" class="footer-insta"><Icon name="instagram" /> @ark_sila_fyzio</a>
+                </div>
             </div>
             <div class="footer-nav-columns">
                 <div>
@@ -55,36 +51,19 @@ import nav from '../data/nav.json';
     .footer {
         background: var(--color-surface-inverse);
         color: var(--color-text-inverse);
-        padding: var(--space-80) 0 var(--space-24);
+        padding: var(--space-64) 0 var(--space-24);
         overflow: hidden;
     }
 
-    /* Brand line + illustration */
-    .footer-hero {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        gap: var(--space-48);
-        padding-bottom: var(--space-64);
-        margin-bottom: var(--space-48);
-        border-bottom: 1px solid var(--color-border-inverse);
-    }
-    .footer-claim {
-        font-family: var(--font-heading);
-        font-weight: var(--fw-bold);
-        font-size: var(--text-display-sm);
-        line-height: var(--leading-none);
-        letter-spacing: var(--tracking-tight);
-        color: var(--color-text-inverse);
-        margin-bottom: var(--space-20);
-    }
-    .footer-tagline { font-size: var(--text-lg); color: var(--color-text-inverse-muted); max-width: 440px; margin-bottom: var(--space-24); }
+    .footer-brand { display: flex; gap: var(--space-32); align-items: flex-start; }
+    .footer-tagline { font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--color-text-inverse-muted); max-width: 280px; margin-bottom: var(--space-16); }
     .footer-insta {
         display: inline-flex;
         align-items: center;
         gap: var(--space-8);
         font-family: var(--font-heading);
         font-weight: var(--fw-semibold);
+        font-size: var(--text-sm);
         color: var(--color-text-inverse);
         padding: var(--space-8) var(--space-16);
         border-radius: var(--radius-pill);
@@ -92,17 +71,17 @@ import nav from '../data/nav.json';
         transition: background var(--duration-base) var(--ease-standard), translate var(--duration-base) var(--ease-out-expo);
     }
     .footer-insta:hover { background: var(--color-accent); color: var(--color-text-on-accent); translate: 0 -2px; }
-    .footer-insta :global(svg) { width: 18px; height: 18px; }
+    .footer-insta :global(svg) { width: 16px; height: 16px; }
 
     .footer-art { perspective: 800px; }
     .footer-art :global(.footer-illustration) {
         display: block;
-        width: 300px;
+        width: 120px;
         height: auto;
         overflow: visible;
         transform: rotate(-6deg);
         transition: transform var(--duration-slow) var(--ease-out-expo);
-        filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .35)); /* lint-allow */
+        filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .35)); /* lint-allow */
     }
     .footer-art:hover :global(.footer-illustration) { transform: rotate(0deg) scale(1.03); }
     .footer-art :global(.ark-illustration-card) { stroke: none; }
@@ -126,9 +105,9 @@ import nav from '../data/nav.json';
         gap: var(--space-32);
     }
     .footer-brand .logo-extended {
-        height: 56px;
+        height: 44px;
         width: auto;
-        margin-bottom: var(--space-20);
+        margin-bottom: var(--space-12);
     }
     .footer h4 { font-size: var(--text-sm); margin-bottom: var(--space-16); }
     .footer-links { list-style: none; }
@@ -157,14 +136,9 @@ import nav from '../data/nav.json';
 
     @media (max-width: 900px) {
         .footer-grid { grid-template-columns: 1fr; gap: var(--space-40); }
-        .footer-hero { grid-template-columns: 1fr; gap: var(--space-32); }
-        .footer-art { order: -1; }
-        .footer-art :global(.footer-illustration) { width: 200px; }
     }
     @media (max-width: 768px) {
-        .footer { padding-top: var(--space-64); }
-        .footer-claim { font-size: var(--text-4xl); }
-        .footer-hero { padding-bottom: var(--space-48); margin-bottom: var(--space-40); }
+        .footer-art :global(.footer-illustration) { width: 96px; }
     }
     @media (prefers-reduced-motion: reduce) {
         .footer-art :global(.ark-ill-head) { animation: none; }
