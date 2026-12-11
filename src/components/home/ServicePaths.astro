@@ -25,7 +25,7 @@ const fileFor: Record<string, string> = { konzultace: photos.konzultace, trenink
                 <a href={`spoluprace.html#${item.id}`} class={`panel panel--${i + 1} reveal delay-${i + 1}`}>
                     <span class="panel-photo"><Image src={pic(fileFor[item.id])} alt="" widths={[640, 960, 1280, 1600]} sizes="(max-width: 900px) 100vw, 620px" quality={85} /></span>
                     <span class="panel-body">
-                        <span class="panel-num">0{i + 1} //</span>
+                        <span class="panel-num">// 0{i + 1}</span>
                         <span class="panel-title">{item.title}</span>
                         <span class="panel-text">{item.text}</span>
                     </span>

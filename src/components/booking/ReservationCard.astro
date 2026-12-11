@@ -1,5 +1,5 @@
 ---
-// Booking page card: icon, title, text and one action (slot).
+// Booking page card: icon, title, text and one action (slot) at the bottom; two sit side by side.
 import Icon from '../Icon.astro';
 import type { IconName } from '../icons';
 
@@ -7,10 +7,11 @@ interface Props {
   icon: IconName;
   title: string;
   text: string;
+  class?: string;
 }
-const { icon, title, text } = Astro.props;
+const { icon, title, text, class: className } = Astro.props;
 ---
-<div class="card">
+<div class:list={['card', className]}>
     <div class="card-icon">
         <Icon name={icon} />
     </div>
@@ -24,19 +25,24 @@ const { icon, title, text } = Astro.props;
 </div>
 
 <style>
-    .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-32); display: flex; align-items: center; gap: var(--space-24); transition: all var(--duration-base) var(--ease-standard); }
-    .card:hover { border-color: var(--color-brand); box-shadow: var(--shadow-md); transform: translateY(-4px); }
-    .card-icon { width: 64px; height: 64px; background: var(--color-brand-subtle); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all var(--duration-base) var(--ease-standard); }
-    .card:hover .card-icon { background: var(--color-brand); }
-    .card-icon svg { width: 28px; height: 28px; color: var(--color-brand); transition: color var(--duration-base) var(--ease-standard); }
-    .card:hover .card-icon svg { color: var(--color-text-inverse); }
+    .card {
+        height: 100%;
+        background: var(--color-surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        padding: var(--space-32);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-20);
+        transition: box-shadow var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-out-expo);
+    }
+    .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .card-icon { width: 56px; height: 56px; background: var(--color-brand-subtle); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; }
+    .card-icon :global(svg) { width: 26px; height: 26px; color: var(--color-brand); }
     .card-content { flex: 1; }
-    .card-content h3 { font-size: var(--text-xl); margin-bottom: var(--space-8); }
-    .card-content p { color: var(--color-text-muted); font-size: var(--text-base); margin: 0; }
-    .card-action { flex-shrink: 0; }
-
+    .card-content h3 { font-size: var(--text-2xl); margin-bottom: var(--space-8); }
+    .card-content p { color: var(--color-text-muted); font-size: var(--text-base); line-height: var(--leading-relaxed); margin: 0; }
     @media (max-width: 768px) {
-        .card { flex-direction: column; text-align: center; }
-        .card-action { width: 100%; }
+        .card { padding: var(--space-24); }
     }
 </style>

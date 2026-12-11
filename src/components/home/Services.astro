@@ -174,7 +174,9 @@ const { services } = home;
     @media (max-width: 768px) {
         .services-inner { padding: var(--space-section-mobile) var(--space-16); }
         .services-head { margin-bottom: var(--space-40); }
-        .stack { --card-h: 150px; --card-gap: var(--space-8); --travel: 22vh; padding: 0 var(--space-12); }
+        /* Phones: shorter scroll between cards and after the last one, so there is less empty dark */
+        .stack { --card-h: 150px; --card-gap: var(--space-8); --travel: 10vh; padding: 0 var(--space-12); }
+        .stack::after { height: 18vh; }
         .stack-inner { grid-template-columns: 1fr; gap: var(--space-4); }
         .stack-card {
             padding: 0 var(--space-40);

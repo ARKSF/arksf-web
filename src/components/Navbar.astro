@@ -18,7 +18,7 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
         <ul class="nav-menu">
             {nav.pages.map((p) => <li><a href={p.href} class="nav-link" aria-current={isCurrent(p.href) ? 'page' : undefined}>{p.label}</a></li>)}
         </ul>
-        <div class="nav-cta"><Button href={nav.booking.href} variant="primary" size="sm">{nav.booking.label}</Button></div>
+        <div class="nav-cta"><Button href={nav.booking.href} variant="accent" size="sm">{nav.booking.label}</Button></div>
         <button class="nav-toggle" data-menu-toggle aria-label="Menu" aria-controls="mobileNav">
             <span></span><span></span><span></span>
         </button>
@@ -34,7 +34,7 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
         <li><a href="index.html" aria-current={path === '/' || path.endsWith('/index.html') ? 'page' : undefined}>Úvod</a></li>
         {nav.pages.map((p) => <li><a href={p.href} aria-current={isCurrent(p.href) ? 'page' : undefined}>{p.label}</a></li>)}
     </ul>
-    <Button href={nav.booking.href} variant="primary" block>{nav.booking.label}</Button>
+    <Button href={nav.booking.href} variant="accent" block>{nav.booking.label}</Button>
 </div>
 
 <script>
