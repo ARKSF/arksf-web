@@ -31,7 +31,7 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
                 <a href={twins.cs} hreflang="cs" lang="cs" data-lang-link="cs" aria-current={lang === 'cs' ? 'true' : undefined} title={lang === 'en' ? otherUi.lang.switchTo : undefined}>CZ</a>
                 <a href={twins.en} hreflang="en" lang="en" data-lang-link="en" aria-current={lang === 'en' ? 'true' : undefined} title={lang === 'cs' ? otherUi.lang.switchTo : undefined}>EN</a>
             </div>
-            <Button href={nav.booking.href} variant="accent" size="sm">{nav.booking.label}</Button>
+            <Button href={nav.booking.href} variant="primary" size="sm">{nav.booking.label}</Button>
         </div>
         <button class="nav-toggle" data-menu-toggle aria-label={ui.nav.openMenu} aria-controls="mobileNav">
             <span></span><span></span><span></span>
@@ -48,7 +48,7 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
         <li><a href="index.html" aria-current={path === '/' || path.endsWith('/index.html') ? 'page' : undefined}>{ui.nav.home}</a></li>
         {nav.pages.map((p) => <li><a href={p.href} aria-current={isCurrent(p.href) ? 'page' : undefined}>{p.label}</a></li>)}
     </ul>
-    <Button href={nav.booking.href} variant="accent" block>{nav.booking.label}</Button>
+    <Button href={nav.booking.href} variant="primary" block>{nav.booking.label}</Button>
     <div class="mobile-lang" role="group" aria-label={ui.lang.label}>
         <a href={twins.cs} hreflang="cs" lang="cs" data-lang-link="cs" aria-current={lang === 'cs' ? 'true' : undefined}>Čeština</a>
         <a href={twins.en} hreflang="en" lang="en" data-lang-link="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a>
