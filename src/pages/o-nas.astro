@@ -10,14 +10,20 @@ import TeamProfiles from '../components/TeamProfiles.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import Gallery from '../components/Gallery.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { pages, photos } from '../lib/content';
+import { pages, photos, home } from '../lib/content';
+const approach = home.approach;
 
 const page = pages.onas;
 ---
 <Base title="O nás" description={page.description} path="/o-nas.html">
     <Navbar />
     <main>
-        <PageHero label={page.label} title={page.title} text={page.text} photo={photos.pages.onas} photoAlt="Tým ARK při rozhovoru" />
+        <PageHero title={page.title} text={page.text} link={{ label: 'Rezervace', href: 'rezervace.html' }}
+            tiles={[
+                { href: '#pristup', label: approach.label.replace('// ', ''), title: approach.title },
+                { href: '#tym', label: home.team.label.replace('// ', ''), title: home.team.title },
+                { href: '#prostor', label: page.spaceLabel.replace('// ', ''), title: page.spaceTitle },
+            ]} />
         <Approach />
         <About />
         <TeamProfiles />

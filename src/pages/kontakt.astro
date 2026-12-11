@@ -4,14 +4,19 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import PageHero from '../components/PageHero.astro';
 import Contact from '../components/home/Contact.astro';
-import { pages, photos } from '../lib/content';
+import { pages, site } from '../lib/content';
 
 const page = pages.kontakt;
 ---
 <Base title="Kontakt" description={page.description} path="/kontakt.html">
     <Navbar />
     <main>
-        <PageHero label={page.label} title={page.title} text={page.text} photo={photos.pages.kontakt} photoAlt="Tým ARK – Síla & Fyzio" />
+        <PageHero title={page.title} text={page.text} link={{ label: 'Rezervace online', href: 'rezervace.html' }}
+            tiles={[
+                { href: site.phone.href, label: 'Telefon', title: site.phone.display },
+                { href: `mailto:${site.email}`, label: 'E-mail', title: site.email },
+                { href: site.address.mapsUrl, label: 'Adresa', title: site.address.full, external: true },
+            ]} />
         <Contact />
     </main>
     <Footer />
