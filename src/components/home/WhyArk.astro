@@ -1,0 +1,295 @@
+---
+// "Proč ARK?" on the home page, in the language of the brand's print and Instagram material:
+// a solid brand-violet field, // label, big bold statements, coral pill bars and the speed lines
+// from the logo shirts.
+// Desktop: the section pins while you scroll and steps through the four values one at a time;
+// the four pills on top fill as you go and can be clicked to jump to a value, the speed lines
+// slide along with the progress. Phones and prefers-reduced-motion: a plain list, each value's
+// pill grows when it comes into view. The About page keeps its own module (About.astro).
+import Icon from '../Icon.astro';
+import { home } from '../../lib/content';
+
+const { about } = home;
+const n = about.values.length;
+---
+<section class="why" id="o-nas" data-why style={`--steps: ${n};`}>
+    <div class="why-pin">
+        <div class="container why-grid">
+            <div class="why-intro">
+                <span class="why-label">{about.label}</span>
+                <h2 class="why-title">{about.title}</h2>
+                <p class="why-lead">{about.lead}</p>
+                <div class="why-actions">
+                    <span class="why-chip"><i aria-hidden="true"></i>{about.badge}</span>
+                    <a href={about.more.href} class="why-more">{about.more.label} <Icon name="arrow-right" strokeWidth="2.5" /></a>
+                </div>
+            </div>
+
+            <div class="why-stage">
+                <div class="why-pills" role="tablist" aria-label="Hodnoty ARK">
+                    {about.values.map((v, i) => (
+                        <button type="button" class="why-pill" role="tab" data-why-pill={i} aria-label={v.title}><i></i></button>
+                    ))}
+                </div>
+                <ol class="why-list">
+                    {about.values.map((v, i) => (
+                        <li class="why-item" data-why-item={i}>
+                            <span class="why-num" aria-hidden="true">// 0{i + 1}</span>
+                            <h3>{v.title}</h3>
+                            <p>{v.text}</p>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+        </div>
+        <div class="why-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+</section>
+
+<script>
+    const section = document.querySelector<HTMLElement>('[data-why]');
+    if (section) {
+        const items = [...section.querySelectorAll<HTMLElement>('[data-why-item]')];
+        const pills = [...section.querySelectorAll<HTMLElement>('[data-why-pill]')];
+        const n = items.length;
+        const pinned = () => section.classList.contains('is-pinned');
+        const media = window.matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)');
+
+        const setMode = () => {
+            section.classList.toggle('is-pinned', media.matches);
+            update();
+        };
+
+        const update = () => {
+            if (!pinned()) return;
+            const rect = section.getBoundingClientRect();
+            const run = section.offsetHeight - window.innerHeight;
+            const p = Math.min(1, Math.max(0, -rect.top / run));
+            const pos = p * n;
+            const active = Math.min(n - 1, Math.floor(pos));
+            section.style.setProperty('--p', p.toFixed(4));
+            items.forEach((el, i) => {
+                el.classList.toggle('is-active', i === active);
+                el.classList.toggle('is-past', i < active);
+            });
+            pills.forEach((el, i) => {
+                el.style.setProperty('--f', Math.min(1, Math.max(0, pos - i)).toFixed(3));
+                el.setAttribute('aria-selected', String(i === active));
+            });
+        };
+
+        // Click a pill: scroll to the middle of that value's stretch
+        pills.forEach((pill, i) => pill.addEventListener('click', () => {
+            if (!pinned()) { items[i].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+            const run = section.offsetHeight - window.innerHeight;
+            window.scrollTo({ top: section.offsetTop + run * ((i + 0.5) / n), behavior: 'smooth' });
+        }));
+
+        // Unpinned (phones, reduced motion): each value's pill grows as it comes into view
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }), { threshold: 0.6 });
+        items.forEach((el) => io.observe(el));
+
+        media.addEventListener('change', setMode);
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        setMode();
+    }
+</script>
+
+<style>
+    .why {
+        --p: 1; /* scroll progress, set by the script while pinned */
+        position: relative;
+        background: var(--color-brand);
+        color: var(--color-text-inverse);
+    }
+    .why-pin {
+        position: relative;
+        overflow: hidden;
+        padding: var(--space-section) 0;
+    }
+    .why-grid {
+        position: relative;
+        z-index: var(--z-raised);
+        display: grid;
+        grid-template-columns: 5fr 6fr;
+        gap: var(--space-80);
+        align-items: center;
+    }
+
+    /* Intro */
+    .why-label {
+        display: block;
+        font-family: var(--font-heading);
+        font-weight: var(--fw-bold);
+        font-size: var(--text-sm);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        color: var(--color-text-inverse);
+        margin-bottom: var(--space-16);
+    }
+    .why-title {
+        font-size: var(--text-h2);
+        line-height: var(--leading-tight);
+        color: var(--color-text-inverse);
+        margin-bottom: var(--space-24);
+    }
+    .why-lead {
+        font-size: var(--text-xl);
+        line-height: var(--leading-relaxed);
+        color: var(--color-text-inverse-strong);
+        margin-bottom: var(--space-32);
+        max-width: 520px;
+    }
+    .why-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16) var(--space-24); }
+    .why-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-8);
+        padding: var(--space-8) var(--space-16);
+        border-radius: var(--radius-pill);
+        background: var(--color-surface);
+        color: var(--color-text);
+        font-family: var(--font-heading);
+        font-weight: var(--fw-semibold);
+        font-size: var(--text-sm);
+    }
+    .why-chip i { width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--color-accent); }
+    .why-more {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-8);
+        font-family: var(--font-heading);
+        font-weight: var(--fw-semibold);
+        color: var(--color-text-inverse);
+        transition: gap var(--duration-base) var(--ease-standard);
+    }
+    .why-more:hover { gap: var(--space-12); }
+    .why-more :global(svg) { width: 18px; height: 18px; }
+
+    /* Pills: progress + navigation, like the coral bars on the posts and the opening-hours chart */
+    .why-pills { display: flex; gap: var(--space-8); margin-bottom: var(--space-48); }
+    .why-pill {
+        --f: 0;
+        position: relative;
+        flex: 1;
+        height: 12px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius-pill);
+        background: var(--color-border-inverse-strong);
+        overflow: hidden;
+        cursor: pointer;
+    }
+    .why-pill i {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: var(--color-accent);
+        transform-origin: left center;
+        transform: scaleX(var(--f));
+    }
+    .why-pill:focus-visible { outline: 2px solid var(--color-text-inverse); outline-offset: 3px; }
+
+    /* Values */
+    .why-list { list-style: none; }
+    .why-num {
+        display: block;
+        font-family: var(--font-heading);
+        font-weight: var(--fw-bold);
+        font-size: var(--text-sm);
+        letter-spacing: var(--tracking-label);
+        color: var(--color-accent);
+        margin-bottom: var(--space-12);
+    }
+    .why-item h3 {
+        font-size: var(--text-display-sm);
+        line-height: var(--leading-none);
+        letter-spacing: var(--tracking-tight);
+        color: var(--color-text-inverse);
+        margin-bottom: var(--space-16);
+    }
+    .why-item p { font-size: var(--text-xl); color: var(--color-text-inverse-strong); }
+
+    /* Speed lines from the logo shirts, sliding with the scroll progress */
+    .why-speed {
+        position: absolute;
+        right: 0;
+        bottom: var(--space-48);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--space-12);
+        transform: translateX(calc((1 - var(--p)) * 40%));
+        pointer-events: none;
+    }
+    .why-speed i { display: block; height: 14px; border-radius: var(--radius-pill); margin-right: calc(-1 * var(--space-16)); background: var(--color-accent); }
+    .why-speed i:nth-child(1) { width: 22vw; }
+    .why-speed i:nth-child(2) { width: 16vw; opacity: 0.8; }
+    .why-speed i:nth-child(3) { width: 10vw; opacity: 0.6; }
+
+    /* ---- Pinned (desktop with motion): one value at a time ---- */
+    .why.is-pinned { height: calc(100vh * (var(--steps) * 0.6 + 1)); }
+    .why.is-pinned .why-pin {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: var(--header-height) 0 0;
+    }
+    .why.is-pinned .why-grid { width: 100%; }
+    .why.is-pinned .why-list { display: grid; }
+    .why.is-pinned .why-item {
+        grid-area: 1 / 1;
+        opacity: 0;
+        transform: translateY(48px);
+        clip-path: inset(0 0 100% 0);
+        transition:
+            opacity var(--duration-slow) var(--ease-out-expo),
+            transform var(--duration-slow) var(--ease-out-expo),
+            clip-path var(--duration-slow) var(--ease-out-expo);
+    }
+    .why.is-pinned .why-item.is-past { transform: translateY(-48px); clip-path: inset(100% 0 0 0); }
+    .why.is-pinned .why-item.is-active { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+    /* ---- Unpinned (phones, reduced motion): a list with growing pills ---- */
+    .why:not(.is-pinned) .why-pills { display: none; }
+    .why:not(.is-pinned) .why-item { padding: var(--space-24) 0; border-top: 1px solid var(--color-border-inverse-strong); }
+    .why:not(.is-pinned) .why-item:last-child { border-bottom: 1px solid var(--color-border-inverse-strong); }
+    .why:not(.is-pinned) .why-item h3 { font-size: var(--text-3xl); margin-bottom: var(--space-8); }
+    .why:not(.is-pinned) .why-item p { font-size: var(--text-lg); }
+    .why:not(.is-pinned) .why-num::after {
+        content: '';
+        display: block;
+        width: 72px;
+        height: 8px;
+        margin-top: var(--space-12);
+        border-radius: var(--radius-pill);
+        background: var(--color-accent);
+        transform-origin: left center;
+        transform: scaleX(0.15);
+        transition: transform var(--duration-slow) var(--ease-out-expo);
+    }
+    .why:not(.is-pinned) .why-item.is-in .why-num::after { transform: scaleX(1); }
+
+    @media (max-width: 1024px) {
+        .why-grid { gap: var(--space-48); }
+    }
+    @media (max-width: 768px) {
+        .why-pin { padding: var(--space-section-mobile) 0 calc(var(--space-section-mobile) + var(--space-64)); }
+        .why-grid { grid-template-columns: 1fr; gap: var(--space-40); }
+        .why-lead { font-size: var(--text-lg); }
+        .why-speed { bottom: var(--space-32); }
+        .why-speed i { height: 10px; }
+        .why-speed i:nth-child(1) { width: 40vw; }
+        .why-speed i:nth-child(2) { width: 28vw; }
+        .why-speed i:nth-child(3) { width: 16vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .why-speed { transform: none; }
+        .why:not(.is-pinned) .why-num::after { transform: none; transition: none; }
+    }
+</style>
