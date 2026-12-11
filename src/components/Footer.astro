@@ -5,8 +5,8 @@
 import LogoExtended from './LogoExtended.astro';
 import HeroIllustration from './home/HeroIllustration.astro';
 import Icon from './Icon.astro';
-import site from '../data/site.json';
-import nav from '../data/nav.json';
+import { content } from '../lib/content';
+const { site, nav } = content(Astro.currentLocale);
 ---
 <footer class="footer">
     <div class="container">

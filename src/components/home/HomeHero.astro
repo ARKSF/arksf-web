@@ -13,7 +13,8 @@ import HeroRound2 from './hero/HeroRound2.astro';
 import HeroRound3 from './hero/HeroRound3.astro';
 import HeroRound4 from './hero/HeroRound4.astro';
 import HeroRound5 from './hero/HeroRound5.astro';
-import { home } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home } = content(Astro.currentLocale);
 
 const chosen = home.hero.variant ?? 17;
 const tools = import.meta.env.PUBLIC_HERO_SWITCHER === '1';

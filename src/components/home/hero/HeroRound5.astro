@@ -10,7 +10,8 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Button from '../../Button.astro';
 import Icon from '../../Icon.astro';
-import { home, site, photos } from '../../../lib/content';
+import { content } from '../../../lib/content';
+const { home, site, photos, ui } = content(Astro.currentLocale);
 
 interface Props { offset: number; chosen: number; }
 const { offset, chosen } = Astro.props;
@@ -38,7 +39,7 @@ const { hero } = home;
                     widths={[960, 1440, 1920, 2560]} sizes="100vw" quality={86} loading={i === 0 ? 'eager' : 'lazy'} />
             ))}
             <span class="h17-shade" aria-hidden="true"></span>
-            <nav class="h17-bars" aria-label="Co u nás děláme">
+            <nav class="h17-bars" aria-label={ui.nav.heroNav}>
                 {hv.stories.map((s, i) => (
                     <a href={s.href} class:list={['h17-bar', i === 0 && 'is-on']} data-story={i}>
                         <span class="h17-track"><span class="h17-fill"></span></span>

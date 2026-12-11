@@ -1,0 +1,81 @@
+[
+  {
+    "id": "tomas",
+    "name": "Tomáš Neubert",
+    "fullName": "Ing. Bc. Tomáš Neubert",
+    "role": "founder of ARK, physiotherapist",
+    "roleFull": "founder of ARK, physiotherapist and personal trainer",
+    "photo": "tomas-neubert-center.jpg",
+    "tags": [
+      "getting back in shape after childbirth",
+      "sports injuries of joints and muscles",
+      "long-term pain",
+      "getting back to everyday life"
+    ],
+    "bio": [
+      "Most often I help women who want to get back in shape after giving birth, recreational and semi-professional athletes dealing with joint or muscle injuries, and people of any age whose long-term pain has taken away their appetite for everyday things and who, more than anything, just want to function normally again.",
+      "I studied physiotherapy and I base my work mainly on scientific studies and international clinical guidelines. What I enjoy most is continuing to learn at courses run by leading experts from around the world, the people behind the latest research. My work is client-centered, so the first thing I need to know is what matters to you, what you expect from working together and where you want to get to.",
+      "I see movement as one of the best forms of prevention, and I believe the body often needs to be loaded enough, not less. So most of my work is about helping people stop being afraid of movement and regain trust in their own body. That's exactly why combining strength training and physiotherapy makes so much sense to me that I built ARK around it. Nothing makes me happier than a message from a client saying they managed something they were afraid of not long ago.",
+      "I've played sports since I was young, from village level all the way to world level, and picked up plenty of injuries along the way. What always drove me was one thing: getting back to moving, and that's what eventually led me to combine rehabilitation and training. I spend my free time with family and friends, ideally over a good coffee or somewhere in the mountains with a backpack on and my hiking boots caked in mud."
+    ]
+  },
+  {
+    "id": "david",
+    "name": "David Jisl",
+    "fullName": "Bc. David Jisl",
+    "role": "physiotherapist and personal trainer",
+    "roleFull": "physiotherapist and personal trainer",
+    "photo": "david-jisl.jpg",
+    "tags": [
+      "strength and independence later in life",
+      "movement training for children and young people",
+      "returning to sport and performance",
+      "recovery after surgery and injury"
+    ],
+    "bio": [
+      "I enjoy helping people who want to stay strong and independent as they get older. I also work with athletes getting back to movement and performance, from track and field to combat sports, and with people after surgery and injury, including bigger ones like a hip replacement.",
+      "I did my bachelor's degree at the Second Faculty of Medicine, where I'm now working on my master's. Alongside physiotherapy, I coach young track and field athletes, and I care a lot about kids moving as much as possible and enjoying it. The human body is complex, and that's exactly what I love about this work. I don't want to rush anything or promise overnight miracles. What matters most to me is that you understand why something hurts and how you can work with it.",
+      "I believe real change, whether it's about pain or getting in better shape, comes from active participation, not from shortcuts and passive methods. I respect everyone who decides to work on themselves, and what I enjoy most is watching a client improve step by step and seeing how movement changes their life.",
+      "I've been injured many times myself, from sprained ankles and torn hamstrings in competitive track and field to sore tendons from running and strength training, and that's what eventually brought me into the field. In my free time I train for tetrathlon competitions, go bouldering and like going to the movies."
+    ]
+  },
+  {
+    "id": "kristyna",
+    "name": "Kristýna Ranawat",
+    "fullName": "Bc. Kristýna Ranawat",
+    "role": "physiotherapist and trainer",
+    "roleFull": "physiotherapist and personal trainer",
+    "photo": "kristyna-ranawat.jpg",
+    "tags": [
+      "strength training for beginners",
+      "dance and gymnastics athletes",
+      "returning to movement after surgery and injury"
+    ],
+    "bio": [
+      "I mainly work with people who are just starting out with strength training, and with athletes, especially from dance and gymnastics. I also often see people after surgery or injury to the legs or shoulders.",
+      "I did my bachelor's in physiotherapy at the Second Faculty of Medicine and I'm now finishing my master's in applied physiotherapy. On top of that, I keep learning about strength training and plyometrics. I build on what's backed by data, but common sense matters just as much to me. I don't blindly chase trends and I don't make things more complicated than they need to be.",
+      "First I need to understand what's holding you back and what you want to get back to. Then we set realistic goals together, so you can see the change step by step. I love showing people they can do more than they think, and it matters to me that, over time, you won't need me anymore.",
+      "For over ten years I did competitive dance, and in my last season I was on the Czech national team. That's actually how I tore my hamstring, started going to physiotherapy and eventually decided to study it. In my free time I play guitar, play golf and, most of all, love switching off somewhere in nature."
+    ]
+  },
+  {
+    "id": "michal",
+    "name": "Michal Marek",
+    "fullName": "Mgr. Michal Marek",
+    "role": "physiotherapist and personal trainer",
+    "roleFull": "physiotherapist and personal trainer",
+    "photo": "michal-marek.jpg",
+    "tags": [
+      "back pain",
+      "returning to movement after injury and surgery",
+      "strength training for beginners and athletes",
+      "runners"
+    ],
+    "bio": [
+      "Most of the people who come to me are recovering from injury or surgery, or dealing with acute or long-term pain. I also work with athletes and complete beginners who are just starting strength training or want to get fitter. With everyone, I look for a way to get back to moving without pain and without fear.",
+      "I studied physiotherapy at the Faculty of Medicine in Brno, and since then I've taken courses mainly on back pain and sports physiotherapy. My work is based mostly on the modern understanding of pain and on the body's ability to adapt to the load we put on it.",
+      "First we rule out that anything serious is behind your problems. Then we talk about what matters to you and what you want to achieve, and finally we find a way of moving that suits you and that you'll enjoy. I believe no movement is bad when the dose is right.",
+      "I've been dealing with my own back since I was young, and I've seen in people close to me how poor health can, for a while, take away what really matters to them. Being someone's support in that situation is what motivates me. In my free time I run long distances, read, and have long been lost in the world of specialty coffee."
+    ]
+  }
+]

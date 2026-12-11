@@ -1,0 +1,64 @@
+{
+  "consultations": {
+    "icon": "message-square",
+    "label": "Training on your own",
+    "title": "Consultation & 1:1 physio",
+    "description": "For people who want to train on their own, with expert guidance and a plan made for them.",
+    "items": [
+      {
+        "title": "Initial consultation",
+        "meta": "60 minutes",
+        "price": 1600,
+        "details": "We get to know your situation, goals and options. We look at how you move, your training load and what you've been through so far, and suggest the next steps."
+      },
+      {
+        "title": "Follow-up consultation",
+        "meta": "60 minutes",
+        "price": 1400,
+        "details": "A good fit if you want to train on your own. You get a concrete plan and advice on how to continue at home or at another gym. You can book consultations one at a time, for example every few weeks."
+      }
+    ]
+  },
+  "trainings": {
+    "icon": "user",
+    "badge": "Most popular",
+    "label": "Ongoing coaching",
+    "title": "Personal training",
+    "description": "Regular supervision, confidence in every exercise and long-term support.",
+    "unit": "/ session",
+    "items": [
+      {
+        "title": "1× a week",
+        "meta": "monthly plan",
+        "price": 1300
+      },
+      {
+        "title": "2× a week",
+        "meta": "monthly plan",
+        "price": 1200
+      },
+      {
+        "title": "3× a week",
+        "meta": "monthly plan",
+        "price": 1100
+      }
+    ],
+    "footer": "The monthly price depends on how often you train (based on an average of {weeksPerMonth} weeks per month). Missed sessions can be made up."
+  },
+  "group": {
+    "icon": "users",
+    "title": "Small-group training",
+    "description": "A small group (max. {groupMax} people), a calm setting and enough room for individual attention.",
+    "price": 400,
+    "unit": "/ person"
+  },
+  "basics": [
+    "Regular training is paid as a monthly plan.",
+    "The monthly price depends on how often you train (based on an average of {weeksPerMonth} weeks per month).",
+    "Missed sessions can be made up within {makeupMonths} months (max. {makeupMax} make-up sessions).",
+    "Consultations are paid in advance.",
+    "Cancellations less than {cancelHours} hours in advance are charged in full.",
+    "Our services are not healthcare.",
+    "Full details in our [Terms & Conditions](terms.html)."
+  ]
+}

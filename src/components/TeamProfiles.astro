@@ -6,7 +6,8 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import SectionHeader from './SectionHeader.astro';
 import Icon from './Icon.astro';
-import { home, team } from '../lib/content';
+import { content } from '../lib/content';
+const { home, team, ui } = content(Astro.currentLocale);
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/team/*.{jpg,jpeg,png,webp}', { eager: true });
 const people = team.map((p) => {
@@ -27,13 +28,13 @@ const people = team.map((p) => {
                     <div class="profile-body">
                         <h3>{p.fullName}</h3>
                         <p class="profile-role">{p.roleFull}</p>
-                        <ul class="profile-tags" aria-label="Zaměření">{p.tags.map((t) => <li>{t}</li>)}</ul>
+                        <ul class="profile-tags" aria-label={ui.team.focus}>{p.tags.map((t) => <li>{t}</li>)}</ul>
                         <p class="profile-intro">{p.bio[0]}</p>
                         {p.bio.length > 1 && (
                             <details class="profile-more">
                                 <summary>
-                                    <span class="more-open">Číst celý příběh</span>
-                                    <span class="more-close">Sbalit</span>
+                                    <span class="more-open">{ui.team.readMore}</span>
+                                    <span class="more-close">{ui.team.readLess}</span>
                                     <Icon name="arrow-right" strokeWidth="2.5" />
                                 </summary>
                                 <div class="profile-bio">{p.bio.slice(1).map((para) => <p>{para}</p>)}</div>

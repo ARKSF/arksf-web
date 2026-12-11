@@ -6,7 +6,9 @@ import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import Photo from '../Photo.astro';
 import Icon from '../Icon.astro';
-import { pages, photos } from '../../lib/content';
+import { content } from '../../lib/content';
+const { pages, photos, ui } = content(Astro.currentLocale);
+const g = ui.gallery;
 
 const page = pages.onas;
 const L = page.spacePhotoLabels;
@@ -44,10 +46,10 @@ const large = await Promise.all(all.map(async (p) => {
         <div class="space-grid" data-gallery>
             {areas.map((area, i) => (
                 <button type="button" class:list={['space-tile reveal', `delay-${(i % 3) + 1}`, area === 'more' && 'space-tile--more']} style={`grid-area: ${area};`} data-open={i}
-                    aria-label={area === 'more' ? `Zobrazit všech ${all.length} fotek` : `Zvětšit: ${all[i].label}`}>
+                    aria-label={area === 'more' ? g.showAll.replace('{n}', String(all.length)) : `${g.zoom}: ${all[i].label}`}>
                     <Photo file={all[i].file} alt={all[i].label} ratio="auto" sizes={sizes[i]} widths={[480, 720, 960, 1280]} class="space-photo" />
                     {area === 'more'
-                      ? <span class="space-more"><strong>+{rest}</strong> dalších fotek</span>
+                      ? <span class="space-more"><strong>+{rest}</strong> {g.more}</span>
                       : <span class="space-cap">{all[i].label}</span>}
                 </button>
             ))}
@@ -57,14 +59,14 @@ const large = await Promise.all(all.map(async (p) => {
     <dialog class="lightbox" data-lightbox aria-label="Fotogalerie prostoru">
         <div class="lb-top">
             <span class="lb-count" data-count></span>
-            <button type="button" class="lb-btn" data-close aria-label="Zavřít"><Icon name="x" /></button>
+            <button type="button" class="lb-btn" data-close aria-label={g.close}><Icon name="x" /></button>
         </div>
         <figure class="lb-stage">
             <img data-img alt="" />
             <figcaption data-cap></figcaption>
         </figure>
-        <button type="button" class="lb-btn lb-prev" data-prev aria-label="Předchozí fotka"><Icon name="arrow-left" /></button>
-        <button type="button" class="lb-btn lb-next" data-next aria-label="Další fotka"><Icon name="arrow-right" /></button>
+        <button type="button" class="lb-btn lb-prev" data-prev aria-label={g.prev}><Icon name="arrow-left" /></button>
+        <button type="button" class="lb-btn lb-next" data-next aria-label={g.next}><Icon name="arrow-right" /></button>
     </dialog>
     <script type="application/json" data-photos set:html={JSON.stringify(large)} />
 </section>

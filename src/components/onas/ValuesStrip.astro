@@ -2,7 +2,8 @@
 // O nás page: the four ARK values (home.json "about") as one white panel that closes the
 // "Pro koho jsme" section: four columns split by thin rules, coral "// 0N", title and one line.
 // Replaces the full "Proč ARK?" module, which already sits on the home page.
-import { home } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home } = content(Astro.currentLocale);
 const { about } = home;
 ---
 <section class="values" aria-label={about.title}>

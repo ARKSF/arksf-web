@@ -2,7 +2,8 @@
 import Badge from '../Badge.astro';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
-import { home } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home } = content(Astro.currentLocale);
 
 interface Props {
   /** On the About page the title is the page's h1. */

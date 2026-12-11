@@ -3,25 +3,28 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 
-import { site } from '../lib/content';
+import { content, twinPath, toLang } from '../lib/content';
+const lang = toLang(Astro.currentLocale);
+const { site } = content(lang);
 
 interface Props {
   /** Page title; the site name is added after it. Leave out on the home page. */
   title?: string;
   description: string;
-  /** Address of the page on the site, e.g. '/' or '/vop.html' (used for the canonical link and Open Graph). */
-  path: string;
+  /** Optional: address of the page; by default taken from the URL (used for canonical, hreflang and Open Graph). */
+  path?: string;
   /** 'home' = the one-pager (clips horizontal overflow, tighter container on phones); 'page' = subpages. */
   layout?: 'home' | 'page';
 }
 
 const { title, description, path, layout = 'page' } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
-const url = new URL(path, Astro.site).href;
+const twins = twinPath(path ?? Astro.url.pathname);
+const url = new URL(twins[lang], Astro.site).href;
 const image = new URL('/favicon.png', Astro.site).href;
 ---
 <!DOCTYPE html>
-<html lang="cs">
+<html lang={lang}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,11 +32,14 @@ const image = new URL('/favicon.png', Astro.site).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description}>
     <link rel="canonical" href={url}>
+    <link rel="alternate" hreflang="cs" href={new URL(twins.cs, Astro.site).href}>
+    <link rel="alternate" hreflang="en" href={new URL(twins.en, Astro.site).href}>
+    <link rel="alternate" hreflang="x-default" href={new URL(twins.cs, Astro.site).href}>
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/favicon.png">
     <link rel="sitemap" href="/sitemap.xml">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="cs_CZ">
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'cs_CZ'}>
     <meta property="og:site_name" content={site.name}>
     <meta property="og:title" content={fullTitle}>
     <meta property="og:description" content={description}>

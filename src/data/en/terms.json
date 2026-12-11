@@ -1,0 +1,56 @@
+{
+  "header": {
+    "label": "// Documents",
+    "title": "Terms & Conditions",
+    "text": "Effective from {termsValidFrom}"
+  },
+  "sections": [
+    {
+      "title": "1. Introductory provisions",
+      "paragraphs": [
+        "These Terms & Conditions govern the rights and obligations between the service provider ARK – Síla & Fyzio (the “Provider”) and the client.",
+        "The Provider's services include initial and follow-up consultations, regular training sessions and small-group training sessions."
+      ]
+    },
+    {
+      "title": "2. Payment for services",
+      "items": [
+        "Initial and follow-up consultations are paid in advance.",
+        "Regular personal training sessions are paid as a monthly flat fee.",
+        "The monthly fee depends on the number of training sessions per week (calculated using an average of {weeksPerMonth} weeks per month).",
+        "Small-group training sessions are paid in advance or on site before the session begins."
+      ]
+    },
+    {
+      "title": "3. Cancellations and make-up sessions",
+      "items": [
+        "A training session cancelled less than {cancelHours} hours in advance is charged in full.",
+        "Unused sessions within the monthly flat fee can be made up.",
+        "Make-up sessions can be used within {makeupMonths} months of the original date.",
+        "The maximum number of make-up sessions on record is {makeupMax}."
+      ]
+    },
+    {
+      "title": "4. Liability",
+      "items": [
+        "The Provider's services are not healthcare within the meaning of the law.",
+        "Clients exercise at their own risk.",
+        "The client is required to inform the Provider about their state of health and any limitations.",
+        "In the event of acute health problems, we recommend that clients consult a doctor."
+      ]
+    },
+    {
+      "title": "5. Personal data protection",
+      "paragraphs": [
+        "The Provider processes clients' personal data in accordance with the GDPR. The data is used only for the purpose of providing services and communicating with the client. The client has the right to access, correct or delete their data."
+      ]
+    },
+    {
+      "title": "6. Final provisions",
+      "paragraphs": [
+        "These Terms & Conditions take effect on {termsValidFrom}. The Provider reserves the right to change these terms. The client will be informed of any changes.",
+        "If you have any questions, contact us at {email}."
+      ]
+    }
+  ]
+}

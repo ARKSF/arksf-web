@@ -3,7 +3,8 @@
 // then replaces the form with a thank-you note. Above it: a shortcut to online booking.
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
-import { home, site } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home, site } = content(Astro.currentLocale);
 
 interface Props {
   class?: string;

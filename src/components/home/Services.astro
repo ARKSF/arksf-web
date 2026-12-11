@@ -5,7 +5,8 @@
 // Its three points are cards that line up while you scroll: each stops just below the one before,
 // until all three sit in a list, then they leave together. prefers-reduced-motion: the gradient is still.
 import Icon from '../Icon.astro';
-import { home } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home } = content(Astro.currentLocale);
 const { services } = home;
 ---
 <section class="services" id="sluzby">

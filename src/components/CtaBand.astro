@@ -3,7 +3,8 @@
 // Text comes from src/data/home.json → "cta"; the address line from site.json.
 import Button from './Button.astro';
 import Icon from './Icon.astro';
-import { home, site } from '../lib/content';
+import { content } from '../lib/content';
+const { home, site } = content(Astro.currentLocale);
 
 interface Props {
   /** Hide the "Napsat zprávu" button (e.g. on the contact page itself). */

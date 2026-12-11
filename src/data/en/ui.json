@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "index": {
+      "description": "Physiotherapists who help you get your strength back. Evidence-based physiotherapy and personal training in Prague."
+    },
+    "spoluprace": {
+      "title": "Services"
+    },
+    "o-nas": {
+      "title": "About"
+    },
+    "kontakt": {
+      "title": "Contact"
+    },
+    "rezervace": {
+      "title": "Booking",
+      "description": "Book a consultation or training session at ARK – Síla & Fyzio"
+    },
+    "vop": {
+      "title": "Terms & Conditions",
+      "description": "Terms & Conditions of ARK – Síla & Fyzio"
+    }
+  },
+  "nav": {
+    "homeLabel": "ARK – home",
+    "home": "Home",
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu",
+    "heroNav": "What we do"
+  },
+  "lang": {
+    "label": "Language",
+    "switchTo": "Switch to English",
+    "cs": "CZ",
+    "en": "EN",
+    "suggest": "This site is also in English.",
+    "suggestYes": "Switch",
+    "suggestNo": "Close"
+  },
+  "hero": {
+    "pricing": "Pricing",
+    "bookOnline": "Book online",
+    "book": "Booking"
+  },
+  "team": {
+    "focus": "Focus",
+    "readMore": "Read the full story",
+    "readLess": "Show less"
+  },
+  "reviews": {
+    "sampleName": "Sample",
+    "sampleTopic": "Topic",
+    "sampleText": "A real client review will appear here. Placeholder text for the layout preview only; it never shows on the live site.",
+    "countOne": "review on Google",
+    "countFew": "reviews on Google",
+    "countMany": "reviews on Google",
+    "outOf5": "out of 5 stars",
+    "prev": "Previous review",
+    "next": "Next review",
+    "readMore": "Read the full review",
+    "readLess": "Show less",
+    "translated": "Translated from Czech"
+  },
+  "contact": {
+    "hours": "Opening hours"
+  },
+  "instagram": {
+    "sample": "Instagram post"
+  },
+  "gallery": {
+    "showAll": "Show all {n} photos",
+    "zoom": "Enlarge",
+    "more": "more photos",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo"
+  },
+  "terms": {
+    "note": "This is a courtesy translation. The Czech version of these terms is the legally binding one."
+  }
+}

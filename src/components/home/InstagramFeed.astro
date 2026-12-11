@@ -7,7 +7,8 @@
 import SectionHeader from '../SectionHeader.astro';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
-import { home, site } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home, site, ui, lang } = content(Astro.currentLocale);
 
 type Post = { url: string; image: string; width: number; height: number; caption: string; date: string; video: boolean };
 const LIMIT = 6;
@@ -26,7 +27,7 @@ if (site.instagramFeed) {
         width: size.width ?? 525,
         height: size.height ?? 700,
         caption: (p.prunedCaption ?? p.caption ?? '').toString().trim(),
-        date: when ? when.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
+        date: when ? when.toLocaleDateString(lang === 'en' ? 'en-US' : 'cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
         video: p.mediaType === 'VIDEO',
       };
     }).filter((p) => p.url && p.image);
@@ -53,7 +54,7 @@ const { label, title, subtitle, handle, action } = home.instagram;
                     </a></li>
                 ))}
                 {placeholders && Array.from({ length: LIMIT }, () => (
-                    <li><div class="insta-card insta-card--sample"><span class="insta-photo"><Icon name="instagram" /></span><span class="insta-caption">Příspěvek z Instagramu</span></div></li>
+                    <li><div class="insta-card insta-card--sample"><span class="insta-photo"><Icon name="instagram" /></span><span class="insta-caption">{ui.instagram.sample}</span></div></li>
                 ))}
             </ul>
         )}

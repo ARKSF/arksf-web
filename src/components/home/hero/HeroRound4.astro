@@ -10,7 +10,8 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Button from '../../Button.astro';
 import Icon from '../../Icon.astro';
-import { home, site, photos } from '../../../lib/content';
+import { content } from '../../../lib/content';
+const { home, site, photos } = content(Astro.currentLocale);
 
 interface Props { offset: number; chosen: number; }
 const { offset, chosen } = Astro.props;

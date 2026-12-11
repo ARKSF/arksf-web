@@ -1,0 +1,301 @@
+{
+  "hero": {
+    "titleBefore": "Physiotherapists who give you your",
+    "titleHighlight": "strength",
+    "titleAfter": "back.",
+    "text": "We believe the body has an amazing ability to recover and adapt. Instead of focusing on limits, we focus on helping you do what you enjoy.",
+    "cta": {
+      "label": "Get started",
+      "href": "services.html"
+    },
+    "secondary": {
+      "text": "Already a client?",
+      "label": "Booking",
+      "href": "booking.html"
+    },
+    "variant": 17,
+    "quote": {
+      "text": "After a few visits the pain gradually faded and now it's gone.",
+      "author": "Petr S."
+    },
+    "services": [
+      {
+        "href": "services.html#konzultace",
+        "label": "Consultation & 1:1 physio",
+        "text": "We find out what's going on, and you get a plan."
+      },
+      {
+        "href": "services.html#treninky",
+        "label": "Personal training",
+        "text": "Regular, safe and guided."
+      },
+      {
+        "href": "services.html#skupinove",
+        "label": "Small-group classes",
+        "text": "A small group, individual attention."
+      }
+    ],
+    "r2": {
+      "steps": [
+        {
+          "n": "01",
+          "label": "Initial consultation"
+        },
+        {
+          "n": "02",
+          "label": "Guided training"
+        },
+        {
+          "n": "03",
+          "label": "Strength back"
+        }
+      ],
+      "facts": {
+        "rating": "rating on Google",
+        "team": "physiotherapists and trainers",
+        "group": "people per group"
+      },
+      "quote": {
+        "text": "After a few visits the pain gradually faded and now it's gone.",
+        "author": "Petr S."
+      },
+      "ribbon": [
+        "1:1 physio",
+        "Personal training",
+        "Small-group classes",
+        "Coming back after injury",
+        "Pain relief",
+        "Move without fear"
+      ]
+    }
+  },
+  "services": {
+    "label": "// Our services",
+    "title": "How we can help",
+    "subtitle": "Everyone comes with a different story. Our goal is to find the path that makes sense for you.",
+    "items": [
+      {
+        "icon": "activity",
+        "title": "Coming back after injury",
+        "text": "We help you get moving again after surgery or injury. We pick up where standard care often stops."
+      },
+      {
+        "icon": "heart",
+        "title": "Pain relief",
+        "text": "For people with long-term back, joint or muscle pain. We don't ban movement – we teach your body to handle it again."
+      },
+      {
+        "icon": "clock",
+        "title": "Regular training",
+        "text": "For anyone who wants to train long term, safely and with clear guidance from a physiotherapist."
+      }
+    ]
+  },
+  "paths": {
+    "label": "// Services",
+    "title": "Three ways to work with us",
+    "subtitle": "Each one starts with an initial consultation. Then you choose what makes sense for you.",
+    "items": [
+      {
+        "id": "konzultace",
+        "title": "Consultation & 1:1 physio",
+        "text": "We get to know your situation and you get a plan you can follow on your own.",
+        "photoLabel": "Photo: 1:1 physio"
+      },
+      {
+        "id": "treninky",
+        "title": "Personal training",
+        "text": "Regular guidance from a physiotherapist and confidence in every exercise.",
+        "photoLabel": "Photo: personal training"
+      },
+      {
+        "id": "skupinove",
+        "title": "Small-group classes",
+        "text": "A small group, a calm setting and individual attention.",
+        "photoLabel": "Photo: small-group class"
+      }
+    ]
+  },
+  "about": {
+    "label": "// About",
+    "title": "Why ARK?",
+    "lead": "Between “regular physio” and the gym there's a gap that was missing here for a long time. ARK is a place where movement isn't forbidden, but found again.",
+    "badge": "Move without fear",
+    "values": [
+      {
+        "title": "Evidence-based",
+        "text": "We follow proven facts"
+      },
+      {
+        "title": "Individual approach",
+        "text": "Everyone is different"
+      },
+      {
+        "title": "Long-term thinking",
+        "text": "No quick fixes"
+      },
+      {
+        "title": "A safe space",
+        "text": "No fear, no extremes"
+      }
+    ],
+    "more": {
+      "label": "More about us",
+      "href": "about.html"
+    }
+  },
+  "reviews": {
+    "label": "// Reviews",
+    "title": "What our clients say",
+    "googleAction": "All reviews on Google"
+  },
+  "team": {
+    "label": "// Our team",
+    "title": "Who will look after you",
+    "subtitle": "Physiotherapists and personal trainers who combine a science-based approach with a human one. Click on anyone to read their story.",
+    "previewSubtitle": "Physiotherapists and personal trainers who combine a science-based approach with a human one.",
+    "previewAction": "Meet the whole team"
+  },
+  "instagram": {
+    "label": "// News",
+    "title": "What's new at ARK",
+    "subtitle": "Follow news, training and life at ARK on Instagram.",
+    "handle": "@ark_sila_fyzio",
+    "action": "Follow on Instagram"
+  },
+  "approach": {
+    "label": "// Our approach",
+    "title": "Who we're for",
+    "paragraphs": [
+      "ARK is a safe space for people who want to move but don't feel confident. For those who have been through an injury, pain or physiotherapy and don't know how to keep going.",
+      "Our thinking is grounded in physiotherapy principles, but our approach is active. We believe passive treatment alone isn't enough for lasting change."
+    ],
+    "points": [
+      {
+        "title": "No pressure, no extremes",
+        "text": "For anyone who wants to build strength without pressure. We respect your pace and your limits."
+      },
+      {
+        "title": "Clear communication",
+        "text": "Individual guidance and a clear explanation of every step. No jargon without context."
+      },
+      {
+        "title": "Realistic expectations",
+        "text": "No miracles, no one-size-fits-all solutions. We look for the path that makes sense for you."
+      }
+    ]
+  },
+  "quote": {
+    "text": "ARK isn't a clinic or an ordinary gym. It's a place where you rebuild trust in your body.",
+    "signature": "– The ARK philosophy"
+  },
+  "pricing": {
+    "label": "// Pricing",
+    "title": "Pricing",
+    "subtitle": "All prices in one place. Everything starts with an initial consultation.",
+    "note": {
+      "text": "Already a client?",
+      "linkLabel": "Go to booking →",
+      "href": "booking.html"
+    }
+  },
+  "process": {
+    "label": "// How we work together",
+    "title": "How it works",
+    "steps": [
+      {
+        "title": "Initial consultation",
+        "text": "We get to know you and understand your situation and goals. Then we suggest the next steps."
+      },
+      {
+        "title": "Choosing your path",
+        "text": "We decide together – training on your own with consultations, or regular sessions with us."
+      },
+      {
+        "title": "Working together",
+        "text": "We work on your goals. We adapt the pace and format to what works for you."
+      }
+    ],
+    "infoLabel": "Key information"
+  },
+  "marquee": [
+    {
+      "icon": "activity",
+      "label": "Rehabilitation"
+    },
+    {
+      "icon": "heart",
+      "label": "Pain relief"
+    },
+    {
+      "icon": "clock",
+      "label": "Personal training"
+    },
+    {
+      "icon": "bar-chart",
+      "label": "Strength training"
+    },
+    {
+      "icon": "activity",
+      "label": "Coming back after injury"
+    },
+    {
+      "icon": "crosshair",
+      "label": "Evidence-based approach"
+    },
+    {
+      "icon": "user-pair",
+      "label": "Individual care"
+    },
+    {
+      "icon": "shield",
+      "label": "Move without fear"
+    }
+  ],
+  "cta": {
+    "label": "// Let's start",
+    "title": "Take the first step",
+    "text": "Everything starts with an initial consultation. Book a session online, or send us a message.",
+    "primary": {
+      "label": "Book a consultation",
+      "href": "booking.html"
+    },
+    "secondary": {
+      "label": "Send a message",
+      "href": "contact.html"
+    }
+  },
+  "contact": {
+    "label": "// Contact",
+    "title": "Let's work together",
+    "bookingBanner": {
+      "text": "Want to book a session right away?",
+      "action": "Pick a time online",
+      "href": "booking.html"
+    },
+    "formTitle": "Write to us",
+    "form": {
+      "name": {
+        "label": "Name *",
+        "placeholder": "Your name"
+      },
+      "email": {
+        "label": "Email *",
+        "placeholder": "you@email.com"
+      },
+      "phone": {
+        "label": "Phone",
+        "placeholder": "+420 xxx xxx xxx"
+      },
+      "message": {
+        "label": "Message *",
+        "placeholder": "Tell us about your situation..."
+      },
+      "submit": "Send message",
+      "sending": "Sending...",
+      "successTitle": "Message sent!",
+      "successText": "We'll get back to you as soon as we can.",
+      "error": "We couldn't send your message. Please try again or contact us at"
+    }
+  }
+}

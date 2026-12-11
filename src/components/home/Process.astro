@@ -2,7 +2,8 @@
 // How it works: numbered steps and the basic rules (rules come from pricing.json "basics" + rules.json).
 import SectionHeader from '../SectionHeader.astro';
 import Stepper from './Stepper.astro';
-import { home, pricing, fill, parts } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home, pricing, fill, parts } = content(Astro.currentLocale);
 const { process } = home;
 
 interface Props {

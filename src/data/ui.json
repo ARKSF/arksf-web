@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "index": {
+      "description": "Fyzioterapeuti, kteří vám vrátí vaši sílu zpět. Evidence-based fyzioterapie a osobní tréninky v Praze."
+    },
+    "spoluprace": {
+      "title": "Spolupráce"
+    },
+    "o-nas": {
+      "title": "O nás"
+    },
+    "kontakt": {
+      "title": "Kontakt"
+    },
+    "rezervace": {
+      "title": "Rezervace",
+      "description": "Rezervujte si termín konzultace nebo tréninku v ARK – Síla & Fyzio"
+    },
+    "vop": {
+      "title": "Obchodní podmínky",
+      "description": "Obchodní podmínky ARK – Síla & Fyzio"
+    }
+  },
+  "nav": {
+    "homeLabel": "ARK – úvod",
+    "home": "Úvod",
+    "closeMenu": "Zavřít menu",
+    "openMenu": "Otevřít menu",
+    "heroNav": "Co u nás děláme"
+  },
+  "lang": {
+    "label": "Jazyk",
+    "switchTo": "Přepnout do češtiny",
+    "cs": "CZ",
+    "en": "EN",
+    "suggest": "Tento web je i v češtině.",
+    "suggestYes": "Přepnout",
+    "suggestNo": "Zavřít"
+  },
+  "hero": {
+    "pricing": "Ceník",
+    "bookOnline": "Rezervace online",
+    "book": "Rezervace"
+  },
+  "team": {
+    "focus": "Zaměření",
+    "readMore": "Číst celý příběh",
+    "readLess": "Sbalit"
+  },
+  "reviews": {
+    "sampleName": "Ukázka",
+    "sampleTopic": "Téma",
+    "sampleText": "Tady bude skutečná recenze klienta. Zástupný text jen pro náhled rozložení, na živém webu se neukáže.",
+    "countOne": "recenze na Googlu",
+    "countFew": "recenze na Googlu",
+    "countMany": "recenzí na Googlu",
+    "outOf5": "z 5 hvězd",
+    "prev": "Předchozí recenze",
+    "next": "Další recenze",
+    "readMore": "Číst celou recenzi",
+    "readLess": "Skrýt",
+    "translated": ""
+  },
+  "contact": {
+    "hours": "Otevírací doba"
+  },
+  "instagram": {
+    "sample": "Příspěvek z Instagramu"
+  },
+  "gallery": {
+    "showAll": "Zobrazit všech {n} fotek",
+    "zoom": "Zvětšit",
+    "more": "dalších fotek",
+    "close": "Zavřít",
+    "prev": "Předchozí fotka",
+    "next": "Další fotka"
+  },
+  "terms": {
+    "note": ""
+  }
+}

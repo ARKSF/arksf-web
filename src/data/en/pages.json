@@ -1,0 +1,69 @@
+{
+  "spoluprace": {
+    "label": "// Services",
+    "title": "Services and pricing",
+    "text": "Three ways to work with us. Each one starts with an initial consultation.",
+    "description": "How working with ARK works: initial consultation, personal training and small-group classes. Prices and rules in one place.",
+    "services": {
+      "konzultace": {
+        "label": "Training on your own",
+        "forWhom": [
+          "You want to understand what's going on in your body and what to do about it.",
+          "You train at home or at another gym and need a plan made for you.",
+          "A check-in every few weeks is enough for you."
+        ],
+        "photoLabel": "Photo: 1:1 physio"
+      },
+      "treninky": {
+        "label": "Ongoing coaching",
+        "forWhom": [
+          "You're coming back after an injury or surgery and want to feel sure.",
+          "You want to train regularly and safely, with guidance.",
+          "You need motivation and someone to check your technique."
+        ],
+        "photoLabel": "Photo: personal training"
+      },
+      "skupinove": {
+        "label": "Small group",
+        "forWhom": [
+          "You've had your initial consultation and want to train with others.",
+          "You enjoy the shared energy, just without the crowd.",
+          "You're looking for a more affordable way to move regularly."
+        ],
+        "photoLabel": "Photo: small-group class"
+      }
+    },
+    "forWhomLabel": "Who it's for",
+    "bookAction": "Book a session"
+  },
+  "onas": {
+    "description": "Who we are, how we think and who will look after you. The physiotherapists and trainers of ARK – Síla & Fyzio in Prague 9.",
+    "spaceLabel": "// Our space",
+    "spaceTitle": "Where we'll train",
+    "spaceText": "Our own space in Hloubětín: a training area equipped for strength training and a separate room for therapy and consultations. Calm, plenty of room to move and no crowds.",
+    "spacePhotoLabels": [
+      "Training area",
+      "Dumbbells, kettlebells, TRX",
+      "Therapy room",
+      "Quiet for your consultation",
+      "We measure strength, we don't guess"
+    ],
+    "label": "// About",
+    "title": "About",
+    "text": "Physiotherapists and trainers who help you trust your own body again. Who we are, how we think and where to find us.",
+    "spaceMoreLabels": [
+      "Small-group class",
+      "1:1 physio on the treatment table",
+      "TRX training",
+      "Initial consultation",
+      "The ARK team",
+      "Conditioning on the air bike"
+    ]
+  },
+  "kontakt": {
+    "label": "// Contact",
+    "title": "Contact",
+    "description": "Contact ARK – Síla & Fyzio: address in Prague 9, getting here, parking, email and contact form.",
+    "text": "Write to us, call us, or book right away. You'll find us in Prague 9 – Hloubětín."
+  }
+}

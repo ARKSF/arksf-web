@@ -1,0 +1,150 @@
+{
+  "_help": "Save photos to src/assets/photos/ and write the file name here. Empty value = a gray placeholder frame is shown on the website.",
+  "hero": "hero-trenink-trx.jpg",
+  "konzultace": "fyzio-lehatko-cc.jpg",
+  "treninky": "individualni-trenink.jpg",
+  "skupinove": "skupinova-lekce.jpg",
+  "prostor": [
+    "prostor-gym-cc.jpg",
+    "prostor-gym-2-cc.jpg",
+    "prostor-terapie-ark.jpg",
+    "prostor-terapie-2-ark.jpg",
+    "prostor-detail-cc.jpg"
+  ],
+  "pages": {
+    "spoluprace": "spoluprace-konzultace-ark.jpg",
+    "onas": "onas-tym-hovor.jpg",
+    "kontakt": "kontakt-tym.jpg"
+  },
+  "heroVariants": {
+    "r2": {
+      "arch": "akce-vypad.jpg",
+      "steps": [
+        "fyzio-lehatko-cc.jpg",
+        "akce-trx.jpg",
+        "akce-osa.jpg"
+      ],
+      "floating": [
+        "akce-kolo.jpg",
+        "akce-mrtvy-tah.jpg"
+      ],
+      "editorial": "akce-osa.jpg",
+      "cinema": "akce-vypad.jpg",
+      "logo": "skupinova-lekce.jpg"
+    },
+    "r3": {
+      "bento": [
+        "skupinova-lekce.jpg",
+        "akce-trx.jpg",
+        "fyzio-lehatko-cc.jpg",
+        "kontakt-tym.jpg"
+      ],
+      "team": "kontakt-tym.jpg",
+      "panorama": "skupinova-lekce.jpg"
+    },
+    "r4": {
+      "slashes": [
+        [
+          {
+            "file": "akce-trx-cely.jpg",
+            "focus": 64,
+            "alt": "Training with an older client on the TRX"
+          },
+          {
+            "file": "individualni-trenink.jpg",
+            "focus": 55,
+            "alt": "Personal training with a barbell"
+          },
+          {
+            "file": "fyzio-lehatko-cc.jpg",
+            "focus": 42,
+            "alt": "1:1 physiotherapy on the treatment table"
+          }
+        ],
+        [
+          {
+            "file": "skupinova-lekce.jpg",
+            "focus": 77,
+            "alt": "Kettlebell exercise in a small-group class"
+          },
+          {
+            "file": "akce-mrtvy-tah.jpg",
+            "focus": 50,
+            "alt": "Barbell deadlift"
+          },
+          {
+            "file": "akce-kolo.jpg",
+            "focus": 52,
+            "alt": "Training on the air bike"
+          }
+        ]
+      ]
+    },
+    "r5": {
+      "stories": [
+        {
+          "file": "fyzio-lehatko-cc.jpg",
+          "position": "40% 45%",
+          "label": "1:1 physio",
+          "href": "services.html#konzultace"
+        },
+        {
+          "file": "individualni-trenink.jpg",
+          "position": "50% 42%",
+          "label": "Personal training",
+          "href": "services.html#treninky"
+        },
+        {
+          "file": "skupinova-lekce.jpg",
+          "position": "50% 40%",
+          "label": "Small-group classes",
+          "href": "services.html#skupinove"
+        },
+        {
+          "file": "kontakt-tym.jpg",
+          "position": "50% 35%",
+          "label": "Our team",
+          "href": "about.html#tym"
+        }
+      ],
+      "strip": [
+        {
+          "file": "akce-trx-cely.jpg",
+          "label": "Training with an older client"
+        },
+        {
+          "file": "skupinova-lekce.jpg",
+          "label": "Small-group classes"
+        },
+        {
+          "file": "fyzio-lehatko-cc.jpg",
+          "label": "1:1 physio"
+        },
+        {
+          "file": "akce-vypad.jpg",
+          "label": "Strength"
+        },
+        {
+          "file": "kontakt-tym.jpg",
+          "label": "Our team"
+        },
+        {
+          "file": "individualni-trenink.jpg",
+          "label": "Personal training"
+        },
+        {
+          "file": "prostor-gym.jpg",
+          "label": "Our space"
+        }
+      ]
+    }
+  },
+  "prostorMore": [
+    "skupinova-lekce.jpg",
+    "fyzio-lehatko-cc.jpg",
+    "akce-trx-cely.jpg",
+    "spoluprace-konzultace-ark.jpg",
+    "kontakt-tym.jpg",
+    "akce-kolo.jpg"
+  ]
+}

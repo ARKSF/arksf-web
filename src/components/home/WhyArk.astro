@@ -5,7 +5,8 @@
 // the four pills on top fill as you go and can be clicked to jump to a value. Phones and prefers-reduced-motion: a plain list, each value's
 // pill grows when it comes into view. The About page keeps its own module (About.astro).
 import Icon from '../Icon.astro';
-import { home } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home } = content(Astro.currentLocale);
 
 const { about } = home;
 const n = about.values.length;

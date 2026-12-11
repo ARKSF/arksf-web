@@ -11,10 +11,11 @@ import Team from '../components/home/Team.astro';
 import InstagramFeed from '../components/home/InstagramFeed.astro';
 import Marquee from '../components/home/Marquee.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { content } from '../lib/content';
+const { ui } = content(Astro.currentLocale);
 ---
 <Base
-    description="Fyzioterapeuti, kteří vám vrátí vaši sílu zpět. Evidence-based fyzioterapie a osobní tréninky v Praze."
-    path="/"
+    description={ui.meta.index.description}
     layout="home"
 >
     <Navbar />

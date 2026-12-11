@@ -1,7 +1,8 @@
 ---
 // One price row inside a <PricingCard>. With `details` it becomes an accordion: tap to show the text.
 import Icon from '../Icon.astro';
-import { price as formatPrice } from '../../lib/content';
+import { content } from '../../lib/content';
+const { price: formatPrice } = content(Astro.currentLocale);
 
 interface Props {
   title: string;

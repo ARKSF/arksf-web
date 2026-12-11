@@ -14,7 +14,8 @@ import Badge from '../../Badge.astro';
 import Button from '../../Button.astro';
 import Icon from '../../Icon.astro';
 import HeroIllustration from '../HeroIllustration.astro';
-import { home, site, photos, reviews, team } from '../../../lib/content';
+import { content } from '../../../lib/content';
+const { home, site, photos, reviews, team } = content(Astro.currentLocale);
 
 const { hero } = home;
 interface Props { offset: number; chosen: number; }

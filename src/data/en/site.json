@@ -1,0 +1,38 @@
+{
+  "name": "ARK – Síla & Fyzio",
+  "title": "ARK | Síla & Fyzio",
+  "url": "https://arksf.cz",
+  "email": "info@arksf.cz",
+  "phone": {
+    "display": "+420 778 532 174",
+    "href": "tel:+420778532174"
+  },
+  "tagline": "ARK is a place where you rebuild trust in your body.",
+  "address": {
+    "full": "Nademlejnská 651/7, 198 00 Prague 9",
+    "mapsUrl": "https://maps.app.goo.gl/gtFvMZHRdvtFoCnm8",
+    "transport": "stop: Nademlejnská, Starý Hloubětín",
+    "parking": "free parking on site"
+  },
+  "district": "Prague 9 – Hloubětín",
+  "hours": [
+    {
+      "days": "Mon–Fri",
+      "time": "by appointment"
+    }
+  ],
+  "replyPromise": "Have a question? Write to us and we'll get back to you within 24 hours.",
+  "instagram": "https://www.instagram.com/ark_sila_fyzio",
+  "director": "Ing. Bc. Tomáš Neubert",
+  "copyright": "© 2026 ARK – Síla & Fyzio",
+  "credit": {
+    "label": "Design & website: Anna Kutíková",
+    "url": "https://www.linkedin.com/in/anna-kutikova/"
+  },
+  "fyzion": {
+    "reservations": "https://arksf.fyzion.cz/reservations",
+    "login": "https://arksf.fyzion.cz/login"
+  },
+  "formspree": "https://formspree.io/f/xykdjrzk",
+  "instagramFeed": "https://feeds.behold.so/QjnRPy8izZ8oH5z3EBjj"
+}

@@ -2,7 +2,8 @@
 // Contact: address, e-mail, opening hours (src/data/site.json) and the message form.
 import Icon from '../Icon.astro';
 import ContactForm from './ContactForm.astro';
-import { home, site } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home, site, ui } = content(Astro.currentLocale);
 const { contact } = home;
 
 interface Props {
@@ -54,7 +55,7 @@ const Heading = asPageTitle ? 'h1' : 'h2';
                             <Icon name="clock-hands" />
                         </div>
                         <div>
-                            <h4>Otevírací doba</h4>
+                            <h4>{ui.contact.hours}</h4>
                             {site.hours.map((h) => <p>{h.days} {h.time}</p>)}
                         </div>
                     </li>

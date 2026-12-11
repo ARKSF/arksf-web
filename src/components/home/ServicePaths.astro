@@ -6,7 +6,8 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import SectionHeader from '../SectionHeader.astro';
-import { home, photos } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home, photos, link } = content(Astro.currentLocale);
 
 const { paths } = home;
 const all = import.meta.glob<{ default: ImageMetadata }>('../../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
@@ -22,7 +23,7 @@ const fileFor: Record<string, string> = { konzultace: photos.konzultace, trenink
         <SectionHeader label={paths.label} title={paths.title} subtitle={paths.subtitle} />
         <div class="panels">
             {paths.items.map((item, i) => (
-                <a href={`spoluprace.html#${item.id}`} class={`panel panel--${i + 1} reveal delay-${i + 1}`}>
+                <a href={link(`spoluprace.html#${item.id}`)} class={`panel panel--${i + 1} reveal delay-${i + 1}`}>
                     <span class="panel-photo"><Image src={pic(fileFor[item.id])} alt="" widths={[640, 960, 1280, 1600]} sizes="(max-width: 900px) 100vw, 620px" quality={85} /></span>
                     <span class="panel-body">
                         <span class="panel-num">// 0{i + 1}</span>

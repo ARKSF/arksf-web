@@ -6,7 +6,8 @@ import { Image } from 'astro:assets';
 import SectionHeader from '../SectionHeader.astro';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
-import { home, team } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home, team, link } = content(Astro.currentLocale);
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/team/*.{jpg,jpeg,png,webp}', { eager: true });
 const photoOf = (file: string) => {
@@ -22,7 +23,7 @@ const CARD = { widths: [260, 360, 520, 780], sizes: '(max-width: 900px) 50vw, 26
         <SectionHeader label={home.team.label} title={home.team.title} subtitle={home.team.previewSubtitle} />
         <div class="team-grid">
             {people.map((p, i) => (
-                <a href={`o-nas.html#${p.id}`} class={`team-card reveal delay-${i + 1}`}>
+                <a href={link(`o-nas.html#${p.id}`)} class={`team-card reveal delay-${i + 1}`}>
                     <Image src={p.img} alt={p.fullName} widths={CARD.widths} sizes={CARD.sizes} loading="lazy" />
                     <div class="team-card-overlay">
                         <h3 class="team-card-name">{p.name}</h3>
@@ -31,7 +32,7 @@ const CARD = { widths: [260, 360, 520, 780], sizes: '(max-width: 900px) 50vw, 26
                 </a>
             ))}
         </div>
-        <div class="team-more"><Button href="o-nas.html#tym" variant="accent">{home.team.previewAction} <Icon name="arrow-right" strokeWidth="2.5" /></Button></div>
+        <div class="team-more"><Button href={link('o-nas.html#tym')} variant="accent">{home.team.previewAction} <Icon name="arrow-right" strokeWidth="2.5" /></Button></div>
     </div>
 </section>
 

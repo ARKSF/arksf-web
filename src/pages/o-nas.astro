@@ -8,15 +8,16 @@ import Approach from '../components/home/Approach.astro';
 import TeamProfiles from '../components/TeamProfiles.astro';
 import Prostor from '../components/onas/Prostor.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { pages, home } from '../lib/content';
+import { content } from '../lib/content';
+const { pages, home, ui, link } = content(Astro.currentLocale);
 const approach = home.approach;
 
 const page = pages.onas;
 ---
-<Base title="O nás" description={page.description} path="/o-nas.html">
+<Base title={ui.meta['o-nas'].title} description={page.description}>
     <Navbar />
     <main>
-        <PageHero title={page.title} text={page.text} link={{ label: 'Rezervace', href: 'rezervace.html' }}
+        <PageHero title={page.title} text={page.text} link={{ label: ui.hero.book, href: link('rezervace.html') }}
             tiles={[
                 { href: '#pristup', label: approach.label.replace('// ', ''), title: approach.title },
                 { href: '#tym', label: home.team.label.replace('// ', ''), title: home.team.title },

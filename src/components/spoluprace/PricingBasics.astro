@@ -2,7 +2,8 @@
 // Fine print of the price list (pricing.json "basics"), set right under the price cards instead of in a
 // separate box: a thin rule, the label on the left and the rules in two columns, each with a short
 // coral dash like the brand's pills.
-import { home, pricing, fill, parts } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home, pricing, fill, parts } = content(Astro.currentLocale);
 const { process } = home;
 ---
 <div class="basics reveal">

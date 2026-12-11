@@ -4,7 +4,8 @@ import SectionHeader from '../SectionHeader.astro';
 import PricingCard from './PricingCard.astro';
 import PricingItem from './PricingItem.astro';
 import PricingGroup from './PricingGroup.astro';
-import { home, pricing, fill } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home, pricing, fill } = content(Astro.currentLocale);
 
 const { consultations, trainings, group } = pricing;
 const note = home.pricing.note;

@@ -8,11 +8,12 @@ import Icon from '../components/Icon.astro';
 import ReservationCard from '../components/booking/ReservationCard.astro';
 import NewClient from '../components/booking/NewClient.astro';
 import IframeModal from '../components/booking/IframeModal.astro';
-import { booking, site } from '../lib/content';
+import { content } from '../lib/content';
+const { booking, site, ui } = content(Astro.currentLocale);
 
 const links: Record<string, string> = { login: site.fyzion.login };
 ---
-<Base title="Rezervace" description="Rezervujte si termín konzultace nebo tréninku v ARK – Síla & Fyzio" path="/rezervace.html">
+<Base title={ui.meta.rezervace.title} description={ui.meta.rezervace.description}>
     <Navbar />
     <main>
         <PageHero title={booking.header.title} text={booking.header.text} />

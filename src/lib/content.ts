@@ -12,6 +12,8 @@ import termsJson from '../data/terms.json';
 import reviewsJson from '../data/reviews.json';
 import photosJson from '../data/photos.json';
 import pagesJson from '../data/pages.json';
+import navJson from '../data/nav.json';
+import uiJson from '../data/ui.json';
 
 const iconName = z.string().refine((n) => n in icons, (n) => ({ message: `unknown icon "${n}" (see src/components/icons.ts)` }));
 
@@ -105,4 +107,87 @@ export function parts(text: string): Array<{ text: string; href?: string }> {
 /** 1600 -> "1 600 Kč" */
 export function price(value: number): string {
   return `${String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} Kč`;
+}
+
+
+/* ── Languages ────────────────────────────────────────────────────────────────────────────────
+   Czech lives at the root (/spoluprace.html), English under /en/ with English file names
+   (/en/services.html). English texts are in src/data/en/ with the same shape as the Czech files;
+   a file missing there falls back to Czech. Components call content(Astro.currentLocale). */
+
+export type Lang = 'cs' | 'en';
+export const LANGS: Lang[] = ['cs', 'en'];
+
+/** Czech page file → its English twin. */
+const PAGE_EN: Record<string, string> = {
+  'index.html': 'index.html',
+  'spoluprace.html': 'services.html',
+  'o-nas.html': 'about.html',
+  'kontakt.html': 'contact.html',
+  'rezervace.html': 'booking.html',
+  'vop.html': 'terms.html',
+};
+const PAGE_CS: Record<string, string> = Object.fromEntries(Object.entries(PAGE_EN).map(([c, e]) => [e, c]));
+
+export function toLang(locale: string | undefined): Lang {
+  return locale === 'en' ? 'en' : 'cs';
+}
+
+/** A Czech page link ('spoluprace.html#cenik') in the given language; anchors stay the same. */
+export function link(lang: Lang, href: string): string {
+  if (lang === 'cs') return href;
+  const [file, hash] = href.split('#');
+  const mapped = PAGE_EN[file];
+  return mapped ? mapped + (hash !== undefined ? '#' + hash : '') : href;
+}
+
+/** Site path of the same page in the other language: '/o-nas.html' <-> '/en/about.html'. */
+export function twinPath(path: string): { cs: string; en: string } {
+  const isEn = path.startsWith('/en/') || path === '/en';
+  const file = path.replace(/^\/en/, '').replace(/^\//, '') || 'index.html';
+  const csFile = isEn ? (PAGE_CS[file] ?? file) : file;
+  const enFile = PAGE_EN[csFile] ?? csFile;
+  const clean = (f: string) => (f === 'index.html' ? '' : f);
+  return { cs: '/' + clean(csFile), en: '/en/' + clean(enFile) };
+}
+
+const enFiles = import.meta.glob('../data/en/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
+function en<T>(name: string, fallback: T): T {
+  return (enFiles[`../data/en/${name}.json`] as T | undefined) ?? fallback;
+}
+
+function build(lang: Lang) {
+  const L = <T,>(name: string, cs: T): T => (lang === 'en' ? en(name, cs) : cs);
+  const r = check('rules.json', rulesSchema, L('rules', rulesJson));
+  const fillL = (text: string): string => text.replace(/\{(\w+)\}/g, (_, key: string) => {
+    if (!(key in r)) throw new Error(`Unknown placeholder {${key}} in "${text}" (allowed: ${Object.keys(r).join(', ')})`);
+    return String(r[key as keyof typeof r]);
+  });
+  return {
+    lang,
+    site: L('site', siteJson),
+    rules: r,
+    pricing: check('pricing.json', pricingSchema, L('pricing', pricingJson)),
+    team: check('team.json', teamSchema, L('team', teamJson)),
+    home: L('home', homeJson),
+    booking: L('booking', bookingJson),
+    terms: L('terms', termsJson),
+    pages: L('pages', pagesJson),
+    photos: L('photos', photosJson),
+    nav: L('nav', navJson),
+    reviews: check('reviews.json', reviewsSchema, L('reviews', reviewsJson)),
+    ui: L('ui', uiJson),
+    fill: fillL,
+    parts,
+    link: (href: string) => link(lang, href),
+    price: (value: number) => lang === 'en'
+      ? `${value.toLocaleString('en-US')} CZK`
+      : price(value),
+  };
+}
+
+const bundles = { cs: build('cs'), en: build('en') };
+/** Everything a component needs, in the page's language: content(Astro.currentLocale). */
+export function content(locale: string | undefined) {
+  return bundles[toLang(locale)];
 }
