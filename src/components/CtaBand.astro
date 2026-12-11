@@ -8,11 +8,13 @@ import { home, site } from '../lib/content';
 interface Props {
   /** Hide the "Napsat zprávu" button (e.g. on the contact page itself). */
   hideMessage?: boolean;
+  /** Background around the dark card: light grey (default) or brand violet, like the subpage header. */
+  tone?: 'alt' | 'brand';
 }
-const { hideMessage = false } = Astro.props;
+const { hideMessage = false, tone = 'alt' } = Astro.props;
 const { cta } = home;
 ---
-<section class="cta-band">
+<section class:list={['cta-band', `cta-band--${tone}`]}>
     <div class="container">
         <div class="cta-inner reveal">
             <div class="cta-text">
@@ -32,6 +34,7 @@ const { cta } = home;
 
 <style>
     .cta-band { padding: var(--space-section) 0; background: var(--color-surface-alt); }
+    .cta-band--brand { background: var(--color-brand); }
     .cta-inner {
         position: relative;
         overflow: hidden;
