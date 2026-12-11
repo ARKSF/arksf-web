@@ -1,16 +1,16 @@
 ---
-// O nás page: the four ARK values (home.json "about") as one slim violet band instead of the full
-// "Proč ARK?" module, which already sits on the home page. Coral pill, title and one line each.
+// O nás page: the four ARK values (home.json "about") as one white panel that closes the
+// "Pro koho jsme" section: four columns split by thin rules, coral "// 0N", title and one line.
+// Replaces the full "Proč ARK?" module, which already sits on the home page.
 import { home } from '../../lib/content';
 const { about } = home;
 ---
 <section class="values" aria-label={about.title}>
     <div class="container">
-        <span class="values-label">{about.label.replace('O nás', about.title.replace('?', ''))}</span>
-        <ul class="values-list">
+        <ul class="values-panel reveal">
             {about.values.map((v, i) => (
-                <li class:list={['reveal', `delay-${i + 1}`]}>
-                    <i aria-hidden="true"></i>
+                <li>
+                    <span class="values-num" aria-hidden="true">// 0{i + 1}</span>
                     <h3>{v.title}</h3>
                     <p>{v.text}</p>
                 </li>
@@ -20,47 +20,39 @@ const { about } = home;
 </section>
 
 <style>
-    .values {
-        background: var(--color-brand);
-        color: var(--color-text-inverse);
-        padding: var(--space-64) 0;
-    }
-    .values-label {
-        display: block;
-        font-family: var(--font-heading);
-        font-weight: var(--fw-bold);
-        font-size: var(--text-sm);
-        letter-spacing: var(--tracking-label);
-        text-transform: uppercase;
-        margin-bottom: var(--space-32);
-    }
-    .values-list {
+    /* Pull the panel up close to "Pro koho jsme" (its bottom padding becomes a small gap) */
+    :global(.approach) { padding-bottom: var(--space-48); }
+    /* Same light grey as "Pro koho jsme" above, so the panel reads as its closing line */
+    .values { background: var(--color-surface-alt); padding-bottom: var(--space-section); }
+    .values-panel {
         list-style: none;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: var(--space-32);
+        background: var(--color-surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
     }
-    .values-list i {
+    .values-panel li { padding: var(--space-32); }
+    .values-panel li + li { border-left: 1px solid var(--color-border); }
+    .values-num {
         display: block;
-        width: 40px;
-        height: 10px;
-        border-radius: var(--radius-pill);
-        background: var(--color-accent);
-        margin-bottom: var(--space-20);
+        font-family: var(--font-heading);
+        font-weight: var(--fw-bold);
+        font-size: var(--text-xs);
+        letter-spacing: var(--tracking-label);
+        color: var(--color-accent);
+        margin-bottom: var(--space-12);
     }
-    .values-list h3 {
-        font-size: var(--text-xl);
-        line-height: var(--leading-snug);
-        color: var(--color-text-inverse);
-        margin-bottom: var(--space-4);
-    }
-    .values-list p { font-size: var(--text-base); color: var(--color-text-inverse-strong); }
+    .values-panel h3 { font-size: var(--text-lg); line-height: var(--leading-snug); margin-bottom: var(--space-4); }
+    .values-panel p { font-size: var(--text-sm); color: var(--color-text-muted); }
 
     @media (max-width: 900px) {
-        .values-list { grid-template-columns: 1fr 1fr; gap: var(--space-32) var(--space-24); }
+        .values-panel { grid-template-columns: 1fr 1fr; }
+        .values-panel li:nth-child(3) { border-left: 0; }
+        .values-panel li:nth-child(n + 3) { border-top: 1px solid var(--color-border); }
     }
     @media (max-width: 768px) {
-        .values { padding: var(--space-48) 0; }
-        .values-list h3 { font-size: var(--text-lg); }
+        .values { padding-bottom: var(--space-section-mobile); }
+        .values-panel li { padding: var(--space-20); }
     }
 </style>
