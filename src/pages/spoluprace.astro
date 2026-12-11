@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import PageHero from '../components/PageHero.astro';
+import SpolHero from '../components/spoluprace/SpolHero.astro';
 import Process from '../components/home/Process.astro';
 import ServiceSection from '../components/spoluprace/ServiceSection.astro';
 import Pricing from '../components/home/Pricing.astro';
@@ -17,7 +17,12 @@ const common = { forWhomLabel: page.forWhomLabel, bookLabel: page.bookAction };
 <Base title="Spolupráce" description={page.description} path="/spoluprace.html">
     <Navbar />
     <main>
-        <PageHero label={page.label} title={page.title} text={page.text} photo={photos.pages.spoluprace} photoAlt="Úvodní konzultace v ARK" />
+        <SpolHero label={page.label} title={page.title} text={page.text} priceLabel="Ceník"
+            paths={[
+                { id: 'konzultace', label: s.konzultace.label, title: consultations.title },
+                { id: 'treninky', label: s.treninky.label, title: trainings.title },
+                { id: 'skupinove', label: s.skupinove.label, title: group.title },
+            ]} />
         <Process part="steps" />
 
         <ServiceSection id="konzultace" tone="surface" {...common} label={s.konzultace.label} title={consultations.title} description={consultations.description}

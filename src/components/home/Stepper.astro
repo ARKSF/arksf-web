@@ -7,7 +7,7 @@ interface Props {
 const { steps, class: className } = Astro.props;
 ---
 <div class:list={['stepper-wrapper', className]}>
-    <div class="stepper">
+    <div class="stepper" style={`--n: ${steps.length};`}>
         {steps.map((step, i) => (
             <div class="step">
                 <div class="step-number">{i + 1}</div>
@@ -36,8 +36,9 @@ const { steps, class: className } = Astro.props;
         content: '';
         position: absolute;
         top: 28px;
-        left: 80px;
-        right: 80px;
+        /* centre of the first circle to centre of the last: nothing sticks out past 1 and 3 */
+        left: calc(50% / var(--n));
+        right: calc(50% / var(--n));
         height: 2px;
         background: linear-gradient(90deg, var(--color-brand), var(--color-accent));
         z-index: var(--z-base);

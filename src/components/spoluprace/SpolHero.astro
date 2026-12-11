@@ -1,0 +1,134 @@
+---
+// Spolupráce page header, no photo: a brand-violet field like the "Proč ARK?" module and the Instagram
+// posts, the page title large, one line of text, and a row of three slanted tiles (same // lean as the
+// home cards) that jump to the three ways of working, plus a coral pill to the price list.
+import Icon from '../Icon.astro';
+
+interface Props {
+  label: string;
+  title: string;
+  text: string;
+  paths: Array<{ id: string; label: string; title: string }>;
+  priceLabel: string;
+}
+const { label, title, text, paths, priceLabel } = Astro.props;
+---
+<header class="spol-hero">
+    <div class="container">
+        <span class="spol-label">{label}</span>
+        <h1>{title}</h1>
+        <p class="spol-lead">{text}</p>
+
+        <ol class="spol-paths">
+            {paths.map((p, i) => (
+                <li>
+                    <a href={`#${p.id}`} class="spol-tile">
+                        <span class="spol-tile-inner">
+                            <span class="spol-num" aria-hidden="true">0{i + 1}</span>
+                            <span class="spol-tile-text">
+                                <span class="spol-tile-label">{p.label}</span>
+                                <span class="spol-tile-title">{p.title}</span>
+                            </span>
+                            <Icon name="arrow-right" strokeWidth="2.5" />
+                        </span>
+                    </a>
+                </li>
+            ))}
+        </ol>
+
+        <a href="#cenik" class="spol-price"><i aria-hidden="true"></i>{priceLabel} <Icon name="arrow-right" strokeWidth="2.5" /></a>
+    </div>
+</header>
+
+<style>
+    .spol-hero {
+        background: var(--color-brand);
+        color: var(--color-text-inverse);
+        padding: calc(var(--header-height) + var(--space-80)) 0 var(--space-80);
+    }
+    .spol-label {
+        display: block;
+        font-family: var(--font-heading);
+        font-weight: var(--fw-bold);
+        font-size: var(--text-sm);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        margin-bottom: var(--space-16);
+    }
+    .spol-hero h1 {
+        font-size: var(--text-display-sm);
+        line-height: var(--leading-none);
+        letter-spacing: var(--tracking-tight);
+        color: var(--color-text-inverse);
+        margin-bottom: var(--space-24);
+    }
+    .spol-lead { font-size: var(--text-xl); line-height: var(--leading-relaxed); color: var(--color-text-inverse-strong); max-width: 560px; }
+
+    /* Three slanted tiles */
+    .spol-paths {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-20);
+        margin: var(--space-64) 0 var(--space-32);
+        padding: 0 var(--space-12);
+    }
+    .spol-tile {
+        display: block;
+        height: 100%;
+        background: var(--color-surface);
+        color: var(--color-text);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-lg);
+        transform: skewX(var(--slant-angle));
+        transition: transform var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard);
+    }
+    .spol-tile:hover { transform: skewX(var(--slant-angle)) translateY(-4px); box-shadow: var(--shadow-xl); }
+    .spol-tile:focus-visible { outline: 2px solid var(--color-text-inverse); outline-offset: 4px; }
+    .spol-tile-inner {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: var(--space-16);
+        padding: var(--space-24) var(--space-32);
+        transform: skewX(calc(-1 * var(--slant-angle)));
+    }
+    .spol-num {
+        font-family: var(--font-heading);
+        font-weight: var(--fw-bold);
+        font-size: var(--text-3xl);
+        line-height: var(--leading-none);
+        background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .spol-tile-text { display: flex; flex-direction: column; gap: var(--space-4); }
+    .spol-tile-label { font-size: var(--text-xs); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-text-muted); }
+    .spol-tile-title { font-family: var(--font-heading); font-weight: var(--fw-semibold); font-size: var(--text-lg); line-height: var(--leading-snug); }
+    .spol-tile-inner > :global(svg) { width: 20px; height: 20px; color: var(--color-brand); transition: transform var(--duration-base) var(--ease-standard); }
+    .spol-tile:hover .spol-tile-inner > :global(svg) { transform: translateX(4px); }
+
+    /* Price list link: coral pill like the brand posts */
+    .spol-price {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-12);
+        font-family: var(--font-heading);
+        font-weight: var(--fw-semibold);
+        color: var(--color-text-inverse);
+        transition: gap var(--duration-base) var(--ease-standard);
+    }
+    .spol-price i { width: 40px; height: 10px; border-radius: var(--radius-pill); background: var(--color-accent); transition: width var(--duration-base) var(--ease-standard); }
+    .spol-price:hover i { width: 64px; }
+    .spol-price :global(svg) { width: 18px; height: 18px; transform: rotate(90deg); }
+
+    @media (max-width: 900px) {
+        .spol-paths { grid-template-columns: 1fr; gap: var(--space-12); }
+    }
+    @media (max-width: 768px) {
+        .spol-hero { padding: calc(var(--header-height) + var(--space-48)) 0 var(--space-48); }
+        .spol-lead { font-size: var(--text-lg); }
+        .spol-tile-inner { padding: var(--space-16) var(--space-24); }
+        .spol-num { font-size: var(--text-2xl); }
+    }
+</style>
