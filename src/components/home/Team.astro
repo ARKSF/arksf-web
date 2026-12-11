@@ -31,13 +31,16 @@ const CARD = { widths: [260, 360, 520, 780], sizes: '(max-width: 900px) 50vw, 26
                 </a>
             ))}
         </div>
-        <div class="team-more"><Button href="o-nas.html#tym" variant="secondary">{home.team.previewAction} <Icon name="arrow-right" strokeWidth="2.5" /></Button></div>
+        <div class="team-more"><Button href="o-nas.html#tym" variant="accent">{home.team.previewAction} <Icon name="arrow-right" strokeWidth="2.5" /></Button></div>
     </div>
 </section>
 
 <style>
-    /* Lavender, like the brand's Instagram posts: breaks the white / light-grey run between Reviews and Instagram */
-    .team { background: var(--color-brand-subtle); }
+    /* Dark, like "Jak vám můžeme pomoci": breaks the white / light-grey run between Reviews and Instagram */
+    .team { background: var(--color-surface-inverse); color: var(--color-text-inverse); }
+    .team :global(.section-label) { color: var(--color-accent); }
+    .team :global(.section-title) { color: var(--color-text-inverse); }
+    .team :global(.section-subtitle) { color: var(--color-text-inverse-strong); }
     .team-more { display: flex; justify-content: center; margin-top: var(--space-40); }
     .team-grid {
         display: grid;
@@ -51,7 +54,7 @@ const CARD = { widths: [260, 360, 520, 780], sizes: '(max-width: 900px) 50vw, 26
         border-radius: var(--radius-lg);
         overflow: hidden;
         cursor: pointer;
-        background: var(--color-surface);
+        background: var(--color-surface-inverse-raised);
     }
     .team-card img {
         width: 100%;
