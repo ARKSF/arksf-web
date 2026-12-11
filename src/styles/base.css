@@ -72,7 +72,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 @media (max-width: 768px) {
-  [data-layout="home"] .container { padding: 0 var(--space-16); }
+  [data-layout="home"] .container { padding-inline: var(--space-16); } /* sides only, so a section's own top/bottom padding on its container survives */
   .section { padding: var(--space-section-mobile) 0; }
 }
 

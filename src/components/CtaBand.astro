@@ -69,6 +69,9 @@ const { cta } = home;
     .cta-actions :global(.cta-secondary) { border-color: var(--color-border-inverse-strong); color: var(--color-text-inverse); }
     .cta-actions :global(.cta-secondary:hover) { background: var(--color-fill-inverse); border-color: var(--color-text-inverse); }
 
+    @media (max-width: 768px) {
+        .cta-band { padding: var(--space-section-mobile) 0; }
+    }
     @media (max-width: 900px) {
         .cta-inner { flex-direction: column; align-items: flex-start; padding: var(--space-48) var(--space-24); }
         .cta-actions { width: 100%; }
