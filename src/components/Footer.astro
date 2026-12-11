@@ -1,21 +1,29 @@
 ---
 // Site footer, the same on every page. Links come from src/data/nav.json.
+// Top: the brand line "Bez strachu z pohybu" next to the ARK illustration, set as a tilted sticker:
+// it straightens on hover, the coral loop draws itself when the footer scrolls in and the dot floats.
 import LogoExtended from './LogoExtended.astro';
+import HeroIllustration from './home/HeroIllustration.astro';
+import { home } from '../lib/content';
 import Icon from './Icon.astro';
 import site from '../data/site.json';
 import nav from '../data/nav.json';
 ---
 <footer class="footer">
     <div class="container">
+        <div class="footer-hero">
+            <div class="footer-hero-text reveal">
+                <p class="footer-claim">{home.about.badge}.</p>
+                <p class="footer-tagline">{site.tagline}</p>
+                <a href={site.instagram} target="_blank" rel="noopener" class="footer-insta"><Icon name="instagram" /> @ark_sila_fyzio</a>
+            </div>
+            <div class="footer-art reveal-scale delay-2">
+                <HeroIllustration class="footer-illustration" />
+            </div>
+        </div>
         <div class="footer-grid">
             <div class="footer-brand">
                 <LogoExtended class="logo-extended" />
-                <p>{site.tagline}</p>
-                <div class="footer-social">
-                    <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram">
-                        <Icon name="instagram" />
-                    </a>
-                </div>
             </div>
             <div class="footer-nav-columns">
                 <div>
@@ -47,8 +55,65 @@ import nav from '../data/nav.json';
     .footer {
         background: var(--color-surface-inverse);
         color: var(--color-text-inverse);
-        padding: var(--space-64) 0 var(--space-24);
+        padding: var(--space-80) 0 var(--space-24);
+        overflow: hidden;
     }
+
+    /* Brand line + illustration */
+    .footer-hero {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: var(--space-48);
+        padding-bottom: var(--space-64);
+        margin-bottom: var(--space-48);
+        border-bottom: 1px solid var(--color-border-inverse);
+    }
+    .footer-claim {
+        font-family: var(--font-heading);
+        font-weight: var(--fw-bold);
+        font-size: var(--text-display-sm);
+        line-height: var(--leading-none);
+        letter-spacing: var(--tracking-tight);
+        color: var(--color-text-inverse);
+        margin-bottom: var(--space-20);
+    }
+    .footer-tagline { font-size: var(--text-lg); color: var(--color-text-inverse-muted); max-width: 440px; margin-bottom: var(--space-24); }
+    .footer-insta {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-8);
+        font-family: var(--font-heading);
+        font-weight: var(--fw-semibold);
+        color: var(--color-text-inverse);
+        padding: var(--space-8) var(--space-16);
+        border-radius: var(--radius-pill);
+        background: var(--color-fill-inverse);
+        transition: background var(--duration-base) var(--ease-standard), translate var(--duration-base) var(--ease-out-expo);
+    }
+    .footer-insta:hover { background: var(--color-accent); color: var(--color-text-on-accent); translate: 0 -2px; }
+    .footer-insta :global(svg) { width: 18px; height: 18px; }
+
+    .footer-art { perspective: 800px; }
+    .footer-art :global(.footer-illustration) {
+        display: block;
+        width: 300px;
+        height: auto;
+        overflow: visible;
+        transform: rotate(-6deg);
+        transition: transform var(--duration-slow) var(--ease-out-expo);
+        filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .35)); /* lint-allow */
+    }
+    .footer-art:hover :global(.footer-illustration) { transform: rotate(0deg) scale(1.03); }
+    .footer-art :global(.ark-illustration-card) { stroke: none; }
+    /* The loop draws itself once the art scrolls in; the dot floats */
+    :global(.js) .footer-art :global(.ark-ill-loop) { stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    :global(.js) .footer-art.active :global(.ark-ill-loop) { animation: loop-draw 1.6s var(--ease-out-expo) .4s forwards; /* lint-allow */ }
+    @keyframes loop-draw { to { stroke-dashoffset: 0; } }
+    .footer-art :global(.ark-ill-head) { transform-box: fill-box; transform-origin: center; animation: head-float var(--duration-float) ease-in-out infinite; /* lint-allow */ }
+    @keyframes head-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+    .footer-art:hover :global(.ark-ill-head) { animation-duration: 1.2s; /* lint-allow */ }
+
     .footer-grid {
         display: grid;
         grid-template-columns: 1.5fr 1fr;
@@ -64,30 +129,6 @@ import nav from '../data/nav.json';
         height: 56px;
         width: auto;
         margin-bottom: var(--space-20);
-    }
-    .footer-brand > p {
-        color: var(--color-text-inverse-muted);
-        font-size: var(--text-base);
-        max-width: 300px;
-        line-height: var(--leading-relaxed);
-    }
-    .footer-social { display: flex; gap: var(--space-12); margin-top: var(--space-24); }
-    .footer-social a {
-        width: 40px; height: 40px;
-        background: var(--color-fill-inverse);
-        border-radius: var(--radius-sm);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all var(--duration-base) var(--ease-standard);
-    }
-    .footer-social a:hover {
-        background: var(--color-brand);
-        transform: translateY(-4px);
-    }
-    .footer-social :global(svg) {
-        width: 18px; height: 18px;
-        color: var(--color-text-inverse);
     }
     .footer h4 { font-size: var(--text-sm); margin-bottom: var(--space-16); }
     .footer-links { list-style: none; }
@@ -116,5 +157,17 @@ import nav from '../data/nav.json';
 
     @media (max-width: 900px) {
         .footer-grid { grid-template-columns: 1fr; gap: var(--space-40); }
+        .footer-hero { grid-template-columns: 1fr; gap: var(--space-32); }
+        .footer-art { order: -1; }
+        .footer-art :global(.footer-illustration) { width: 200px; }
+    }
+    @media (max-width: 768px) {
+        .footer { padding-top: var(--space-64); }
+        .footer-claim { font-size: var(--text-4xl); }
+        .footer-hero { padding-bottom: var(--space-48); margin-bottom: var(--space-40); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .footer-art :global(.ark-ill-head) { animation: none; }
+        :global(.js) .footer-art :global(.ark-ill-loop) { stroke-dashoffset: 0; animation: none; }
     }
 </style>
