@@ -20,7 +20,7 @@ const people = team.map((p) => {
         <SectionHeader label={home.team.label} title={home.team.title} subtitle={home.team.previewSubtitle} />
         <div class="profiles-list">
             {people.map((p, i) => (
-                <article class="profile reveal" id={p.id}>
+                <article class:list={['profile reveal', i % 2 === 1 && 'profile--flip']} id={p.id}>
                     <div class="profile-photo">
                         <Image src={p.img} alt={p.fullName} widths={[320, 480, 640]} sizes="(max-width: 768px) 100vw, 300px" loading="lazy" />
                     </div>
@@ -60,6 +60,10 @@ const people = team.map((p) => {
         border-radius: var(--radius-xl);
         scroll-margin-top: calc(var(--header-height) + var(--space-24));
     }
+    /* Every other card mirrored: photo on the right */
+    .profile--flip { grid-template-columns: 1fr 300px; }
+    .profile--flip .profile-photo { order: 2; }
+    .profile--flip .profile-body { padding: var(--space-16) 0 var(--space-16) var(--space-16); }
     .profile-photo {
         aspect-ratio: 3 / 4;
         border-radius: var(--radius-lg);
@@ -127,10 +131,13 @@ const people = team.map((p) => {
 
     @media (max-width: 900px) {
         .profile { grid-template-columns: 220px 1fr; gap: var(--space-32); }
+        .profile--flip { grid-template-columns: 1fr 220px; }
         .profile-body h3 { font-size: var(--text-2xl); }
     }
     @media (max-width: 768px) {
-        .profile { grid-template-columns: 1fr; gap: var(--space-20); padding: var(--space-16); }
+        .profile, .profile--flip { grid-template-columns: 1fr; gap: var(--space-20); padding: var(--space-16); }
+        .profile--flip .profile-photo { order: 0; }
+        .profile--flip .profile-body { padding: 0 var(--space-8) var(--space-8); }
         .profile-photo { aspect-ratio: 1 / 1; }
         .profile-body { padding: 0 var(--space-8) var(--space-8); }
         .profile-intro { font-size: var(--text-base); }
