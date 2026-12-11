@@ -6,10 +6,9 @@ import PageHero from '../components/PageHero.astro';
 import ValuesStrip from '../components/onas/ValuesStrip.astro';
 import Approach from '../components/home/Approach.astro';
 import TeamProfiles from '../components/TeamProfiles.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import Gallery from '../components/Gallery.astro';
+import Prostor from '../components/onas/Prostor.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { pages, photos, home } from '../lib/content';
+import { pages, home } from '../lib/content';
 const approach = home.approach;
 
 const page = pages.onas;
@@ -26,17 +25,9 @@ const page = pages.onas;
         <Approach />
         <ValuesStrip />
         <TeamProfiles />
-        <section class="section space" id="prostor">
-            <div class="container">
-                <SectionHeader label={page.spaceLabel} title={page.spaceTitle} subtitle={page.spaceText} />
-                <Gallery files={photos.prostor} labels={page.spacePhotoLabels} alt="Prostor ARK" />
-            </div>
-        </section>
+        <Prostor />
         <CtaBand tone="brand" />
     </main>
     <Footer />
 </Base>
 
-<style>
-    .space { background: var(--color-surface-alt); }
-</style>

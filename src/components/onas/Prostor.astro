@@ -1,0 +1,158 @@
+---
+// O nás page: "Kde budeme cvičit". A bento of the space photos (colour-corrected "-cc" copies, see
+// photos.json "prostor": gym, gym-2, therapy, therapy-2, detail) with white caption pills, plus a dark
+// card with the practical info (address, public transport, parking, hours) and a link to the map.
+import Photo from '../Photo.astro';
+import Icon from '../Icon.astro';
+import { pages, photos, site } from '../../lib/content';
+
+const page = pages.onas;
+const [gym, gym2, therapy, therapy2, detail] = photos.prostor;
+const L = page.spacePhotoLabels;
+const tiles = [
+  { file: gym, label: L[0], area: 'gym', sizes: '(max-width: 768px) 100vw, 640px' },
+  { file: detail, label: L[4], area: 'detail', sizes: '(max-width: 768px) 50vw, 320px' },
+  { file: therapy, label: L[2], area: 'therapy', sizes: '(max-width: 768px) 50vw, 320px' },
+  { file: gym2, label: L[1], area: 'gym2', sizes: '(max-width: 768px) 50vw, 640px' },
+  { file: therapy2, label: L[3], area: 'therapy2', sizes: '(max-width: 768px) 100vw, 640px' },
+];
+const hours = site.hours.map((h) => `${h.days} ${h.time}`).join(', ');
+---
+<section class="space section" id="prostor">
+    <div class="container">
+        <header class="space-head">
+            <div>
+                <span class="section-label">{page.spaceLabel}</span>
+                <h2 class="section-title">{page.spaceTitle}</h2>
+            </div>
+            <p class="space-lead">{page.spaceText}</p>
+        </header>
+
+        <div class="space-grid">
+            {tiles.map((t, i) => (
+                <figure class:list={['space-tile reveal', `delay-${(i % 3) + 1}`]} style={`grid-area: ${t.area};`}>
+                    <Photo file={t.file} alt={t.label} ratio="auto" sizes={t.sizes} widths={[480, 720, 960, 1280]} class="space-photo" />
+                    <figcaption>{t.label}</figcaption>
+                </figure>
+            ))}
+
+            <div class="space-info reveal delay-3" style="grid-area: info;">
+                <span class="space-info-label">Kde nás najdete</span>
+                <ul>
+                    <li><Icon name="map-pin" /><span>{site.address.full}</span></li>
+                    <li><Icon name="activity" /><span>{site.address.transport}</span></li>
+                    <li><Icon name="check" /><span>{site.address.parking}</span></li>
+                    <li><Icon name="clock" /><span>{hours}</span></li>
+                </ul>
+                <a href={site.address.mapsUrl} target="_blank" rel="noopener" class="space-map">Otevřít mapu <Icon name="arrow-right" strokeWidth="2.5" /></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Light grey: alternates with the white team section above */
+    .space { background: var(--color-surface-alt); }
+    .space-head {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-48);
+        align-items: end;
+        margin-bottom: var(--space-48);
+    }
+    .space-head .section-title { margin-bottom: 0; }
+    .space-lead { font-size: var(--text-lg); line-height: var(--leading-relaxed); color: var(--color-text-muted); }
+
+    .space-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-rows: 250px 250px 300px;
+        grid-template-areas:
+            "gym  detail therapy"
+            "gym  detail info"
+            "gym2 therapy2 therapy2";
+        gap: var(--space-16);
+    }
+    .space-tile { position: relative; margin: 0; min-height: 0; border-radius: var(--radius-lg); overflow: hidden; }
+    .space-tile :global(.space-photo) { width: 100%; height: 100%; border-radius: 0; }
+    .space-tile :global(.space-photo img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-slow) var(--ease-standard); }
+    .space-tile:hover :global(.space-photo img) { transform: scale(1.04); }
+    .space-tile figcaption {
+        position: absolute;
+        left: var(--space-16);
+        bottom: var(--space-16);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-8);
+        padding: var(--space-8) var(--space-16);
+        border-radius: var(--radius-pill);
+        background: var(--color-surface-glass);
+        color: var(--color-text);
+        font-family: var(--font-heading);
+        font-weight: var(--fw-semibold);
+        font-size: var(--text-sm);
+        box-shadow: var(--shadow-sm);
+    }
+    .space-tile figcaption::before {
+        content: '';
+        width: 16px;
+        height: 5px;
+        border-radius: var(--radius-pill);
+        background: var(--color-accent);
+    }
+
+    .space-info {
+        display: flex;
+        flex-direction: column;
+        padding: var(--space-24);
+        border-radius: var(--radius-lg);
+        background: var(--color-surface-inverse);
+        color: var(--color-text-inverse);
+    }
+    .space-info-label {
+        font-family: var(--font-heading);
+        font-weight: var(--fw-bold);
+        font-size: var(--text-xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        color: var(--color-accent);
+        margin-bottom: var(--space-16);
+    }
+    .space-info ul { list-style: none; display: grid; gap: var(--space-8); }
+    .space-info li { display: flex; gap: var(--space-8); align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-text-inverse-strong); }
+    .space-info li :global(svg) { width: 16px; height: 16px; flex-shrink: 0; color: var(--color-accent); margin-top: 1px; /* lint-allow */ }
+    .space-map {
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-8);
+        font-family: var(--font-heading);
+        font-weight: var(--fw-semibold);
+        color: var(--color-text-inverse);
+        padding-top: var(--space-16);
+    }
+    .space-map :global(svg) { width: 16px; height: 16px; transition: transform var(--duration-base) var(--ease-standard); }
+    .space-map:hover :global(svg) { transform: translateX(4px); }
+
+    @media (max-width: 1024px) {
+        .space-grid { grid-template-rows: 220px 260px 260px; }
+    }
+    @media (max-width: 900px) {
+        .space-head { grid-template-columns: 1fr; gap: var(--space-16); margin-bottom: var(--space-32); }
+        .space-grid {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 260px 200px 200px 220px auto;
+            grid-template-areas:
+                "gym gym"
+                "therapy detail"
+                "gym2 detail"
+                "therapy2 therapy2"
+                "info info";
+        }
+    }
+    @media (max-width: 768px) {
+        .space-grid { gap: var(--space-12); grid-template-rows: 220px 170px 170px 200px auto; }
+        .space-tile figcaption { left: var(--space-8); bottom: var(--space-8); font-size: var(--text-xs); padding: var(--space-4) var(--space-12); }
+        .space-tile figcaption::before { display: none; }
+    }
+</style>
