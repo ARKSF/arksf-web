@@ -7,14 +7,15 @@
 // other language gets one small, dismissible offer to switch (never an automatic redirect).
 import Logo from './Logo.astro';
 import Button from './Button.astro';
-import { content, twinPath, toLang } from '../lib/content';
+import { content, twinPath, toLang, BASE } from '../lib/content';
 
 const lang = toLang(Astro.currentLocale);
 const { nav, ui } = content(lang);
 const other = lang === 'cs' ? 'en' : 'cs';
 const otherUi = content(other).ui;
 const path = Astro.url.pathname;
-const twins = twinPath(path);
+const t = twinPath(path);
+const twins = { cs: BASE + t.cs, en: BASE + t.en };
 const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`/${href.replace('.html', '')}`);
 ---
 <nav class="navbar">

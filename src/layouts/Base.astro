@@ -3,7 +3,7 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 
-import { content, twinPath, toLang } from '../lib/content';
+import { content, twinPath, toLang, BASE } from '../lib/content';
 const lang = toLang(Astro.currentLocale);
 const { site } = content(lang);
 
@@ -20,8 +20,10 @@ interface Props {
 const { title, description, path, layout = 'page' } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const twins = twinPath(path ?? Astro.url.pathname);
-const url = new URL(twins[lang], Astro.site).href;
-const image = new URL('/favicon.png', Astro.site).href;
+const abs = (p: string) => new URL(BASE + p, Astro.site).href;
+const url = abs(twins[lang]);
+const noindex = import.meta.env.PUBLIC_NOINDEX === '1';
+const image = new URL(`${BASE}/favicon.png`, Astro.site).href;
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -32,12 +34,13 @@ const image = new URL('/favicon.png', Astro.site).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description}>
     <link rel="canonical" href={url}>
-    <link rel="alternate" hreflang="cs" href={new URL(twins.cs, Astro.site).href}>
-    <link rel="alternate" hreflang="en" href={new URL(twins.en, Astro.site).href}>
-    <link rel="alternate" hreflang="x-default" href={new URL(twins.cs, Astro.site).href}>
-    <link rel="icon" href="/favicon.png" type="image/png">
-    <link rel="apple-touch-icon" href="/favicon.png">
-    <link rel="sitemap" href="/sitemap.xml">
+    <link rel="alternate" hreflang="cs" href={abs(twins.cs)}>
+    <link rel="alternate" hreflang="en" href={abs(twins.en)}>
+    <link rel="alternate" hreflang="x-default" href={abs(twins.cs)}>
+    {noindex && <meta name="robots" content="noindex, nofollow">}
+    <link rel="icon" href={`${BASE}/favicon.png`} type="image/png">
+    <link rel="apple-touch-icon" href={`${BASE}/favicon.png`}>
+    <link rel="sitemap" href={`${BASE}/sitemap.xml`}>
     <meta property="og:type" content="website">
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'cs_CZ'}>
     <meta property="og:site_name" content={site.name}>

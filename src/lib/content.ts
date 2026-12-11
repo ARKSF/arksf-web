@@ -141,8 +141,13 @@ export function link(lang: Lang, href: string): string {
   return mapped ? mapped + (hash !== undefined ? '#' + hash : '') : href;
 }
 
-/** Site path of the same page in the other language: '/o-nas.html' <-> '/en/about.html'. */
-export function twinPath(path: string): { cs: string; en: string } {
+/** The site's base folder ('' on arksf.cz, '/nahled' on the preview). */
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** Site path of the same page in the other language: '/o-nas.html' <-> '/en/about.html'.
+ *  Takes and returns paths without the base folder; add BASE for links. */
+export function twinPath(fullPath: string): { cs: string; en: string } {
+  const path = BASE && fullPath.startsWith(BASE) ? fullPath.slice(BASE.length) || '/' : fullPath;
   const isEn = path.startsWith('/en/') || path === '/en';
   const file = path.replace(/^\/en/, '').replace(/^\//, '') || 'index.html';
   const csFile = isEn ? (PAGE_CS[file] ?? file) : file;
