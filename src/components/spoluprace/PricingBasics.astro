@@ -1,0 +1,65 @@
+---
+// Fine print of the price list (pricing.json "basics"), set right under the price cards instead of in a
+// separate box: a thin rule, the label on the left and the rules in two columns, each with a short
+// coral dash like the brand's pills.
+import { home, pricing, fill, parts } from '../../lib/content';
+const { process } = home;
+---
+<div class="basics reveal">
+    <h3 class="basics-label">{process.infoLabel}</h3>
+    <ul class="basics-list">
+        {pricing.basics.map((line) => (
+            <li><span>{parts(fill(line)).map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</span></li>
+        ))}
+    </ul>
+</div>
+
+<style>
+    .basics {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: var(--space-32);
+        margin-top: var(--space-40);
+        padding-top: var(--space-32);
+        border-top: 1px solid var(--color-border);
+    }
+    .basics-label {
+        font-family: var(--font-heading);
+        font-size: var(--text-lg);
+        font-weight: var(--fw-semibold);
+        line-height: var(--leading-snug);
+        color: var(--color-text);
+    }
+    .basics-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-12) var(--space-32);
+    }
+    .basics-list li {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-12);
+        font-size: var(--text-sm);
+        line-height: var(--leading-normal);
+        color: var(--color-text-muted);
+    }
+    .basics-list li::before {
+        content: '';
+        flex-shrink: 0;
+        width: 14px;
+        height: 4px;
+        border-radius: var(--radius-pill);
+        background: var(--color-accent);
+        transform: translateY(-3px);
+    }
+    .basics-list a { color: var(--color-brand); text-decoration: underline; }
+    .basics-list a:hover { color: var(--color-brand-hover); }
+
+    @media (max-width: 900px) {
+        .basics { grid-template-columns: 1fr; gap: var(--space-16); }
+    }
+    @media (max-width: 768px) {
+        .basics-list { grid-template-columns: 1fr; }
+    }
+</style>

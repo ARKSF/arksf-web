@@ -25,6 +25,8 @@ const note = home.pricing.note;
 
         <PricingGroup class="reveal delay-3" icon={group.icon as any} title={group.title} description={fill(group.description)} price={group.price} unit={group.unit} />
 
+        <slot />
+
         <p class="pricing-note">{note.text} <a href={note.href}>{note.linkLabel}</a></p>
     </div>
 </section>

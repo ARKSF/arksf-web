@@ -6,6 +6,7 @@ import PageHero from '../components/PageHero.astro';
 import Process from '../components/home/Process.astro';
 import ServiceSection from '../components/spoluprace/ServiceSection.astro';
 import Pricing from '../components/home/Pricing.astro';
+import PricingBasics from '../components/spoluprace/PricingBasics.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { pages, pricing, photos, fill } from '../lib/content';
 
@@ -34,8 +35,7 @@ const common = { forWhomLabel: page.forWhomLabel, bookLabel: page.bookAction };
         <ServiceSection id="skupinove" tone="surface" {...common} label={s.skupinove.label} title={group.title} description={fill(group.description)}
             forWhom={s.skupinove.forWhom} photo={photos.skupinove} photoLabel={s.skupinove.photoLabel} />
 
-        <div class="price-wrap"><Pricing /></div>
-        <div class="basics-wrap"><Process part="basics" /></div>
+        <div class="price-wrap"><Pricing><PricingBasics /></Pricing></div>
         <CtaBand tone="brand" />
     </main>
     <Footer />
@@ -44,6 +44,4 @@ const common = { forWhomLabel: page.forWhomLabel, bookLabel: page.bookAction };
 <style>
     .price-wrap :global(.pricing) { background: var(--color-surface-alt); }
     .price-wrap :global(.pricing-card:not(.featured)) { background: var(--color-surface); }
-    .basics-wrap { background: var(--color-surface-alt); }
-    .basics-wrap :global(.process--basics) { padding-top: 0; }
 </style>
