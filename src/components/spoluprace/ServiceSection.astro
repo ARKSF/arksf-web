@@ -5,7 +5,7 @@ import Photo from '../Photo.astro';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
 import { content } from '../../lib/content';
-const { link } = content(Astro.currentLocale);
+const { link, site, ui } = content(Astro.currentLocale);
 
 interface Props {
   id: string;
@@ -38,12 +38,21 @@ const { id, label, title, description, forWhomLabel, forWhom, photo, photoLabel,
                 {forWhom.map((line) => <li><Icon name="check" strokeWidth="2.5" /> {line}</li>)}
             </ul>
 
-            <Button href={link('rezervace.html')} variant="accent" blockOnMobile>{bookLabel} <Icon name="arrow-right" strokeWidth="2.5" /></Button>
+            <div class="service-actions">
+                <Button href={link('rezervace.html')} variant="accent" blockOnMobile>{bookLabel} <Icon name="arrow-right" strokeWidth="2.5" /></Button>
+                <a href={site.phone.href} class="service-call">{ui.call.short} <strong>{site.phone.display}</strong></a>
+            </div>
         </div>
     </div>
 </section>
 
 <style>
+    /* Booking button with the phone beside it */
+    .service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) var(--space-20); }
+    .service-call { font-size: var(--text-base); color: var(--color-text-muted); }
+    .service-call strong { color: var(--color-text); font-family: var(--font-heading); white-space: nowrap; transition: color var(--duration-base) var(--ease-standard); }
+    .service-call:hover strong { color: var(--color-brand); }
+    @media (max-width: 768px) { .service-actions { flex-direction: column; align-items: stretch; text-align: center; } }
     .service { padding: var(--space-section) 0; scroll-margin-top: var(--header-height); }
     .service--surface { background: var(--color-surface); }
     .service--alt { background: var(--color-surface-alt); }

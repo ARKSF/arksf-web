@@ -4,7 +4,7 @@
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import { content } from '../lib/content';
-const { home, site } = content(Astro.currentLocale);
+const { home, site, ui } = content(Astro.currentLocale);
 
 interface Props {
   /** Hide the "Napsat zprávu" button (e.g. on the contact page itself). */
@@ -23,11 +23,11 @@ const { cta } = home;
                 <h2>{cta.title}</h2>
                 <p>{cta.text}</p>
                 <p class="cta-address"><Icon name="map-pin" /> <a href={site.address.mapsUrl} target="_blank" rel="noopener">{site.address.full}</a></p>
-                <p class="cta-address cta-phone"><Icon name="phone" /> <a href={site.phone.href}>{site.phone.display}</a></p>
             </div>
             <div class="cta-actions">
                 <Button href={cta.primary.href} variant="accent" size="lg" blockOnMobile>{cta.primary.label} <Icon name="arrow-right" strokeWidth="2.5" /></Button>
                 {!hideMessage && <Button href={cta.secondary.href} variant="secondary" size="lg" blockOnMobile class="cta-secondary">{cta.secondary.label}</Button>}
+                <a href={site.phone.href} class="cta-call"><span>{ui.call.prompt}</span> <strong><Icon name="phone" /> {site.phone.display}</strong></a>
             </div>
         </div>
     </div>
@@ -62,7 +62,11 @@ const { cta } = home;
     .cta-text h2 { color: var(--color-text-inverse); font-size: var(--text-h2); margin-bottom: var(--space-12); }
     .cta-text p { color: var(--color-text-inverse-muted); max-width: 520px; }
     .cta-address { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-16); font-size: var(--text-sm); }
-    .cta-phone { margin-top: var(--space-8); }
+    /* Phone under the buttons, readable at a glance: many clients would rather call than book online */
+    .cta-call { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); margin-top: var(--space-8); color: var(--color-text-inverse-muted); font-size: var(--text-sm); text-align: center; }
+    .cta-call strong { display: inline-flex; align-items: center; gap: var(--space-8); font-family: var(--font-heading); font-size: var(--text-xl); color: var(--color-text-inverse); transition: color var(--duration-base) var(--ease-standard); }
+    .cta-call :global(svg) { width: 20px; height: 20px; color: var(--color-accent); }
+    .cta-call:hover strong { color: var(--color-accent); }
     .cta-address :global(svg) { width: 16px; height: 16px; color: var(--color-accent); flex-shrink: 0; }
     .cta-address a:hover { color: var(--color-text-inverse); }
     .cta-actions { display: flex; flex-direction: column; gap: var(--space-12); flex-shrink: 0; }

@@ -3,7 +3,7 @@
     "titleBefore": "Fyzioterapeuti, kteří vám vrátí vaši",
     "titleHighlight": "sílu",
     "titleAfter": "zpět.",
-    "text": "Věříme, že tělo má neuvěřitelnou schopnost regenerace a adaptace. Namísto omezení se zaměřujeme na to, jak vám pomoci dělat to, co vás baví.",
+    "text": "Věříme, že tělo má v každém věku neuvěřitelnou schopnost regenerace a adaptace. Namísto omezení se zaměřujeme na to, jak vám pomoci dělat to, co vás baví.",
     "cta": {
       "label": "Začít spolupráci",
       "href": "spoluprace.html"
@@ -167,13 +167,13 @@
     "label": "// Náš přístup",
     "title": "Pro koho jsme",
     "paragraphs": [
-      "ARK je bezpečný prostor pro lidi, kteří se chtějí hýbat, ale necítí se jistě. Pro ty, kteří mají za sebou zranění, bolesti nebo fyzioterapii a nevědí, jak pokračovat dál.",
+      "ARK je bezpečný prostor pro lidi v každém věku, kteří se chtějí hýbat, ale necítí se jistě. Pro ty, kteří mají za sebou zranění, bolesti nebo fyzioterapii a nevědí, jak pokračovat dál.",
       "Naše myšlení vychází z fyzioterapeutických principů, ale náš přístup je aktivní. Věříme, že samotná pasivní práce nestačí k dlouhodobé změně."
     ],
     "points": [
       {
         "title": "Bez tlaku a extrémů",
-        "text": "Pro všechny, kdo chtějí rozvíjet sílu bez tlaku. Respektujeme vaše tempo a limity."
+        "text": "Pro všechny, kdo chtějí rozvíjet sílu bez tlaku, ať je vám 30, nebo 70. Respektujeme vaše tempo a limity."
       },
       {
         "title": "Srozumitelná komunikace",
@@ -236,6 +236,10 @@
       "label": "Silový trénink"
     },
     {
+      "icon": "heart",
+      "label": "Síla v každém věku"
+    },
+    {
       "icon": "activity",
       "label": "Návrat po zranění"
     },
@@ -255,7 +259,7 @@
   "cta": {
     "label": "// Začněme",
     "title": "Udělejte první krok",
-    "text": "Každá spolupráce začíná úvodní konzultací. Rezervujte si termín online, nebo nám napište.",
+    "text": "Každá spolupráce začíná úvodní konzultací. Rezervujte si termín online, zavolejte nám, nebo napište.",
     "primary": {
       "label": "Rezervovat konzultaci",
       "href": "rezervace.html"

@@ -3,7 +3,7 @@
     "titleBefore": "Physiotherapists who give you your",
     "titleHighlight": "strength",
     "titleAfter": "back.",
-    "text": "We believe the body has an amazing ability to recover and adapt. Instead of focusing on limits, we focus on helping you do what you enjoy.",
+    "text": "We believe the body has an amazing ability to recover and adapt, at any age. Instead of focusing on limits, we focus on helping you do what you enjoy.",
     "cta": {
       "label": "Get started",
       "href": "services.html"
@@ -167,13 +167,13 @@
     "label": "// Our approach",
     "title": "Who we're for",
     "paragraphs": [
-      "ARK is a safe space for people who want to move but don't feel confident. For those who have been through an injury, pain or physiotherapy and don't know how to keep going.",
+      "ARK is a safe space for people of any age who want to move but don't feel confident. For those who have been through an injury, pain or physiotherapy and don't know how to keep going.",
       "Our thinking is grounded in physiotherapy principles, but our approach is active. We believe passive treatment alone isn't enough for lasting change."
     ],
     "points": [
       {
         "title": "No pressure, no extremes",
-        "text": "For anyone who wants to build strength without pressure. We respect your pace and your limits."
+        "text": "For anyone who wants to build strength without pressure, whether you're 30 or 70. We respect your pace and your limits."
       },
       {
         "title": "Clear communication",
@@ -236,6 +236,10 @@
       "label": "Strength training"
     },
     {
+      "icon": "heart",
+      "label": "Strength at any age"
+    },
+    {
       "icon": "activity",
       "label": "Coming back after injury"
     },
@@ -255,7 +259,7 @@
   "cta": {
     "label": "// Let's start",
     "title": "Take the first step",
-    "text": "Everything starts with an initial consultation. Book a session online, or send us a message.",
+    "text": "Everything starts with an initial consultation. Book a session online, give us a call, or send us a message.",
     "primary": {
       "label": "Book a consultation",
       "href": "booking.html"
