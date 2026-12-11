@@ -106,7 +106,7 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
         gap: var(--space-4);
         list-style: none;
     }
-    /* Current page: a soft grey pill with a small coral dot, no violet (there is enough of it on the pages) */
+    /* Current page: just bold text, no colour (there is enough violet on the pages) */
     .nav-link {
         display: inline-flex;
         align-items: center;
@@ -119,14 +119,7 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
         transition: background var(--duration-base) var(--ease-standard);
     }
     .nav-link:hover { background: var(--color-surface-alt); }
-    .nav-link[aria-current="page"] { background: var(--color-fill-subtle); font-weight: var(--fw-semibold); }
-    .nav-link[aria-current="page"]::before {
-        content: '';
-        width: 6px;
-        height: 6px;
-        border-radius: var(--radius-round);
-        background: var(--color-accent);
-    }
+    .nav-link[aria-current="page"] { font-weight: var(--fw-bold); }
     .nav-toggle {
         display: none;
         justify-self: end;
@@ -171,8 +164,8 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
         font-size: var(--text-2xl);
         font-weight: var(--fw-semibold);
     }
-    .mobile-nav-menu a[aria-current="page"] { display: inline-flex; align-items: center; gap: var(--space-12); }
-    .mobile-nav-menu a[aria-current="page"]::before { content: ''; width: 24px; height: 8px; border-radius: var(--radius-pill); background: var(--color-accent); }
+    .mobile-nav-menu a:not([aria-current="page"]) { font-weight: var(--fw-regular); }
+    .mobile-nav-menu a[aria-current="page"] { font-weight: var(--fw-bold); }
 
     @media (max-width: 768px) {
         .nav-menu { display: none; }
