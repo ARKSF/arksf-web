@@ -136,8 +136,22 @@ import nav from '../data/nav.json';
     @media (max-width: 900px) {
         .footer-grid { grid-template-columns: 1fr; gap: var(--space-40); }
     }
+    /* Phones: one clear left edge. Illustration and logo side by side, tagline and Instagram under them,
+       the two link columns, then contact (address, phone, e-mail) and the small print in one column */
     @media (max-width: 768px) {
-        .footer-art :global(.footer-illustration) { width: 96px; }
+        .footer { padding-top: var(--space-48); }
+        .footer-grid { gap: var(--space-32); margin-bottom: var(--space-32); }
+        .footer-brand { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-16); align-items: center; }
+        .footer-brand > div:last-child { display: contents; }
+        .footer-art :global(.footer-illustration) { width: 64px; }
+        .footer-brand .logo-extended { height: 36px; margin: 0; }
+        .footer-tagline { grid-column: 1 / -1; max-width: none; margin: var(--space-16) 0 var(--space-16); }
+        .footer-insta { grid-column: 1 / -1; justify-self: start; }
+        .footer-nav-columns { gap: var(--space-24); padding-top: var(--space-32); border-top: 1px solid var(--color-border-inverse); }
+        .footer-bottom { flex-direction: column; align-items: flex-start; text-align: left; gap: var(--space-4); }
+        .footer-bottom p:nth-child(2), .footer-bottom p:nth-child(3), .footer-bottom p:nth-child(4) { order: -1; color: var(--color-text-inverse-strong); }
+        .footer-bottom p:nth-child(4) { margin-bottom: var(--space-16); }
+        .footer-bottom p:first-child, .footer-bottom p:nth-child(5), .footer-bottom p:nth-child(6) { font-size: var(--text-xs); }
     }
     @media (prefers-reduced-motion: reduce) {
         .footer-art :global(.ark-ill-head) { animation: none; }
