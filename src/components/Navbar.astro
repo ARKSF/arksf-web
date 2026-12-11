@@ -52,7 +52,7 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
     const progressBar = document.getElementById('progressBar');
     window.addEventListener('scroll', () => {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        progressBar.style.width = `calc((100% - var(--space-32)) * ${docHeight > 0 ? window.scrollY / docHeight : 0})`;
+        progressBar.style.width = (docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0) + '%';
         navbar.classList.toggle('is-scrolled', window.scrollY > 50);
     }, { passive: true });
 </script>
@@ -76,6 +76,7 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
         background: var(--color-surface);
         border-radius: var(--radius-lg);
         box-shadow: var(--shadow-sm);
+        overflow: hidden;
         pointer-events: auto;
         transition: box-shadow var(--duration-base) var(--ease-standard);
     }
@@ -86,14 +87,12 @@ const isCurrent = (href: string) => path.endsWith(`/${href}`) || path.endsWith(`
         .navbar-inner { grid-template-columns: 1fr auto; padding: 0 var(--space-8) 0 var(--space-16); }
         .nav-cta { display: none; }
     }
-    /* Scroll progress: a thin rounded line along the panel's bottom edge, kept clear of the rounded corners */
+    /* Scroll progress: runs along the panel's bottom edge from corner to corner (clipped by the rounding) */
     .progress-bar {
         position: absolute;
         bottom: 0;
-        left: var(--space-16);
-        max-width: calc(100% - var(--space-32));
+        left: 0;
         height: 3px;
-        border-radius: var(--radius-pill);
         background: linear-gradient(90deg, var(--color-brand), var(--color-accent));
         width: 0%;
         transition: width var(--duration-fast) var(--ease-standard);
