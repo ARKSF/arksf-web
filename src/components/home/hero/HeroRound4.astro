@@ -14,7 +14,7 @@ import { home, site, photos } from '../../../lib/content';
 
 interface Props { offset: number; chosen: number; }
 const { offset, chosen } = Astro.props;
-const tools = import.meta.env.PUBLIC_DESIGN_TOOLS === '1';
+const tools = import.meta.env.PUBLIC_HERO_SWITCHER === '1';
 const COUNT = 1;
 const all_ = Array.from({ length: COUNT }, (_, i) => i + 1);
 const variants = tools ? all_ : all_.filter((v) => offset + v === chosen);

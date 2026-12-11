@@ -1,7 +1,7 @@
 ---
 // Home page hero in three variants, all showing people and the team rather than one face.
 // The live site renders only the variant in src/data/home.json ("hero.variant").
-// With PUBLIC_DESIGN_TOOLS=1 all three are rendered with a switcher (bottom left) for comparison.
+// With PUBLIC_HERO_SWITCHER=1 all three are rendered with a switcher (bottom left) for comparison.
 //   1 Bento     headline left, four photos in a bento grid right (group, coaching, physio, team)
 //   2 Tým       the team photo full width, headline over it, three service cards on the lower edge
 //   3 Panorama  centred headline, a wide group-training panorama with service links below
@@ -16,7 +16,7 @@ import { home, site, photos, reviews, team } from '../../../lib/content';
 const { hero } = home;
 interface Props { offset: number; chosen: number; }
 const { offset, chosen } = Astro.props;
-const tools = import.meta.env.PUBLIC_DESIGN_TOOLS === '1';
+const tools = import.meta.env.PUBLIC_HERO_SWITCHER === '1';
 const COUNT = 3;
 const all_ = Array.from({ length: COUNT }, (_, i) => i + 1);
 const variants = tools ? all_ : all_.filter((v) => offset + v === chosen);

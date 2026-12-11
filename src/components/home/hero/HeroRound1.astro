@@ -1,6 +1,6 @@
 ---
 // Home page hero in six variants. The live site renders only the variant set in src/data/home.json
-// ("hero.variant"). With PUBLIC_DESIGN_TOOLS=1 all six are rendered and a switcher (bottom left)
+// ("hero.variant"). With PUBLIC_HERO_SWITCHER=1 all six are rendered and a switcher (bottom left)
 // flips between them, so they can be compared in a preview.
 //   1 Ilustrace     light, diagonal violet band, the custom illustration
 //   2 Fotka         full-bleed group photo with dark gradient
@@ -19,7 +19,7 @@ import { home, site, photos, reviews, team } from '../../../lib/content';
 const { hero } = home;
 interface Props { offset: number; chosen: number; }
 const { offset, chosen } = Astro.props;
-const tools = import.meta.env.PUBLIC_DESIGN_TOOLS === '1';
+const tools = import.meta.env.PUBLIC_HERO_SWITCHER === '1';
 const COUNT = 6;
 const all_ = Array.from({ length: COUNT }, (_, i) => i + 1);
 const variants = tools ? all_ : all_.filter((v) => offset + v === chosen);

@@ -6,7 +6,8 @@
 //   16    HeroRound4  (lomítka) built on the // mark
 //   17–18 HeroRound5  (stories, editorial) after current web trends
 // The live site renders only the number in src/data/home.json → "hero.variant".
-// With PUBLIC_DESIGN_TOOLS=1 all fifteen are rendered and a switcher (bottom left) flips between them.
+// Chosen: 17 (Stories). The other variants stay in the code but are hidden.
+// With PUBLIC_HERO_SWITCHER=1 all of them are rendered and a switcher (bottom left) flips between them.
 import HeroRound1 from './hero/HeroRound1.astro';
 import HeroRound2 from './hero/HeroRound2.astro';
 import HeroRound3 from './hero/HeroRound3.astro';
@@ -14,8 +15,8 @@ import HeroRound4 from './hero/HeroRound4.astro';
 import HeroRound5 from './hero/HeroRound5.astro';
 import { home } from '../../lib/content';
 
-const chosen = home.hero.variant ?? 16;
-const tools = import.meta.env.PUBLIC_DESIGN_TOOLS === '1';
+const chosen = home.hero.variant ?? 17;
+const tools = import.meta.env.PUBLIC_HERO_SWITCHER === '1';
 const NAMES = ['Ilustrace', 'Fotka', 'Split', 'Tmavá', 'Koláž', 'Typografie', 'Oblouk', 'Cesta', 'Ilustrace XXL', 'Editorial', 'Kino', 'Logo', 'Bento', 'Tým', 'Panorama', 'Lomítka', 'Stories', 'Editorial'];
 ---
 <HeroRound1 offset={0} chosen={chosen} />

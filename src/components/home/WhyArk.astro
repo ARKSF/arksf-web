@@ -1,10 +1,10 @@
 ---
 // "Proč ARK?" on the home page, in the language of the brand's print and Instagram material:
-// a solid brand-violet field, // label, big bold statements, coral pill bars and the speed lines
-// from the logo shirts.
+// a solid brand-violet field, // label, big bold statements and coral pill bars, with the // mark
+// itself as two huge, faint slashes behind the values.
 // Desktop: the section pins while you scroll and steps through the four values one at a time;
-// the four pills on top fill as you go and can be clicked to jump to a value, the speed lines
-// slide along with the progress. Phones and prefers-reduced-motion: a plain list, each value's
+// the four pills on top fill as you go and can be clicked to jump to a value, the two big slashes
+// drift apart and slide with the progress. Phones and prefers-reduced-motion: a plain list, each value's
 // pill grows when it comes into view. The About page keeps its own module (About.astro).
 import Icon from '../Icon.astro';
 import { home } from '../../lib/content';
@@ -42,7 +42,7 @@ const n = about.values.length;
                 </ol>
             </div>
         </div>
-        <div class="why-speed" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="why-slash" aria-hidden="true"><i></i><i></i></div>
     </div>
 </section>
 
@@ -213,22 +213,24 @@ const n = about.values.length;
     }
     .why-item p { font-size: var(--text-xl); color: var(--color-text-inverse-strong); }
 
-    /* Speed lines from the logo shirts, sliding with the scroll progress */
-    .why-speed {
+    /* The // mark: two huge, faint slashes behind the values, drifting with the scroll progress */
+    .why-slash {
         position: absolute;
-        right: 0;
-        bottom: var(--space-48);
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: var(--space-12);
-        transform: translateX(calc((1 - var(--p)) * 40%));
+        inset: 0;
         pointer-events: none;
+        overflow: hidden;
     }
-    .why-speed i { display: block; height: 14px; border-radius: var(--radius-pill); margin-right: calc(-1 * var(--space-16)); background: var(--color-accent); }
-    .why-speed i:nth-child(1) { width: 22vw; }
-    .why-speed i:nth-child(2) { width: 16vw; opacity: 0.8; }
-    .why-speed i:nth-child(3) { width: 10vw; opacity: 0.6; }
+    .why-slash i {
+        position: absolute;
+        top: -10%;
+        height: 120%;
+        width: 9vw;
+        background: var(--color-text-inverse);
+        opacity: 0.07;
+        transform: skewX(var(--slant-angle)) translateX(calc(var(--p) * var(--shift)));
+    }
+    .why-slash i:nth-child(1) { right: 26vw; --shift: -6vw; }
+    .why-slash i:nth-child(2) { right: 10vw; --shift: 4vw; background: var(--color-accent); opacity: 0.18; }
 
     /* ---- Pinned (desktop with motion): one value at a time ---- */
     .why.is-pinned { height: calc(100vh * (var(--steps) * 0.6 + 1)); }
@@ -279,17 +281,15 @@ const n = about.values.length;
         .why-grid { gap: var(--space-48); }
     }
     @media (max-width: 768px) {
-        .why-pin { padding: var(--space-section-mobile) 0 calc(var(--space-section-mobile) + var(--space-64)); }
+        .why-pin { padding: var(--space-section-mobile) 0 var(--space-section-mobile); }
         .why-grid { grid-template-columns: 1fr; gap: var(--space-40); }
         .why-lead { font-size: var(--text-lg); }
-        .why-speed { bottom: var(--space-32); }
-        .why-speed i { height: 10px; }
-        .why-speed i:nth-child(1) { width: 40vw; }
-        .why-speed i:nth-child(2) { width: 28vw; }
-        .why-speed i:nth-child(3) { width: 16vw; }
+        .why-slash i { width: 18vw; }
+        .why-slash i:nth-child(1) { right: 30vw; }
+        .why-slash i:nth-child(2) { right: 4vw; }
     }
     @media (prefers-reduced-motion: reduce) {
-        .why-speed { transform: none; }
+        .why-slash i { transform: skewX(var(--slant-angle)); }
         .why:not(.is-pinned) .why-num::after { transform: none; transition: none; }
     }
 </style>
