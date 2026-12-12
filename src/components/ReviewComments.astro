@@ -1,0 +1,300 @@
+---
+// Review comments for the preview (arksf.cz/nahled/), like comments in Figma.
+// Only built when PUBLIC_NOINDEX=1 (the preview build), never on the live site.
+//
+// "Komentovat" button (or the C key) turns comment mode on: click anywhere, write a note, and a
+// numbered pin stays on that spot. Comments are kept in this browser (localStorage), across pages.
+// "Hotovo – zkopírovat" copies all comments as text, with the page and the exact spot, so they
+// can be sent on (WhatsApp, e-mail) and worked into the site.
+interface Props {
+  /** Short page name for the comment list, e.g. "Spolupráce". */
+  page: string;
+}
+const { page } = Astro.props;
+---
+<div class="rv" data-rv data-page={page} hidden>
+    <div class="rv-pins" data-rv-pins></div>
+    <div class="rv-banner" data-rv-banner hidden>
+        Režim komentářů: klikněte kamkoli na stránce a napište komentář. <kbd>Esc</kbd> ukončí.
+    </div>
+    <div class="rv-bar">
+        <button type="button" class="rv-btn rv-btn--list" data-rv-list hidden>Komentáře <span data-rv-count>0</span></button>
+        <button type="button" class="rv-btn rv-btn--main" data-rv-toggle aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span data-rv-label>Komentovat</span> <kbd>C</kbd>
+        </button>
+    </div>
+    <div class="rv-pop" data-rv-pop hidden>
+        <label class="rv-name" data-rv-namewrap>Vaše jméno <input type="text" data-rv-name autocomplete="name" /></label>
+        <textarea data-rv-text rows="4" placeholder="Co tady upravit?"></textarea>
+        <div class="rv-pop-actions">
+            <button type="button" class="rv-link rv-link--danger" data-rv-delete hidden>Smazat</button>
+            <span></span>
+            <button type="button" class="rv-link" data-rv-cancel>Zrušit</button>
+            <button type="button" class="rv-btn rv-btn--main rv-btn--sm" data-rv-save>Uložit</button>
+        </div>
+    </div>
+    <div class="rv-panel" data-rv-panel hidden>
+        <div class="rv-panel-head">
+            <strong>Komentáře</strong>
+            <button type="button" class="rv-link" data-rv-close aria-label="Zavřít">✕</button>
+        </div>
+        <ol class="rv-items" data-rv-items></ol>
+        <p class="rv-empty" data-rv-empty>Zatím žádné komentáře.</p>
+        <div class="rv-panel-foot">
+            <button type="button" class="rv-btn rv-btn--main" data-rv-copy>Hotovo – zkopírovat komentáře</button>
+            <p class="rv-hint" data-rv-hint>Zkopírované komentáře pošlete zprávou (WhatsApp, e-mail) Anně.</p>
+            <textarea class="rv-fallback" data-rv-fallback readonly hidden></textarea>
+            <button type="button" class="rv-link rv-link--danger" data-rv-clear>Smazat všechny komentáře</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    type Note = { id: string; page: string; title: string; sel: string; spot: string; x: number; y: number; text: string; who: string; at: string };
+    const KEY = 'ark-review-v1';
+    const root = document.querySelector<HTMLElement>('[data-rv]')!;
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const pins = $('[data-rv-pins]'), banner = $('[data-rv-banner]'), toggle = $('[data-rv-toggle]'), label = $('[data-rv-label]');
+    const listBtn = $('[data-rv-list]'), count = $('[data-rv-count]'), pop = $('[data-rv-pop]'), panel = $('[data-rv-panel]');
+    const text = $<HTMLTextAreaElement>('[data-rv-text]'), nameIn = $<HTMLInputElement>('[data-rv-name]'), nameWrap = $('[data-rv-namewrap]');
+    const delBtn = $('[data-rv-delete]'), items = $('[data-rv-items]'), empty = $('[data-rv-empty]'), fallback = $<HTMLTextAreaElement>('[data-rv-fallback]');
+    root.hidden = false;
+
+    // Page address without the /nahled base, e.g. "/spoluprace.html"
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+    const pagePath = () => (location.pathname.startsWith(base) ? location.pathname.slice(base.length) : location.pathname) || '/';
+    const load = (): Note[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+    const store = (n: Note[]) => localStorage.setItem(KEY, JSON.stringify(n));
+    let notes = load();
+    let on = false;
+    let draft: Partial<Note> | null = null;
+    let editing: string | null = null;
+
+    // A stable address of the clicked element, so the pin finds it again (and so do I when reading the comment)
+    function selector(el: Element): string {
+        const parts: string[] = [];
+        for (let e: Element | null = el; e && e !== document.body; e = e.parentElement) {
+            if (e.id) { parts.unshift(`#${CSS.escape(e.id)}`); break; }
+            const tag = e.tagName.toLowerCase();
+            const sibs = e.parentElement ? [...e.parentElement.children].filter((c) => c.tagName === e!.tagName) : [];
+            parts.unshift(sibs.length > 1 ? `${tag}:nth-of-type(${sibs.indexOf(e) + 1})` : tag);
+        }
+        return parts.join(' > ');
+    }
+    // What the spot is, in words: the clicked text, a picture's description, a button label
+    function describe(el: Element): string {
+        const img = el.closest('img, picture, figure')?.querySelector('img') ?? (el instanceof HTMLImageElement ? el : null);
+        if (img) return `obrázek „${img.alt || img.src.split('/').pop()}“`;
+        const t = ((el as HTMLElement).innerText || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+        const kind = /^H[1-6]$/.test(el.tagName) ? 'nadpis' : el.closest('a, button') ? 'tlačítko/odkaz' : 'text';
+        return t ? `${kind} „${t.length > 70 ? t.slice(0, 70) + '…' : t}“` : `prvek ${el.tagName.toLowerCase()}`;
+    }
+    const section = (el: Element) => {
+        const s = el.closest('section, header, footer, nav');
+        const h = s?.querySelector('h1, h2');
+        return h ? `sekce „${h.textContent!.replace(/\s+/g, ' ').trim().slice(0, 50)}“` : '';
+    };
+
+    function place(n: Note): { x: number; y: number } | null {
+        const el = document.querySelector(n.sel);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        if (!r.width && !r.height) return null;
+        return { x: r.left + scrollX + r.width * n.x, y: r.top + scrollY + r.height * n.y };
+    }
+    function render() {
+        const here = notes.filter((n) => n.page === pagePath());
+        pins.innerHTML = '';
+        here.forEach((n) => {
+            const p = place(n); if (!p) return;
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'rv-pin'; b.textContent = String(notes.indexOf(n) + 1);
+            b.style.left = `${p.x}px`; b.style.top = `${p.y}px`; b.title = n.text;
+            b.addEventListener('click', (e) => { e.stopPropagation(); openPop(p.x, p.y, n); });
+            pins.appendChild(b);
+        });
+        count.textContent = String(notes.length);
+        listBtn.hidden = notes.length === 0 && !on;
+        items.innerHTML = '';
+        notes.forEach((n, i) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = `${base}${n.page}#rv-${n.id}`;
+            a.innerHTML = `<b>${i + 1}.</b> <span>${n.title}</span>`;
+            const t = document.createElement('p'); t.textContent = n.text;
+            li.append(a, t); items.appendChild(li);
+        });
+        empty.hidden = notes.length > 0;
+    }
+
+    function openPop(x: number, y: number, n?: Note) {
+        editing = n?.id ?? null;
+        text.value = n?.text ?? '';
+        const who = localStorage.getItem('ark-review-name') || '';
+        nameIn.value = who; nameWrap.hidden = !!who;
+        delBtn.hidden = !n;
+        pop.hidden = false;
+        const w = pop.offsetWidth, h = pop.offsetHeight;
+        pop.style.left = `${Math.max(scrollX + 8, Math.min(x + 14, scrollX + innerWidth - w - 8))}px`;
+        pop.style.top = `${Math.max(scrollY + 8, Math.min(y + 14, scrollY + innerHeight - h - 8))}px`;
+        text.focus();
+    }
+    const closePop = () => { pop.hidden = true; draft = null; editing = null; };
+
+    function setMode(v: boolean) {
+        on = v;
+        document.documentElement.classList.toggle('rv-on', on);
+        banner.hidden = !on;
+        toggle.setAttribute('aria-pressed', String(on));
+        label.textContent = on ? 'Ukončit komentáře' : 'Komentovat';
+        if (!on) closePop();
+        render();
+    }
+
+    // In comment mode a click places a comment instead of following links or opening things
+    document.addEventListener('click', (e) => {
+        if (!on) return;
+        const t = e.target as Element;
+        if (root.contains(t)) return;
+        e.preventDefault(); e.stopPropagation();
+        const r = t.getBoundingClientRect();
+        draft = {
+            page: pagePath(),
+            title: [root.dataset.page, section(t), describe(t)].filter(Boolean).join(' · '),
+            sel: selector(t),
+            spot: '',
+            x: r.width ? (e.clientX - r.left) / r.width : 0,
+            y: r.height ? (e.clientY - r.top) / r.height : 0,
+        };
+        openPop(e.pageX, e.pageY);
+    }, true);
+
+    $('[data-rv-save]').addEventListener('click', () => {
+        const v = text.value.trim();
+        if (nameIn.value.trim()) localStorage.setItem('ark-review-name', nameIn.value.trim());
+        const who = localStorage.getItem('ark-review-name') || '';
+        if (editing) {
+            const n = notes.find((x) => x.id === editing);
+            if (n) { if (v) n.text = v; else notes = notes.filter((x) => x !== n); }
+        } else if (draft && v) {
+            notes.push({ ...(draft as Note), id: Math.random().toString(36).slice(2, 8), text: v, who, at: new Date().toISOString() });
+        }
+        store(notes); closePop(); render();
+    });
+    $('[data-rv-cancel]').addEventListener('click', closePop);
+    delBtn.addEventListener('click', () => { notes = notes.filter((x) => x.id !== editing); store(notes); closePop(); render(); });
+    toggle.addEventListener('click', () => setMode(!on));
+    listBtn.addEventListener('click', () => { panel.hidden = !panel.hidden; fallback.hidden = true; });
+    $('[data-rv-close]').addEventListener('click', () => { panel.hidden = true; });
+    $('[data-rv-clear]').addEventListener('click', () => {
+        if (confirm('Opravdu smazat všechny komentáře?')) { notes = []; store(notes); render(); }
+    });
+    $('[data-rv-copy]').addEventListener('click', async () => {
+        const who = localStorage.getItem('ark-review-name');
+        const out = [
+            `Komentáře k náhledu webu ARK${who ? ` – ${who}` : ''} (${new Date().toLocaleDateString('cs-CZ')})`, '',
+            ...notes.flatMap((n, i) => [`${i + 1}. ${n.title}`, `   ${n.text.replace(/\n/g, '\n   ')}`, `   [${n.page} · ${n.sel}]`, '']),
+        ].join('\n');
+        try {
+            await navigator.clipboard.writeText(out);
+            $('[data-rv-hint]').textContent = `Zkopírováno (${notes.length}). Teď je vložte do zprávy Anně.`;
+        } catch {
+            fallback.value = out; fallback.hidden = false; fallback.select();
+            $('[data-rv-hint]').textContent = 'Označte text níže a zkopírujte ho (Cmd+C).';
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        const t = e.target as HTMLElement;
+        const typing = t.closest('input, textarea, [contenteditable]');
+        if (e.key === 'Escape') { if (!pop.hidden) closePop(); else if (on) setMode(false); return; }
+        if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'c') setMode(!on);
+        if (typing === text && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('[data-rv-save]').click();
+    });
+
+    // Pins follow the layout: after images load, on resize and as revealed sections settle
+    addEventListener('load', render);
+    addEventListener('resize', render);
+    let tick = 0;
+    addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(render); }, { passive: true });
+    render();
+    // Arriving from the list (#rv-id): scroll to that comment
+    const m = location.hash.match(/^#rv-(\w+)/);
+    if (m) setTimeout(() => {
+        const n = notes.find((x) => x.id === m[1]); const p = n && place(n);
+        if (p) scrollTo({ top: p.y - innerHeight / 3 });
+    }, 600);
+</script>
+
+<style is:global>
+    /* Review tool only (preview build); raw values are fine here, it never reaches the live site. */
+    .rv { font-family: var(--font-body); }
+    .rv kbd { font: inherit; font-size: 11px; /* lint-allow */ padding: 1px 6px; /* lint-allow */ border-radius: 4px; /* lint-allow */ background: rgba(255,255,255,.18); /* lint-allow */ }
+    .rv-pins { position: absolute; inset: 0 auto auto 0; width: 0; height: 0; z-index: var(--z-modal); }
+    .rv-pin {
+        position: absolute; transform: translate(-50%, -50%);
+        width: 30px; height: 30px; /* lint-allow */ border-radius: 50%; /* lint-allow */
+        display: grid; place-items: center; padding: 0;
+        border: 2px solid #fff; /* lint-allow */ background: var(--color-brand); color: #fff; /* lint-allow */
+        font: 700 13px/1 var(--font-heading); /* lint-allow */
+        box-shadow: 0 4px 14px rgba(15,15,26,.35); /* lint-allow */ cursor: pointer;
+    }
+    .rv-pin:hover { transform: translate(-50%, -50%) scale(1.12); }
+    .rv-bar { position: fixed; right: 16px; bottom: 16px; /* lint-allow */ z-index: var(--z-modal); display: flex; gap: 8px; /* lint-allow */ }
+    .rv-btn {
+        display: inline-flex; align-items: center; gap: 8px; /* lint-allow */
+        padding: 10px 16px; /* lint-allow */ border-radius: 999px; /* lint-allow */ border: 0;
+        font: 600 14px var(--font-heading); /* lint-allow */ cursor: pointer;
+        background: #fff; color: var(--color-text); box-shadow: var(--shadow-lg); /* lint-allow */
+    }
+    .rv-btn svg { width: 18px; height: 18px; /* lint-allow */ }
+    .rv-btn--main { background: var(--color-text); color: #fff; /* lint-allow */ }
+    .rv-btn--main[aria-pressed="true"] { background: var(--color-brand); }
+    .rv-btn--sm { padding: 8px 14px; /* lint-allow */ font-size: 13px; /* lint-allow */ }
+    .rv-btn--list span { background: var(--color-brand); color: #fff; /* lint-allow */ border-radius: 999px; /* lint-allow */ padding: 0 7px; /* lint-allow */ font-size: 12px; /* lint-allow */ }
+    .rv-banner {
+        position: fixed; top: calc(var(--header-height) + 20px); left: 50%; transform: translateX(-50%); /* lint-allow */
+        z-index: var(--z-modal); background: var(--color-brand); color: #fff; /* lint-allow */
+        padding: 10px 18px; /* lint-allow */ border-radius: 999px; /* lint-allow */ font-size: 14px; /* lint-allow */
+        box-shadow: var(--shadow-lg); max-width: calc(100vw - 24px); text-align: center; /* lint-allow */
+    }
+    html.rv-on, html.rv-on * { cursor: crosshair !important; }
+    html.rv-on .rv * { cursor: auto !important; }
+    html.rv-on .rv button, html.rv-on .rv-pin { cursor: pointer !important; }
+    .rv-pop {
+        position: absolute; z-index: var(--z-modal); width: min(320px, calc(100vw - 16px)); /* lint-allow */
+        background: #fff; border-radius: 14px; /* lint-allow */ box-shadow: 0 20px 50px rgba(15,15,26,.25); /* lint-allow */
+        padding: 12px; /* lint-allow */ display: grid; gap: 8px; /* lint-allow */
+    }
+    .rv-pop textarea, .rv-name input {
+        width: 100%; box-sizing: border-box; font: 15px/1.4 var(--font-body); /* lint-allow */
+        border: 1px solid var(--color-border); border-radius: 10px; /* lint-allow */ padding: 10px; /* lint-allow */ resize: vertical;
+    }
+    .rv-name { display: grid; gap: 4px; /* lint-allow */ font-size: 13px; /* lint-allow */ color: var(--color-text-muted); }
+    .rv-name[hidden] { display: none; }
+    .rv-pop-actions { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; /* lint-allow */ }
+    .rv-link { background: none; border: 0; font: 600 13px var(--font-body); /* lint-allow */ color: var(--color-text-muted); cursor: pointer; padding: 6px; /* lint-allow */ }
+    .rv-link--danger { color: #c0362c; /* lint-allow */ }
+    .rv-panel {
+        position: fixed; right: 16px; bottom: 72px; /* lint-allow */ z-index: var(--z-modal);
+        width: min(360px, calc(100vw - 32px)); max-height: min(70vh, 560px); /* lint-allow */
+        display: flex; flex-direction: column; background: #fff; border-radius: 16px; /* lint-allow */
+        box-shadow: 0 20px 50px rgba(15,15,26,.25); /* lint-allow */ overflow: hidden;
+    }
+    .rv-panel[hidden], .rv-pop[hidden], .rv-banner[hidden], .rv-btn[hidden] { display: none; }
+    .rv-panel-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; /* lint-allow */ border-bottom: 1px solid var(--color-border); }
+    .rv-items { list-style: none; margin: 0; padding: 4px 16px; /* lint-allow */ overflow: auto; flex: 1; }
+    .rv-items li { padding: 10px 0; /* lint-allow */ border-bottom: 1px solid var(--color-border); font-size: 13px; /* lint-allow */ }
+    .rv-items a { color: var(--color-text-muted); text-decoration: none; display: block; margin-bottom: 4px; /* lint-allow */ }
+    .rv-items a b { color: var(--color-brand); }
+    .rv-items p { margin: 0; color: var(--color-text); font-size: 14px; /* lint-allow */ white-space: pre-wrap; }
+    .rv-empty { padding: 16px; /* lint-allow */ margin: 0; color: var(--color-text-muted); font-size: 14px; /* lint-allow */ }
+    .rv-empty[hidden] { display: none; }
+    .rv-panel-foot { padding: 12px 16px 14px; /* lint-allow */ border-top: 1px solid var(--color-border); display: grid; gap: 8px; /* lint-allow */ }
+    .rv-panel-foot .rv-btn { justify-content: center; }
+    .rv-hint { margin: 0; font-size: 12px; /* lint-allow */ color: var(--color-text-muted); text-align: center; }
+    .rv-fallback { width: 100%; height: 120px; /* lint-allow */ font-size: 12px; /* lint-allow */ }
+    .rv-fallback[hidden] { display: none; }
+    @media print { .rv { display: none; } }
+</style>

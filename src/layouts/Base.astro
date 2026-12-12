@@ -5,6 +5,7 @@ import '../styles/base.css';
 
 import { content, twinPath, toLang, BASE } from '../lib/content';
 import StructuredData from '../components/StructuredData.astro';
+import ReviewComments from '../components/ReviewComments.astro';
 const lang = toLang(Astro.currentLocale);
 const { site, ui } = content(lang);
 
@@ -92,5 +93,6 @@ const image = new URL(`${BASE}/og-image.jpg`, Astro.site).href;
             revealElements.forEach((el) => el.classList.add('active'));
         }
     </script>
+    {noindex && <ReviewComments page={title ?? ui.nav.home} />}
 </body>
 </html>
