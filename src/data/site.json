@@ -34,5 +34,20 @@
     "login": "https://arksf.fyzion.cz/login"
   },
   "formspree": "https://formspree.io/f/xykdjrzk",
-  "instagramFeed": "https://feeds.behold.so/QjnRPy8izZ8oH5z3EBjj"
+  "instagramFeed": "https://feeds.behold.so/QjnRPy8izZ8oH5z3EBjj",
+  "geo": {
+    "lat": 50.1027689,
+    "lng": 14.5273868
+  },
+  "areaServed": [
+    "Hloubětín",
+    "Praha 9",
+    "Praha 14",
+    "Kyje",
+    "Černý Most",
+    "Vysočany",
+    "Libeň",
+    "Hostavice",
+    "Lehovec"
+  ]
 }

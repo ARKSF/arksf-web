@@ -34,7 +34,53 @@
       }
     },
     "forWhomLabel": "Who it's for",
-    "bookAction": "Book a session"
+    "bookAction": "Book a session",
+    "faq": {
+      "label": "// FAQ",
+      "title": "Questions we often get",
+      "items": [
+        {
+          "q": "My back, knee or shoulder hurts. Can I come to you?",
+          "a": "Yes, most of our clients come to us with pain. We start with an initial consultation: we find out what is bothering you, look at how you move and suggest the next steps. Then you can continue with personal training, in a small group, or on your own with a plan."
+        },
+        {
+          "q": "Can I start after surgery or an injury?",
+          "a": "Yes. We pick up where regular care often ends and increase the load gradually and safely, with respect to what you have been through."
+        },
+        {
+          "q": "Is it suitable for older people or complete beginners?",
+          "a": "Yes. People in their 30s as well as their 70s train with us, athletes and people coming back to exercise after years. We always adapt the pace and the exercises to you."
+        },
+        {
+          "q": "Are you a gym?",
+          "a": "We are not a regular gym with memberships. Every session is booked in advance and led by a physiotherapist or a trainer. If you want to train on your own, we will prepare a plan you can follow at home or in another gym."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "The initial consultation (60 minutes) costs {pConsult}. Personal training is {pTrainingFrom}–{pTrainingTo} per session, depending on how often you come. A group session is {pGroup} per person."
+        },
+        {
+          "q": "Is it covered by health insurance?",
+          "a": "No. Our services are not health care covered by insurance; you pay us directly."
+        },
+        {
+          "q": "How many people are in a group?",
+          "a": "At most {groupMax}. That way the trainer has time for everyone and the group stays calm."
+        },
+        {
+          "q": "What if I can't come?",
+          "a": "Cancel at least {cancelHours} hours in advance, otherwise the session is charged in full. Unused sessions from a monthly plan can be made up within {makeupMonths} months (up to {makeupMax} make-ups)."
+        },
+        {
+          "q": "Where are you and is there parking?",
+          "a": "We are at Nademlejnská 651/7, Prague 9 – Hloubětín, close to the Starý Hloubětín stop. Parking on site is free. We are also easy to reach from Kyje, Černý Most, Vysočany and Libeň."
+        },
+        {
+          "q": "How do I book?",
+          "a": "The quickest way is online through our booking system. You can also call us on +420 778 532 174 or email info@arksf.cz."
+        }
+      ]
+    }
   },
   "onas": {
     "description": "Who we are, how we think and who will look after you. The physiotherapists and trainers of ARK – Síla & Fyzio in Prague 9.",

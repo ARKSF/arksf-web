@@ -4,12 +4,15 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 
 import { content, twinPath, toLang, BASE } from '../lib/content';
+import StructuredData from '../components/StructuredData.astro';
 const lang = toLang(Astro.currentLocale);
 const { site, ui } = content(lang);
 
 interface Props {
   /** Page title; the site name is added after it. Leave out on the home page. */
   title?: string;
+  /** Full title for search results (with place and service words); replaces "title | site name". */
+  seoTitle?: string;
   description: string;
   /** Optional: address of the page; by default taken from the URL (used for canonical, hreflang and Open Graph). */
   path?: string;
@@ -17,13 +20,13 @@ interface Props {
   layout?: 'home' | 'page';
 }
 
-const { title, description, path, layout = 'page' } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : site.title;
+const { title, seoTitle, description, path, layout = 'page' } = Astro.props;
+const fullTitle = seoTitle ?? (title ? `${title} | ${site.name}` : site.title);
 const twins = twinPath(path ?? Astro.url.pathname);
 const abs = (p: string) => new URL(BASE + p, Astro.site).href;
 const url = abs(twins[lang]);
 const noindex = import.meta.env.PUBLIC_NOINDEX === '1';
-const image = new URL(`${BASE}/favicon.png`, Astro.site).href;
+const image = new URL(`${BASE}/og-image.jpg`, Astro.site).href;
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -48,9 +51,10 @@ const image = new URL(`${BASE}/favicon.png`, Astro.site).href;
     <meta property="og:description" content={description}>
     <meta property="og:url" content={url}>
     <meta property="og:image" content={image}>
-    <meta property="og:image:width" content="400">
-    <meta property="og:image:height" content="400">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <StructuredData />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">

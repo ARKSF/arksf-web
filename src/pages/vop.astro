@@ -11,7 +11,7 @@ const { terms, site, fill, ui } = content(Astro.currentLocale);
 // "{email}" in a paragraph becomes the contact e-mail link
 const withEmail = (text: string) => fill(text.replace('{email}', '\u0000')).split('\u0000');
 ---
-<Base title={ui.meta.vop.title} description={ui.meta.vop.description}>
+<Base seoTitle={ui.meta['vop'].seoTitle} title={ui.meta.vop.title} description={ui.meta['vop'].description}>
     <Navbar />
     <main id="main" tabindex="-1" class="page-content">
         <div class="container">

@@ -13,7 +13,7 @@ const { booking, site, ui } = content(Astro.currentLocale);
 
 const links: Record<string, string> = { login: site.fyzion.login };
 ---
-<Base title={ui.meta.rezervace.title} description={ui.meta.rezervace.description}>
+<Base seoTitle={ui.meta['rezervace'].seoTitle} title={ui.meta.rezervace.title} description={ui.meta['rezervace'].description}>
     <Navbar />
     <main id="main" tabindex="-1">
         <PageHero title={booking.header.title} text={booking.header.text} />

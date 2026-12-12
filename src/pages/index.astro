@@ -14,8 +14,8 @@ import CtaBand from '../components/CtaBand.astro';
 import { content } from '../lib/content';
 const { ui } = content(Astro.currentLocale);
 ---
-<Base
-    description={ui.meta.index.description}
+<Base seoTitle={ui.meta['index'].seoTitle}
+    description={ui.meta['index'].description}
     layout="home"
 >
     <Navbar />

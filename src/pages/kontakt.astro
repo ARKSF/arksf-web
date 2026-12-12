@@ -9,7 +9,7 @@ const { pages, ui, link } = content(Astro.currentLocale);
 
 const page = pages.kontakt;
 ---
-<Base title={ui.meta.kontakt.title} description={page.description}>
+<Base seoTitle={ui.meta['kontakt'].seoTitle} title={ui.meta.kontakt.title} description={ui.meta['kontakt'].description}>
     <Navbar />
     <main id="main" tabindex="-1">
         <PageHero title={page.title} text={page.text} link={{ label: ui.hero.bookOnline, href: link('rezervace.html') }} />

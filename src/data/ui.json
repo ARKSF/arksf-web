@@ -1,24 +1,33 @@
 {
   "meta": {
     "index": {
-      "description": "Fyzioterapeuti, kteří vám vrátí vaši sílu zpět. Evidence-based přístup k pohybu a osobní tréninky v Praze."
+      "description": "Bolí vás záda nebo koleno, nebo se vracíte po zranění? Fyzioterapeuti a trenéři ARK vás v Praze 9 – Hloubětíně bezpečně provedou silovým tréninkem.",
+      "seoTitle": "Fyzioterapeuti a silový trénink Praha 9 – Hloubětín | ARK"
     },
     "spoluprace": {
-      "title": "Spolupráce"
+      "title": "Spolupráce",
+      "seoTitle": "Konzultace 1:1, tréninky a ceník | ARK Praha 9 – Hloubětín",
+      "description": "Úvodní konzultace, individuální tréninky a skupinové lekce do 6 osob v Praze 9 – Hloubětíně. Jak spolupráce probíhá, kolik stojí a časté dotazy."
     },
     "o-nas": {
-      "title": "O nás"
+      "title": "O nás",
+      "seoTitle": "Tým fyzioterapeutů a trenérů v Hloubětíně | ARK Praha 9",
+      "description": "Fyzioterapeuti a osobní trenéři ARK, náš přístup a prostor v Praze 9 – Hloubětíně: tréninková zóna, místnost na konzultace, parkování zdarma."
     },
     "kontakt": {
-      "title": "Kontakt"
+      "title": "Kontakt",
+      "seoTitle": "Kontakt a cesta – Nademlejnská 651/7, Praha 9 | ARK",
+      "description": "ARK – Síla & Fyzio, Nademlejnská 651/7, Praha 9 – Hloubětín. Zastávka Starý Hloubětín, parkování v areálu zdarma, telefon +420 778 532 174."
     },
     "rezervace": {
       "title": "Rezervace",
-      "description": "Rezervujte si termín konzultace nebo tréninku v ARK – Síla & Fyzio"
+      "description": "Rezervujte si úvodní konzultaci nebo trénink v ARK v Praze 9 – Hloubětíně online, nebo zavolejte +420 778 532 174.",
+      "seoTitle": "Rezervace konzultace a tréninku online | ARK Praha 9"
     },
     "vop": {
       "title": "Obchodní podmínky",
-      "description": "Obchodní podmínky ARK – Síla & Fyzio"
+      "description": "Obchodní podmínky ARK – Síla & Fyzio",
+      "seoTitle": "Obchodní podmínky | ARK – Síla & Fyzio"
     }
   },
   "nav": {

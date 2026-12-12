@@ -34,7 +34,53 @@
       }
     },
     "forWhomLabel": "Pro koho",
-    "bookAction": "Rezervovat termín"
+    "bookAction": "Rezervovat termín",
+    "faq": {
+      "label": "// Časté dotazy",
+      "title": "Na co se nás často ptáte",
+      "items": [
+        {
+          "q": "Bolí mě záda, koleno nebo rameno. Můžu k vám přijít?",
+          "a": "Ano, s bolestí k nám přichází většina klientů. Začínáme úvodní konzultací: zjistíme, co vás trápí, projdeme pohyb a navrhneme další postup. Pak můžete pokračovat individuálními tréninky, ve skupině, nebo cvičit sami podle plánu."
+        },
+        {
+          "q": "Můžu začít po operaci nebo zranění?",
+          "a": "Ano. Navazujeme tam, kde běžná péče často končí, a zátěž zvyšujeme postupně a bezpečně, s ohledem na to, co máte za sebou."
+        },
+        {
+          "q": "Je to vhodné i pro starší nebo pro úplné začátečníky?",
+          "a": "Ano. Trénují u nás lidé ve 30 i v 70 letech, sportovci i lidé, kteří se k pohybu vracejí po letech. Tempo i cviky vždy přizpůsobíme vám."
+        },
+        {
+          "q": "Jste posilovna?",
+          "a": "Nejsme klasická posilovna s permanentkou. U nás se trénuje vždy po domluvě a pod vedením fyzioterapeuta nebo trenéra. Pokud chcete cvičit samostatně, připravíme vám plán, podle kterého můžete trénovat doma nebo v jiné posilovně."
+        },
+        {
+          "q": "Kolik to stojí?",
+          "a": "Úvodní konzultace (60 minut) stojí {pConsult}. Individuální tréninky vycházejí na {pTrainingFrom}–{pTrainingTo} za trénink podle toho, jak často chodíte. Skupinový trénink stojí {pGroup} za osobu."
+        },
+        {
+          "q": "Hradí to zdravotní pojišťovna?",
+          "a": "Ne. Naše služby nejsou zdravotní péčí hrazenou z pojištění, platíte je přímo nám."
+        },
+        {
+          "q": "Kolik lidí je ve skupině?",
+          "a": "Nejvýše {groupMax}. Díky tomu má trenér čas na každého a skupina zůstává klidná."
+        },
+        {
+          "q": "Co když nemůžu přijít?",
+          "a": "Termín zrušte nejméně {cancelHours} hodin předem, jinak se účtuje v plné výši. Nevyužité lekce z paušálu můžete nahradit do {makeupMonths} měsíců (nejvýše {makeupMax} náhrad)."
+        },
+        {
+          "q": "Kde vás najdu a dá se u vás zaparkovat?",
+          "a": "Jsme na adrese Nademlejnská 651/7, Praha 9 – Hloubětín, kousek od zastávky Starý Hloubětín. Parkování v areálu je zdarma. Dobře se k nám dostanete i z Kyjí, Černého Mostu, Vysočan nebo Libně."
+        },
+        {
+          "q": "Jak se objednám?",
+          "a": "Nejrychleji online přes rezervační systém. Můžete nám také zavolat na +420 778 532 174 nebo napsat na info@arksf.cz."
+        }
+      ]
+    }
   },
   "onas": {
     "description": "Kdo jsme, jak přemýšlíme a kdo se o vás postará. Fyzioterapeuti a trenéři ARK – Síla & Fyzio v Praze 9.",

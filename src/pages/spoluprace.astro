@@ -8,6 +8,7 @@ import ServiceSection from '../components/spoluprace/ServiceSection.astro';
 import Pricing from '../components/home/Pricing.astro';
 import PricingBasics from '../components/spoluprace/PricingBasics.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/spoluprace/Faq.astro';
 import { content } from '../lib/content';
 const { pages, pricing, photos, fill, ui } = content(Astro.currentLocale);
 
@@ -16,7 +17,7 @@ const s = page.services;
 const { consultations, trainings, group } = pricing;
 const common = { forWhomLabel: page.forWhomLabel, bookLabel: page.bookAction };
 ---
-<Base title={ui.meta.spoluprace.title} description={page.description}>
+<Base seoTitle={ui.meta['spoluprace'].seoTitle} title={ui.meta.spoluprace.title} description={ui.meta['spoluprace'].description}>
     <Navbar />
     <main id="main" tabindex="-1">
         <PageHero title={page.title} text={page.text} link={{ label: ui.hero.pricing, href: '#cenik', down: true }}
@@ -37,6 +38,7 @@ const common = { forWhomLabel: page.forWhomLabel, bookLabel: page.bookAction };
             forWhom={s.skupinove.forWhom} photo={photos.skupinove} photoLabel={s.skupinove.photoLabel} />
 
         <div class="price-wrap"><Pricing><PricingBasics /></Pricing></div>
+        <Faq />
         <CtaBand tone="brand" />
     </main>
     <Footer />

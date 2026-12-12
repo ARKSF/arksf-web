@@ -1,24 +1,33 @@
 {
   "meta": {
     "index": {
-      "description": "Physiotherapists who help you get your strength back. An evidence-based approach to movement and personal training in Prague."
+      "description": "Back or knee pain, or coming back after an injury? ARK's physiotherapists and trainers in Prague 9 – Hloubětín guide you safely through strength training.",
+      "seoTitle": "Physiotherapists & strength training, Prague 9 | ARK"
     },
     "spoluprace": {
-      "title": "Services"
+      "title": "Services",
+      "seoTitle": "Consultation, personal & group training, prices | ARK Prague",
+      "description": "Initial consultation, personal training and small-group classes (up to 6) in Prague 9 – Hloubětín. How it works, what it costs, and FAQ."
     },
     "o-nas": {
-      "title": "About"
+      "title": "About",
+      "seoTitle": "Physiotherapists and trainers in Prague 9 | ARK",
+      "description": "ARK's physiotherapists and personal trainers, our approach and our space in Prague 9 – Hloubětín: training area, consultation room, free parking."
     },
     "kontakt": {
-      "title": "Contact"
+      "title": "Contact",
+      "seoTitle": "Contact & directions – Nademlejnská 651/7, Prague 9 | ARK",
+      "description": "ARK – Síla & Fyzio, Nademlejnská 651/7, Prague 9 – Hloubětín. Tram/bus stop Starý Hloubětín, free on-site parking, phone +420 778 532 174."
     },
     "rezervace": {
       "title": "Booking",
-      "description": "Book a consultation or training session at ARK – Síla & Fyzio"
+      "description": "Book an initial consultation or a training session at ARK in Prague 9 – Hloubětín online, or call +420 778 532 174.",
+      "seoTitle": "Book a consultation or training online | ARK Prague 9"
     },
     "vop": {
       "title": "Terms & Conditions",
-      "description": "Terms & Conditions of ARK – Síla & Fyzio"
+      "description": "Terms & Conditions of ARK – Síla & Fyzio",
+      "seoTitle": "Terms & conditions | ARK – Síla & Fyzio"
     }
   },
   "nav": {
