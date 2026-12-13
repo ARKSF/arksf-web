@@ -15,6 +15,7 @@
   ],
   "clientLinks": [
     { "href": "rezervace.html", "label": "Rezervace" },
+    { "href": "spoluprace.html#dotazy", "label": "Časté dotazy" },
     { "href": "vop.html", "label": "Obchodní podmínky" }
   ],
   "booking": { "href": "rezervace.html", "label": "Rezervace" }

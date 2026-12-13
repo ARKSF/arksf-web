@@ -15,6 +15,7 @@
   ],
   "clientLinks": [
     { "href": "booking.html", "label": "Booking" },
+    { "href": "services.html#dotazy", "label": "FAQ" },
     { "href": "terms.html", "label": "Terms & Conditions" }
   ],
   "booking": { "href": "booking.html", "label": "Booking" }

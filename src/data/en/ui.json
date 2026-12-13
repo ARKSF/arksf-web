@@ -30,6 +30,7 @@
       "seoTitle": "Terms & conditions | ARK – Síla & Fyzio"
     }
   },
+  "footer": { "nav": "Navigation", "clients": "For clients", "director": "Managing director" },
   "nav": {
     "homeLabel": "ARK – home",
     "home": "Home",

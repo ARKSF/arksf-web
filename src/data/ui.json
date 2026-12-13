@@ -30,6 +30,7 @@
       "seoTitle": "Obchodní podmínky | ARK – Síla & Fyzio"
     }
   },
+  "footer": { "nav": "Navigace", "clients": "Pro klienty", "director": "jednatel" },
   "nav": {
     "homeLabel": "ARK – úvod",
     "home": "Úvod",

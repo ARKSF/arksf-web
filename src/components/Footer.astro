@@ -6,7 +6,7 @@ import LogoExtended from './LogoExtended.astro';
 import HeroIllustration from './home/HeroIllustration.astro';
 import Icon from './Icon.astro';
 import { content } from '../lib/content';
-const { site, nav } = content(Astro.currentLocale);
+const { site, nav, ui } = content(Astro.currentLocale);
 ---
 <footer class="footer">
     <div class="container">
@@ -23,13 +23,13 @@ const { site, nav } = content(Astro.currentLocale);
             </div>
             <div class="footer-nav-columns">
                 <div>
-                    <h2>Navigace</h2>
+                    <h2>{ui.footer.nav}</h2>
                     <ul class="footer-links">
                         {nav.footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
                     </ul>
                 </div>
                 <div>
-                    <h2>Pro klienty</h2>
+                    <h2>{ui.footer.clients}</h2>
                     <ul class="footer-links">
                         {nav.clientLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
                     </ul>
@@ -41,7 +41,7 @@ const { site, nav } = content(Astro.currentLocale);
             <p>{site.address.full}</p>
             <p><a href={site.phone.href}>{site.phone.display}</a></p>
             <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-            <p>jednatel {site.director}</p>
+            <p>{ui.footer.director} {site.director}</p>
             <p><a href={site.credit.url} target="_blank" rel="noopener" class="footer-credit">{site.credit.label}</a></p>
         </div>
     </div>
