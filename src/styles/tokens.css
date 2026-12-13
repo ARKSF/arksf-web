@@ -21,6 +21,7 @@
   --violet-50: #EDE9FE;
   --violet-600: #7C3AED;
   --violet-700: #6D28D9;
+  --coral-50: #FFE8E6;
   --coral-400: #FF6B6B;
   --coral-500: #FF5252;
   --ink-950: #0F0F1A;
@@ -99,6 +100,7 @@
   --color-brand-glow: rgba(124, 58, 237, 0.3);
   --color-accent: var(--coral-400);                           /* coral: buttons, badges, accents */
   --color-accent-hover: var(--coral-500);
+  --color-accent-subtle: var(--coral-50);                     /* light coral backing */
   --color-text-on-accent: var(--ink-950);                     /* text on coral: dark, 6.9 : 1 (white is only 2.8 : 1) */
   --color-sheen: rgba(255, 255, 255, 0.2);                    /* light sweep on the primary button */
 
@@ -116,6 +118,8 @@
   --text-4xl: var(--size-48);     /* decorative quote marks */
   --text-h2: clamp(28px, 4vw, 40px);
   --text-h1: clamp(36px, 5.5vw, 56px);
+  --text-display: clamp(44px, 7.5vw, 96px);   /* oversized hero headline */
+  --text-display-sm: clamp(40px, 5.6vw, 76px); /* large hero headline in a column */
 
   --fw-regular: 400;
   --fw-medium: 500;
@@ -129,11 +133,15 @@
   --leading-normal: 1.5;          /* UI, small text */
   --leading-relaxed: 1.7;         /* running text */
 
+  --tracking-tight: -0.02em;      /* display sizes */
   --tracking-wide: 0.05em;
   --tracking-label: 0.1em;        /* uppercase labels */
 
   /* Layout and rhythm */
   --container-max: 1140px;
+  --header-height: 72px;
+  --slant: 56px;                  /* horizontal offset of the // cut on tall photo panels */
+  --slant-angle: -12deg;          /* the // lean, for skewed shapes (cards) */
   --space-section: var(--space-96);
   --space-section-mobile: var(--space-64);
   --space-section-header: var(--space-48);
@@ -147,6 +155,7 @@
   --radius-lg: 16px;              /* cards */
   --radius-xl: 24px;              /* modals, large panels */
   --radius-pill: 999px;
+  --radius-arch: 999px 999px 16px 16px;   /* arch frame, echoes the rounded A of the ARK logo */
   --radius-round: 50%;
 
   /* Elevation */
@@ -162,10 +171,13 @@
 
   /* Motion */
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);   /* entrances: fast start, long soft landing */
   --duration-fast: 0.15s;
   --duration-base: 0.3s;
   --duration-slow: 0.5s;
-  --duration-reveal: 0.8s;
+  --duration-reveal: 0.9s;
+  --reveal-shift: 28px;           /* how far revealed items travel in */
+  --duration-entrance: 1.25s;      /* hero entrance moves */
   --duration-stagger: 0.1s;       /* step between revealed items */
   --duration-pulse: 2s;
   --duration-float: 5s;

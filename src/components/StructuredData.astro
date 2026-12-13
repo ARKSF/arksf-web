@@ -1,0 +1,78 @@
+---
+// Structured data (schema.org JSON-LD) on every page: who ARK is, where, what it offers and for how much.
+// Search engines and AI assistants read this to answer "fyzioterapeut / osobní trenér Hloubětín".
+// Everything comes from the data files (site, pricing, team), so it stays in step with the page.
+import { content, BASE } from '../lib/content';
+const { lang, site, pricing, team, price } = content(Astro.currentLocale);
+const root = new URL(BASE + '/', site.url).href;
+const abs = (p: string) => new URL(BASE + p, Astro.site ?? site.url).href;
+const home = abs(lang === 'en' ? '/en/' : '/');
+const services = abs(lang === 'en' ? '/en/services.html' : '/spoluprace.html');
+
+const offer = (name: string, value: number, description?: string) => ({
+  '@type': 'Offer',
+  price: value,
+  priceCurrency: 'CZK',
+  itemOffered: { '@type': 'Service', name, ...(description ? { description } : {}) },
+  url: services,
+});
+const prices = [
+  ...pricing.consultations.items.map((i) => i.price),
+  ...pricing.trainings.items.map((i) => i.price),
+  pricing.group.price,
+];
+const cs = lang === 'cs';
+
+const business = {
+  '@type': ['ExerciseGym', 'LocalBusiness'],
+  '@id': `${root}#ark`,
+  name: site.name,
+  alternateName: ['ARK', 'ARK Síla a Fyzio', 'ARK Fyzio'],
+  description: cs
+    ? 'Fyzioterapeuti a osobní trenéři v Praze 9 – Hloubětíně. Silový trénink pro lidi v každém věku: při bolesti zad, kloubů a svalů, po zranění nebo operaci i pro návrat k pohybu. Úvodní konzultace 1:1, individuální a skupinové tréninky.'
+    : 'Physiotherapists and personal trainers in Prague 9 – Hloubětín. Strength training for people of any age: with back, joint or muscle pain, after an injury or surgery, or coming back to exercise. 1:1 consultations, personal and small-group training.',
+  url: home,
+  logo: abs('/favicon.png'),
+  image: abs('/og-image.jpg'),
+  telephone: site.phone.display.replace(/\s/g, ''),
+  email: site.email,
+  priceRange: `${price(Math.min(...prices))} – ${price(Math.max(...prices))}`,
+  currenciesAccepted: 'CZK',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Nademlejnská 651/7',
+    addressLocality: cs ? 'Praha 9 – Hloubětín' : 'Prague 9 – Hloubětín',
+    postalCode: '198 00',
+    addressRegion: cs ? 'Hlavní město Praha' : 'Prague',
+    addressCountry: 'CZ',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  hasMap: site.address.mapsUrl,
+  areaServed: site.areaServed.map((name: string) => ({ '@type': 'Place', name })),
+  sameAs: [site.instagram, site.address.mapsUrl],
+  knowsAbout: cs
+    ? ['silový trénink', 'fyzioterapie', 'bolest zad', 'bolest kolene', 'návrat po zranění', 'cvičení po operaci', 'trénink 50+', 'osobní trénink']
+    : ['strength training', 'physiotherapy', 'back pain', 'knee pain', 'return after injury', 'exercise after surgery', 'training over 50', 'personal training'],
+  availableLanguage: ['cs', 'en'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: cs ? 'Ceník' : 'Prices',
+    itemListElement: [
+      ...pricing.consultations.items.map((i) => offer(`${i.title} (${i.meta})`, i.price, i.details)),
+      ...pricing.trainings.items.map((i) => offer(`${pricing.trainings.title} ${i.title} (${i.meta})`, i.price)),
+      offer(pricing.group.title, pricing.group.price),
+    ],
+  },
+  employee: team.map((p) => ({ '@type': 'Person', name: p.fullName, jobTitle: p.roleFull })),
+  founder: { '@type': 'Person', name: team[0].fullName },
+};
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    business,
+    { '@type': 'WebSite', '@id': `${root}#web`, url: home, name: site.name, inLanguage: lang, publisher: { '@id': `${root}#ark` } },
+  ],
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />

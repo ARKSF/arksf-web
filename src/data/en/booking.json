@@ -1,0 +1,27 @@
+{
+  "header": {
+    "label": "// Booking",
+    "title": "For clients",
+    "text": "Welcome back! Here you'll find everything you need to manage your bookings and training sessions."
+  },
+  "cards": [
+    {
+      "icon": "calendar-plus",
+      "title": "New booking",
+      "text": "For new and returning clients. Book a consultation, a personal training session or small-group classes.",
+      "action": { "label": "Book now", "opens": "reservations", "icon": "arrow-right" }
+    },
+    {
+      "icon": "user",
+      "title": "Client zone",
+      "text": "Log in to manage your bookings, see your passes and check your visit history.",
+      "action": { "label": "Log in", "link": "login", "icon": "external-link" }
+    }
+  ],
+  "newClient": {
+    "label": "// New client?",
+    "title": "Not a client yet?",
+    "text": "It all starts with an initial consultation. Book a session or write to us at",
+    "action": "Book a session"
+  }
+}

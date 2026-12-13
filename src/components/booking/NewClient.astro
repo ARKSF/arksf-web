@@ -2,7 +2,8 @@
 // Dark call-out for people who are not clients yet: opens the booking window.
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
-import { booking, site } from '../../lib/content';
+import { content } from '../../lib/content';
+const { booking, site } = content(Astro.currentLocale);
 const n = booking.newClient;
 ---
 <div class="new-client">

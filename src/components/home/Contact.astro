@@ -2,15 +2,23 @@
 // Contact: address, e-mail, opening hours (src/data/site.json) and the message form.
 import Icon from '../Icon.astro';
 import ContactForm from './ContactForm.astro';
-import { home, site } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home, site, ui } = content(Astro.currentLocale);
 const { contact } = home;
+
+interface Props {
+  /** On the contact page the title is the page's h1 and the section clears the fixed header. */
+  asPageTitle?: boolean;
+}
+const { asPageTitle = false } = Astro.props;
+const Heading = asPageTitle ? 'h1' : 'h2';
 ---
-<section class="section" id="kontakt">
+<section class:list={['section', asPageTitle && 'contact--page']} id="kontakt">
     <div class="container">
         <div class="contact-grid">
             <div class="contact-info reveal-left">
                 <span class="section-label">{contact.label}</span>
-                <h2>{contact.title}</h2>
+                <Heading>{contact.title}</Heading>
                 <p>{site.replyPromise}</p>
 
                 <ul class="contact-list">
@@ -19,9 +27,18 @@ const { contact } = home;
                             <Icon name="map-pin" />
                         </div>
                         <div>
-                            <h4>Adresa</h4>
+                            <h3>{ui.contact.address}</h3>
                             <p><a href={site.address.mapsUrl} target="_blank" rel="noopener" class="address-link">{site.address.full}</a></p>
                             <p class="contact-note">{site.address.transport}<br>{site.address.parking}</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="contact-list-icon">
+                            <Icon name="phone" />
+                        </div>
+                        <div>
+                            <h3>{ui.contact.phone}</h3>
+                            <p><a href={site.phone.href}>{site.phone.display}</a></p>
                         </div>
                     </li>
                     <li>
@@ -29,7 +46,7 @@ const { contact } = home;
                             <Icon name="mail" />
                         </div>
                         <div>
-                            <h4>Email</h4>
+                            <h3>{ui.contact.email}</h3>
                             <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
                         </div>
                     </li>
@@ -38,7 +55,7 @@ const { contact } = home;
                             <Icon name="clock-hands" />
                         </div>
                         <div>
-                            <h4>Otevírací doba</h4>
+                            <h3>{ui.contact.hours}</h3>
                             {site.hours.map((h) => <p>{h.days} {h.time}</p>)}
                         </div>
                     </li>
@@ -57,7 +74,8 @@ const { contact } = home;
         gap: var(--space-48);
         align-items: start;
     }
-    .contact-info h2 { font-size: var(--text-h2); margin-bottom: var(--space-12); }
+    .contact--page { padding-top: calc(var(--header-height) + var(--space-section)); }
+    .contact-info h1, .contact-info h2 { font-size: var(--text-h2); margin-bottom: var(--space-12); }
     .contact-info > p { color: var(--color-text-muted); margin-bottom: var(--space-32); }
     .contact-list { list-style: none; }
     .contact-list li {
@@ -92,7 +110,7 @@ const { contact } = home;
         transition: color var(--duration-base) var(--ease-standard);
     }
     .contact-list li:hover .contact-list-icon svg { color: var(--color-text-inverse); }
-    .contact-list h4 { font-size: var(--text-sm); margin-bottom: var(--space-4); }
+    .contact-list h3 { font-size: var(--text-sm); margin-bottom: var(--space-4); }
     .contact-list p { color: var(--color-text-muted); font-size: var(--text-sm); margin: 0; }
     .contact-list p.contact-note { font-size: var(--text-sm); margin-top: var(--space-4); }
     .contact-list a.address-link {

@@ -2,7 +2,8 @@
 // Wide price strip (group trainings): icon, title, description and one price.
 import Icon from '../Icon.astro';
 import type { IconName } from '../icons';
-import { price as formatPrice } from '../../lib/content';
+import { content } from '../../lib/content';
+const { price: formatPrice } = content(Astro.currentLocale);
 
 interface Props {
   icon: IconName;

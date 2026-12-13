@@ -1,0 +1,115 @@
+{
+  "spoluprace": {
+    "label": "// Services",
+    "title": "Services and pricing",
+    "text": "Three ways to work with us. Each one starts with an initial consultation.",
+    "description": "How working with ARK works: initial consultation, personal training and small-group classes. Prices and rules in one place.",
+    "services": {
+      "konzultace": {
+        "label": "Training on your own",
+        "forWhom": [
+          "You want to understand what's going on in your body and what to do about it.",
+          "You train at home or at another gym and need a plan made for you.",
+          "A check-in every few weeks is enough for you."
+        ],
+        "photoLabel": "Photo: 1:1 consultation"
+      },
+      "treninky": {
+        "label": "Ongoing coaching",
+        "forWhom": [
+          "You're coming back after an injury or surgery and want to feel sure.",
+          "You want to train regularly and safely, with guidance.",
+          "You need motivation and someone to check your technique."
+        ],
+        "photoLabel": "Photo: personal training"
+      },
+      "skupinove": {
+        "label": "Small group",
+        "forWhom": [
+          "You've had your initial consultation and want to train with others.",
+          "You enjoy the shared energy, just without the crowd.",
+          "You're looking for a more affordable way to move regularly."
+        ],
+        "photoLabel": "Photo: small-group class"
+      }
+    },
+    "forWhomLabel": "Who it's for",
+    "bookAction": "Book a session",
+    "faq": {
+      "label": "// FAQ",
+      "title": "Questions we often get",
+      "items": [
+        {
+          "q": "My back, knee or shoulder hurts. Can I come to you?",
+          "a": "Yes, most of our clients come to us with pain. We start with an initial consultation: we find out what is bothering you, look at how you move and suggest the next steps. Then you can continue with personal training, in a small group, or on your own with a plan."
+        },
+        {
+          "q": "Can I start after surgery or an injury?",
+          "a": "Yes. We pick up where regular care often ends. We increase the load gradually, with respect to what you have been through and based on the results of your initial assessment. We follow current international clinical guidelines."
+        },
+        {
+          "q": "Is it suitable for older people or complete beginners?",
+          "a": "Yes. People in their 30s as well as their 70s train with us, athletes and people coming back to exercise after years. We always adapt the pace and the exercises to you."
+        },
+        {
+          "q": "Are you a gym?",
+          "a": "We are not a regular gym with memberships. Every session is booked in advance and led by a physiotherapist. If you want to train on your own, we will prepare a plan you can follow at home or in another gym."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "The initial consultation (60 minutes) costs {pConsult}. Personal training is {pTrainingFrom}–{pTrainingTo} per session, depending on how often you come. A group session is {pGroup} per person."
+        },
+        {
+          "q": "Is it covered by health insurance?",
+          "a": "No. Our services are not health care covered by insurance; you pay us directly."
+        },
+        {
+          "q": "How many people are in a group?",
+          "a": "At most {groupMax}. That way the trainer has time for everyone and the group stays calm."
+        },
+        {
+          "q": "What if I can't come?",
+          "a": "Cancel at least {cancelHours} hours in advance, otherwise the session is charged in full. Unused sessions from a monthly plan can be made up within {makeupMonths} months (up to {makeupMax} make-ups)."
+        },
+        {
+          "q": "Where are you and is there parking?",
+          "a": "We are at Nademlejnská 651/7, Prague 9 – Hloubětín, close to the Starý Hloubětín stop. Parking on site is free. We are also easy to reach from Kyje, Černý Most, Vysočany and Libeň."
+        },
+        {
+          "q": "How do I book?",
+          "a": "The quickest way is online through our booking system. You can also call us on +420 778 532 174 or email info@arksf.cz."
+        }
+      ]
+    }
+  },
+  "onas": {
+    "description": "Who we are, how we think and who will look after you. The physiotherapists and trainers of ARK – Síla & Fyzio in Prague 9.",
+    "spaceLabel": "// Our space",
+    "spaceTitle": "Where we'll train",
+    "spaceText": "Our own space in Hloubětín: a training area equipped for strength training and a separate consultation room. Calm, plenty of room to move and no crowds.",
+    "spacePhotoLabels": [
+      "Training area",
+      "Dumbbells, kettlebells, TRX",
+      "Consultation room",
+      "Quiet for your consultation",
+      "We measure strength, we don't guess"
+    ],
+    "label": "// About",
+    "title": "About",
+    "text": "Physiotherapists and trainers who help you trust your own body again. Who we are, how we think and where to find us.",
+    "spaceMoreLabels": [
+      "Small-group class",
+      "1:1 consultation on the treatment table",
+      "TRX training",
+      "Initial consultation",
+      "The ARK team",
+      "Conditioning on the air bike"
+    ]
+  },
+  "kontakt": {
+    "label": "// Contact",
+    "title": "Contact",
+    "description": "Contact ARK – Síla & Fyzio: address in Prague 9, getting here, parking, email and contact form.",
+    "text": "Write to us, call us, or book right away. You'll find us in Prague 9 – Hloubětín."
+  }
+}

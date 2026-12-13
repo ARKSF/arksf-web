@@ -3,28 +3,51 @@
   "title": "ARK | Síla & Fyzio",
   "url": "https://arksf.cz",
   "email": "info@arksf.cz",
+  "phone": {
+    "display": "+420 778 532 174",
+    "href": "tel:+420778532174"
+  },
   "tagline": "ARK je místo, kde se znovu buduje důvěra v tělo.",
   "address": {
     "full": "Nademlejnská 651/7, 198 00 Praha 9",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Nademlejnská+651/7,+Praha+9",
+    "mapsUrl": "https://maps.app.goo.gl/gtFvMZHRdvtFoCnm8",
     "transport": "zastávka: Nademlejnská, Starý Hloubětín",
     "parking": "parkování v areálu zdarma"
   },
   "district": "Praha 9 – Hloubětín",
   "hours": [
-    { "days": "Po–Pá", "time": "dle domluvy" }
+    {
+      "days": "Po–Pá",
+      "time": "dle domluvy"
+    }
   ],
   "replyPromise": "Máte otázky? Napište nám a ozveme se vám do 24 hodin.",
   "instagram": "https://www.instagram.com/ark_sila_fyzio",
   "director": "Ing. Bc. Tomáš Neubert",
   "copyright": "© 2026 ARK – Síla & Fyzio",
   "credit": {
-    "label": "vibecoded by: Anna Kutíková ✳",
+    "label": "Design a web: Anna Kutíková",
     "url": "https://www.linkedin.com/in/anna-kutikova/"
   },
   "fyzion": {
     "reservations": "https://arksf.fyzion.cz/reservations",
     "login": "https://arksf.fyzion.cz/login"
   },
-  "formspree": "https://formspree.io/f/xykdjrzk"
+  "formspree": "https://formspree.io/f/xykdjrzk",
+  "instagramFeed": "https://feeds.behold.so/QjnRPy8izZ8oH5z3EBjj",
+  "geo": {
+    "lat": 50.1027689,
+    "lng": 14.5273868
+  },
+  "areaServed": [
+    "Hloubětín",
+    "Praha 9",
+    "Praha 14",
+    "Kyje",
+    "Černý Most",
+    "Vysočany",
+    "Libeň",
+    "Hostavice",
+    "Lehovec"
+  ]
 }

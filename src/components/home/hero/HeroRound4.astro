@@ -1,0 +1,198 @@
+---
+// Round 4 (16, the live hero): two slanted // windows built on the "//" mark from the section labels.
+// Text on the left; on the right two full-height photo slashes, the second bleeding off the edge.
+// On load each slash is revealed by a mask: the first opens from the top down, the second from the
+// bottom up, while the photo settles from a slight zoom; then the text rises in. Each slash then
+// crossfades through a few photos. With prefers-reduced-motion there is no animation and no rotation.
+// The slant matches the // glyph of Space Grotesk (about 20° from vertical).
+// Photos and their focus points (the person's x position, %) are in photos.json → heroVariants.r4.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Button from '../../Button.astro';
+import Icon from '../../Icon.astro';
+import { content } from '../../../lib/content';
+const { home, site, photos } = content(Astro.currentLocale);
+
+interface Props { offset: number; chosen: number; }
+const { offset, chosen } = Astro.props;
+const tools = import.meta.env.PUBLIC_HERO_SWITCHER === '1';
+const COUNT = 1;
+const all_ = Array.from({ length: COUNT }, (_, i) => i + 1);
+const variants = tools ? all_ : all_.filter((v) => offset + v === chosen);
+
+const pics = import.meta.glob<{ default: ImageMetadata }>('../../../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
+const pic = (f: string) => {
+  const hit = pics[`../../../assets/photos/${f}`];
+  if (!hit) throw new Error(`Hero photo "${f}" not found in src/assets/photos/`);
+  return hit.default;
+};
+const hv = photos.heroVariants.r4;
+const { hero } = home;
+const dark = (_v: number) => false;
+// The slashes are tall and narrow, so a photo is drawn much wider than its slot (object-fit: cover).
+// `sizes` states that drawn width, so the browser picks a file sharp enough for retina screens.
+// A slash is about 90 % of the screen height tall; the drawn photo width is that height × the photo's
+// aspect ratio, which is what `sizes` tells the browser.
+const drawn = (img: ImageMetadata) => `(max-width: 900px) ${Math.round(380 * img.width / img.height)}px, calc(90vh * ${(img.width / img.height).toFixed(3)})`;
+---
+{variants.map((v) => (
+<section class:list={['hero', `hero--v${v}`, dark(v) && 'hero--dark']} data-hero={offset + v} hidden={tools && offset + v !== chosen ? true : undefined}>
+
+    <div class="container hero-inner">
+        <div class="hero-content">
+            <span class="section-label hero-kicker">// {site.district}</span>
+            <h1>{hero.titleBefore}{' '}<span class="highlight">{hero.titleHighlight}</span>{' '}{hero.titleAfter}</h1>
+            <p class="hero-text">{hero.text}</p>
+            <div class="hero-actions">
+                <Button href={hero.cta.href} variant={dark(v) ? 'accent' : 'primary'} size="lg">{hero.cta.label} <Icon name="arrow-right" strokeWidth="2.5" /></Button>
+                <a href={hero.secondary.href} class="hero-secondary">{hero.secondary.text}{' '}<strong>{hero.secondary.label} →</strong></a>
+            </div>
+        </div>
+
+    </div>
+    {v === 1 && (
+        <div class="h16-slashes" data-slash-rotate>
+            {hv.slashes.map((set, i) => (
+                <div class={`h16-slash h16-slash--${i + 1}`}>
+                    <div class="h16-frame">
+                        {set.map((ph, k) => (
+                            <Image src={pic(ph.file)} alt={ph.alt} class:list={['h16-photo', k === 0 && 'is-on']} style={`--focus: ${ph.focus}%;`}
+                                widths={[640, 960, 1280, 1600, 2000, 2400]} sizes={drawn(pic(ph.file))} quality={88} loading={k === 0 ? 'eager' : 'lazy'} />
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </div>
+    )}
+</section>
+))}
+
+<script>
+    // Crossfade through each slash's photos; the second slash runs half a beat later.
+    const box = document.querySelector('[data-slash-rotate]');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (box && !still) {
+        const slashes = [...box.querySelectorAll('.h16-frame')];
+        const step = (frame) => {
+            const imgs = [...frame.querySelectorAll('.h16-photo')];
+            if (imgs.length < 2) return;
+            const i = imgs.findIndex((img) => img.classList.contains('is-on'));
+            const next = imgs[(i + 1) % imgs.length];
+            next.loading = 'eager';
+            imgs[i].classList.remove('is-on');
+            next.classList.add('is-on');
+        };
+        // load the next photos early, after the page is idle
+        setTimeout(() => box.querySelectorAll('.h16-photo').forEach((img) => { img.loading = 'eager'; }), 2500);
+        const INTERVAL = 4800;
+        slashes.forEach((frame, n) => {
+            setTimeout(() => setInterval(() => { if (!document.hidden) step(frame); }, INTERVAL), 1800 + n * (INTERVAL / 2));
+        });
+    }
+</script>
+
+<style>
+    /* ── Shared ── */
+    .hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: calc(var(--header-height) + var(--space-48)) 0 var(--space-64);
+        background: var(--color-surface-alt);
+    }
+    .hero[hidden] { display: none; }
+    .hero > .container { width: 100%; }
+    .hero-inner { position: relative; z-index: var(--z-raised); display: grid; grid-template-columns: 1fr 1.15fr; gap: var(--space-64); align-items: center; }
+    .hero-kicker { margin-bottom: var(--space-24); }
+    .hero h1 { font-size: var(--text-h1); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); margin-bottom: var(--space-24); }
+    .hero h1 .highlight {
+        background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .hero-text { font-size: var(--text-lg); color: var(--color-text-muted); line-height: var(--leading-relaxed); max-width: 500px; margin-bottom: var(--space-32); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16) var(--space-24); }
+    .hero-secondary { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .hero-secondary strong { color: var(--color-brand); font-weight: var(--fw-semibold); }
+    .hero-secondary:hover strong { text-decoration: underline; }
+
+    .hero--dark { background: var(--color-surface-inverse); color: var(--color-text-inverse); }
+    .hero--dark .hero-kicker { color: var(--color-accent); }
+    .hero--dark .hero-text, .hero--dark .hero-secondary { color: var(--color-text-inverse-muted); }
+    .hero--dark .hero-secondary strong { color: var(--color-text-inverse); }
+
+    /* ── 16 Lomítka ── */
+    .hero--v1 { --cut: 120px; --gap: var(--space-16); }
+    .hero--v1 .hero-content { max-width: 520px; }
+    .hero--v1 .hero-inner { grid-template-columns: 1fr; }
+    .h16-slashes {
+        position: absolute;
+        top: var(--header-height);
+        bottom: 0;
+        left: 52%;
+        right: 0;
+        display: flex;
+    }
+    .h16-slash { position: relative; flex: 1 1 0; }
+    .h16-slash--2 { margin-left: calc(var(--gap) - var(--cut)); }
+    .h16-frame { position: absolute; inset: 0; overflow: hidden; }
+    .h16-slash--1 .h16-frame { clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+    .h16-slash--2 .h16-frame { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
+    .h16-frame :global(.h16-photo) {
+        /* The person's x position in the photo (--focus) lands on the middle of the slash, at any size:
+           translateX(%) is relative to the image's own width. */
+        position: absolute;
+        top: 0;
+        left: 50%;
+        height: 100%;
+        width: auto;
+        min-width: 100%;
+        max-width: none;
+        object-fit: cover;
+        transform: translateX(calc(var(--focus) * -1));
+        display: block;
+        opacity: 0;
+        transition: opacity var(--duration-reveal) var(--ease-standard);
+    }
+    .h16-frame :global(.h16-photo.is-on) { opacity: 1; }
+
+    /* Entrance: masks open along the slashes, photos settle, text follows */
+    @keyframes h16OpenDown {
+        from { clip-path: polygon(var(--cut) 0, 100% 0, 100% 0, var(--cut) 0); }
+        to { clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+    }
+    @keyframes h16OpenUp {
+        from { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
+        to { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
+    }
+    @keyframes h16Settle { from { scale: 1.15; } to { scale: 1; } }
+    @keyframes h16Text { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: no-preference) {
+        .h16-slash--1 .h16-frame { animation: h16OpenDown var(--duration-entrance) var(--ease-out-expo) calc(var(--duration-stagger) * 1) both; }
+        .h16-slash--2 .h16-frame { animation: h16OpenUp var(--duration-entrance) var(--ease-out-expo) calc(var(--duration-stagger) * 3) both; }
+        .h16-frame :global(.h16-photo) { animation: h16Settle calc(var(--duration-entrance) * 1.6) var(--ease-out-expo) calc(var(--duration-stagger) * 1) both; }
+        .hero--v1 .hero-content > * { animation: h16Text var(--duration-reveal) var(--ease-out-expo) both; }
+        .hero--v1 .hero-content > :nth-child(1) { animation-delay: calc(var(--duration-stagger) * 5); }
+        .hero--v1 .hero-content > :nth-child(2) { animation-delay: calc(var(--duration-stagger) * 6); }
+        .hero--v1 .hero-content > :nth-child(3) { animation-delay: calc(var(--duration-stagger) * 7); }
+        .hero--v1 .hero-content > :nth-child(4) { animation-delay: calc(var(--duration-stagger) * 8); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+        .hero--v1 .hero-content { max-width: 440px; }
+        .h16-slashes { left: 50%; }
+        .hero--v1 { --cut: 90px; }
+    }
+    @media (max-width: 900px) {
+        .hero { min-height: auto; padding-top: calc(var(--header-height) + var(--space-40)); padding-bottom: 0; }
+        .hero--v1 { --cut: 56px; }
+        .hero--v1 .hero-content { max-width: none; }
+        .hero--v1 .hero-inner { gap: var(--space-40); }
+        .h16-slashes { position: relative; top: auto; left: auto; right: auto; bottom: auto; height: 380px; margin-top: var(--space-40); }
+    }
+</style>

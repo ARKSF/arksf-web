@@ -1,0 +1,246 @@
+---
+// Client reviews from src/data/reviews.json. One header row: label + title on the left; on the right a
+// compact Google rating (stars, 5,0, count) and the previous/next buttons. Below, the review cards
+// (items) in a swipeable row. Long reviews are clamped with a
+// "Číst celou" toggle. Hidden when there is neither a summary nor reviews.
+// Preview builds (PUBLIC_PREVIEW=1) without items show labelled sample cards for the layout.
+import Icon from '../Icon.astro';
+import { content } from '../../lib/content';
+const { home, reviews, ui, lang } = content(Astro.currentLocale);
+const t = ui.reviews;
+
+const showSamples = import.meta.env.PUBLIC_PREVIEW === '1' && reviews.items.length === 0;
+const items = showSamples
+  ? [1, 2, 3].map((n) => ({ name: `${t.sampleName} ${n}`, topic: t.sampleTopic, text: t.sampleText, rating: 5, date: undefined, source: 'Google' }))
+  : reviews.items;
+const { label, title } = home.reviews;
+const hasSummary = typeof reviews.rating === 'number' && typeof reviews.count === 'number' && reviews.count > 0;
+const ratingText = reviews.rating?.toLocaleString(lang === 'en' ? 'en-US' : 'cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const countText = (n: number) => `${n} ${n === 1 ? t.countOne : n < 5 ? t.countFew : t.countMany}`;
+const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+---
+{(items.length > 0 || hasSummary) && (
+<section class="reviews section" id="recenze">
+    <div class="container" data-reviews>
+        <div class="reviews-head reveal">
+            <div>
+                <span class="section-label">{label}</span>
+                <h2 class="section-title">{title}</h2>
+            </div>
+            <div class="reviews-side">
+                {hasSummary && (
+                    <a href={reviews.googleUrl} target="_blank" rel="noopener" class="reviews-summary">
+                        <span class="review-stars" aria-hidden="true">
+                            {Array.from({ length: 5 }, (_, i) => <span class:list={['review-star', i < Math.round(reviews.rating!) && 'is-on']}><Icon name="star" /></span>)}
+                        </span>
+                        <span class="reviews-score" aria-label={`${ratingText} ${t.outOf5}`}>{ratingText}</span>
+                        <span class="reviews-count">{countText(reviews.count!)} <Icon name="external-link" strokeWidth="2.5" /></span>
+                    </a>
+                )}
+                {items.length > 0 && (
+                    <div class="reviews-nav">
+                        <button type="button" class="reviews-arrow" data-dir="-1" aria-label={t.prev}><Icon name="arrow-left" strokeWidth="2.5" /></button>
+                        <button type="button" class="reviews-arrow" data-dir="1" aria-label={t.next}><Icon name="arrow-right" strokeWidth="2.5" /></button>
+                    </div>
+                )}
+            </div>
+        </div>
+
+        {items.length > 0 && (
+            <ul class="reviews-track" aria-label={title} tabindex="0">
+                {items.map((r, i) => (
+                    <li class:list={['review-card', showSamples && 'review-card--sample']}>
+                        <div class="review-top">
+                            <div class="review-stars" role="img" aria-label={`${r.rating} ${t.outOf5}`}>
+                                {Array.from({ length: 5 }, (_, s) => <span class:list={['review-star', s < r.rating && 'is-on']}><Icon name="star" /></span>)}
+                            </div>
+                            {r.topic && <span class="review-topic">{r.topic}</span>}
+                        </div>
+                        <blockquote class="review-text" id={`review-text-${i}`}>
+                            {r.text.split('\n').map((para) => <p>{para}</p>)}
+                        </blockquote>
+                        <button type="button" class="review-more" aria-expanded="false" aria-controls={`review-text-${i}`} hidden data-more={t.readMore} data-less={t.readLess}>{t.readMore}</button>
+                        <footer class="review-author">
+                            <span class="review-avatar" aria-hidden="true">{initials(r.name)}</span>
+                            <span>
+                                <span class="review-name">{r.name}</span>
+                                {(r.source || r.date || t.translated) && <span class="review-meta">{[r.source, r.date, t.translated].filter(Boolean).join(' · ')}</span>}
+                            </span>
+                        </footer>
+                    </li>
+                ))}
+            </ul>
+        )}
+    </div>
+</section>
+)}
+
+<script>
+    document.querySelectorAll('[data-reviews]').forEach((carousel) => {
+        const track = carousel.querySelector('.reviews-track');
+        const arrows = carousel.querySelectorAll('.reviews-arrow');
+        if (!track || arrows.length < 2) return;
+        const step = () => (track.querySelector('.review-card')?.getBoundingClientRect().width ?? 320) + 20;
+        const update = () => {
+            const max = track.scrollWidth - track.clientWidth - 2;
+            arrows[0].disabled = track.scrollLeft <= 2;
+            arrows[1].disabled = track.scrollLeft >= max;
+            carousel.classList.toggle('is-static', max <= 0);
+        };
+        arrows.forEach((a) => a.addEventListener('click', () => track.scrollBy({ left: Number(a.dataset.dir) * step(), behavior: 'smooth' })));
+        track.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+
+        // "Číst celou recenzi" only where the text is actually cut off
+        track.querySelectorAll('.review-card').forEach((card) => {
+            const text = card.querySelector('.review-text');
+            const more = card.querySelector('.review-more');
+            if (text.scrollHeight > text.clientHeight + 2) more.hidden = false;
+            more.addEventListener('click', () => {
+                const open = card.classList.toggle('is-open');
+                more.setAttribute('aria-expanded', String(open));
+                more.textContent = open ? more.dataset.less : more.dataset.more;
+            });
+        });
+    });
+</script>
+
+<style>
+    .reviews { background: var(--color-surface); }
+    .reviews-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--space-24) var(--space-48);
+        flex-wrap: wrap;
+        margin-bottom: var(--space-40);
+    }
+    .reviews-head .section-title { margin-bottom: 0; }
+    .reviews-side { display: flex; align-items: center; gap: var(--space-32); }
+
+    /* Google rating: one compact line */
+    .reviews-summary {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-12);
+        color: var(--color-text);
+        transition: color var(--duration-base) var(--ease-standard);
+    }
+    .reviews-summary:hover .reviews-count { color: var(--color-brand-hover); text-decoration: underline; text-underline-offset: 3px; }
+    .reviews-summary:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+    .reviews-score { font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--text-xl); line-height: var(--leading-none); }
+    .reviews-count { display: inline-flex; align-items: center; gap: var(--space-4); font-size: var(--text-sm); font-weight: var(--fw-semibold); color: var(--color-brand); }
+    .reviews-count :global(svg) { width: 14px; height: 14px; }
+
+    /* Stars */
+    .review-stars { display: flex; gap: var(--space-4); }
+    .review-star { color: var(--color-border); display: flex; }
+    .review-star.is-on { color: var(--color-accent); }
+    .review-star :global(svg) { width: 14px; height: 14px; fill: currentColor; }
+
+    /* Carousel */
+    .reviews-track {
+        list-style: none;
+        display: flex;
+        gap: var(--space-20);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding: var(--space-4) var(--space-4) var(--space-16);
+        margin: 0 calc(var(--space-4) * -1);
+    }
+    .reviews-track::-webkit-scrollbar { display: none; }
+    .reviews-track:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-lg); }
+    .review-card {
+        flex: 0 0 calc((100% - 2 * var(--space-20)) / 3);
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-12);
+        background: var(--color-surface-alt);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        padding: var(--space-24);
+    }
+    .review-card--sample { border-style: dashed; border-color: var(--color-brand-border); }
+    .review-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); flex-wrap: wrap; }
+    .review-topic {
+        font-size: var(--text-xs);
+        font-weight: var(--fw-semibold);
+        color: var(--color-brand);
+        background: var(--color-brand-subtle);
+        padding: var(--space-4) var(--space-12);
+        border-radius: var(--radius-pill);
+    }
+    .review-text {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 6;
+        overflow: hidden;
+        color: var(--color-text);
+        font-size: var(--text-base);
+        line-height: var(--leading-relaxed);
+    }
+    .review-text p + p { margin-top: var(--space-8); }
+    .review-card.is-open .review-text { display: block; -webkit-line-clamp: unset; }
+    .review-more {
+        align-self: flex-start;
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        font-size: var(--text-sm);
+        font-weight: var(--fw-semibold);
+        color: var(--color-brand);
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    .review-more:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+    .review-author { margin-top: auto; display: flex; align-items: center; gap: var(--space-12); padding-top: var(--space-12); border-top: 1px solid var(--color-border); }
+    .review-avatar {
+        width: 36px; height: 36px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-round);
+        background: var(--color-surface-inverse);
+        color: var(--color-text-inverse);
+        font-family: var(--font-heading);
+        font-weight: var(--fw-bold);
+        font-size: var(--text-sm);
+    }
+    .review-name { display: block; font-family: var(--font-heading); font-weight: var(--fw-semibold); }
+    .review-meta { display: block; font-size: var(--text-sm); color: var(--color-text-muted); }
+
+    .reviews-nav { display: flex; gap: var(--space-8); }
+    .is-static .reviews-nav { display: none; }
+    .reviews-arrow {
+        width: 44px; height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-round);
+        border: 2px solid var(--color-brand);
+        background: transparent;
+        color: var(--color-brand);
+        cursor: pointer;
+        transition: all var(--duration-base) var(--ease-standard);
+    }
+    .reviews-arrow :global(svg) { width: 20px; height: 20px; }
+    .reviews-arrow:hover:not(:disabled) { background: var(--color-brand); color: var(--color-text-inverse); }
+    .reviews-arrow:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+    .reviews-arrow:disabled { opacity: 0.35; cursor: default; }
+
+    @media (max-width: 1024px) {
+        .review-card { flex-basis: calc((100% - var(--space-20)) / 2); }
+    }
+    @media (max-width: 768px) {
+        .reviews-head { align-items: flex-start; flex-direction: column; margin-bottom: var(--space-24); }
+        .reviews-side { width: 100%; justify-content: space-between; gap: var(--space-16); }
+        .reviews-count { display: none; }
+        .review-card { flex-basis: 85%; padding: var(--space-20); }
+    }
+</style>

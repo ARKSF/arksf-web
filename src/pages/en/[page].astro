@@ -1,0 +1,18 @@
+---
+// English pages under /en/: each is the Czech page rendered with the texts from src/data/en/
+// (lib/content.ts picks the language from the URL). One route so the home page lands at
+// /en/index.html like the Czech one (relative links such as "index.html" then work in both).
+import Home from '../index.astro';
+import Services from '../spoluprace.astro';
+import About from '../o-nas.astro';
+import Contact from '../kontakt.astro';
+import Booking from '../rezervace.astro';
+import Terms from '../vop.astro';
+
+export function getStaticPaths() {
+  return ['index', 'services', 'about', 'contact', 'booking', 'terms'].map((page) => ({ params: { page } }));
+}
+const PAGES = { index: Home, services: Services, about: About, contact: Contact, booking: Booking, terms: Terms };
+const Page = PAGES[Astro.params.page as keyof typeof PAGES];
+---
+<Page />

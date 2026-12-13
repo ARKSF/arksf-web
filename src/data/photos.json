@@ -1,0 +1,150 @@
+{
+  "_help": "Fotky ulož do src/assets/photos/ a sem napiš název souboru. Prázdné místo = na webu se ukáže šedý zástupný rámeček.",
+  "hero": "hero-trenink-trx.jpg",
+  "konzultace": "fyzio-lehatko-cc.jpg",
+  "treninky": "trenink-seniorka-cinka.jpg",
+  "skupinove": "skupinova-lekce.jpg",
+  "prostor": [
+    "prostor-gym-cc.jpg",
+    "prostor-gym-2-cc.jpg",
+    "prostor-terapie-ark.jpg",
+    "prostor-terapie-2-ark.jpg",
+    "prostor-detail-cc.jpg"
+  ],
+  "pages": {
+    "spoluprace": "spoluprace-konzultace-ark.jpg",
+    "onas": "onas-tym-hovor.jpg",
+    "kontakt": "kontakt-tym.jpg"
+  },
+  "heroVariants": {
+    "r2": {
+      "arch": "akce-vypad.jpg",
+      "steps": [
+        "fyzio-lehatko-cc.jpg",
+        "akce-trx.jpg",
+        "akce-osa.jpg"
+      ],
+      "floating": [
+        "akce-kolo.jpg",
+        "akce-mrtvy-tah.jpg"
+      ],
+      "editorial": "akce-osa.jpg",
+      "cinema": "akce-vypad.jpg",
+      "logo": "skupinova-lekce.jpg"
+    },
+    "r3": {
+      "bento": [
+        "skupinova-lekce.jpg",
+        "akce-trx.jpg",
+        "fyzio-lehatko-cc.jpg",
+        "kontakt-tym.jpg"
+      ],
+      "team": "kontakt-tym.jpg",
+      "panorama": "skupinova-lekce.jpg"
+    },
+    "r4": {
+      "slashes": [
+        [
+          {
+            "file": "akce-trx-cely.jpg",
+            "focus": 64,
+            "alt": "Trénink se seniorem a TRX"
+          },
+          {
+            "file": "individualni-trenink.jpg",
+            "focus": 55,
+            "alt": "Individuální trénink s velkou činkou"
+          },
+          {
+            "file": "fyzio-lehatko-cc.jpg",
+            "focus": 42,
+            "alt": "Konzultace 1:1 na lehátku"
+          }
+        ],
+        [
+          {
+            "file": "skupinova-lekce.jpg",
+            "focus": 77,
+            "alt": "Cvičení s kettlebellem na skupinové lekci"
+          },
+          {
+            "file": "akce-mrtvy-tah.jpg",
+            "focus": 50,
+            "alt": "Mrtvý tah s činkou"
+          },
+          {
+            "file": "akce-kolo.jpg",
+            "focus": 52,
+            "alt": "Trénink na airbiku"
+          }
+        ]
+      ]
+    },
+    "r5": {
+      "stories": [
+        {
+          "file": "fyzio-lehatko-cc.jpg",
+          "position": "40% 45%",
+          "label": "Konzultace 1:1",
+          "href": "spoluprace.html#konzultace"
+        },
+        {
+          "file": "trenink-senior-trx.jpg",
+          "position": "50% 32%",
+          "label": "Individuální tréninky",
+          "href": "spoluprace.html#treninky"
+        },
+        {
+          "file": "skupinova-lekce.jpg",
+          "position": "50% 40%",
+          "label": "Skupinové lekce",
+          "href": "spoluprace.html#skupinove"
+        },
+        {
+          "file": "kontakt-tym.jpg",
+          "position": "50% 35%",
+          "label": "Náš tým",
+          "href": "o-nas.html#tym"
+        }
+      ],
+      "strip": [
+        {
+          "file": "akce-trx-cely.jpg",
+          "label": "Trénink se seniorem"
+        },
+        {
+          "file": "skupinova-lekce.jpg",
+          "label": "Skupinové lekce"
+        },
+        {
+          "file": "fyzio-lehatko-cc.jpg",
+          "label": "Konzultace 1:1"
+        },
+        {
+          "file": "akce-vypad.jpg",
+          "label": "Síla"
+        },
+        {
+          "file": "kontakt-tym.jpg",
+          "label": "Náš tým"
+        },
+        {
+          "file": "individualni-trenink.jpg",
+          "label": "Individuální tréninky"
+        },
+        {
+          "file": "prostor-gym.jpg",
+          "label": "Náš prostor"
+        }
+      ]
+    }
+  },
+  "prostorMore": [
+    "skupinova-lekce.jpg",
+    "fyzio-lehatko-cc.jpg",
+    "akce-trx-cely.jpg",
+    "spoluprace-konzultace-ark.jpg",
+    "kontakt-tym.jpg",
+    "akce-kolo.jpg"
+  ]
+}

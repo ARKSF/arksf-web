@@ -1,5 +1,6 @@
 ---
-import { home } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home } = content(Astro.currentLocale);
 const { quote } = home;
 ---
 <section class="quote-section">

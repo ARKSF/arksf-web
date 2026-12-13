@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "index": {
+      "description": "Back or knee pain, or coming back after an injury? ARK's physiotherapists and trainers in Prague 9 – Hloubětín guide you safely through strength training.",
+      "seoTitle": "Physiotherapists & strength training, Prague 9 | ARK"
+    },
+    "spoluprace": {
+      "title": "Services",
+      "seoTitle": "Consultation, personal & group training, prices | ARK Prague",
+      "description": "Initial consultation, personal training and small-group classes (up to 6) in Prague 9 – Hloubětín. How it works, what it costs, and FAQ."
+    },
+    "o-nas": {
+      "title": "About",
+      "seoTitle": "Physiotherapists and trainers in Prague 9 | ARK",
+      "description": "ARK's physiotherapists and personal trainers, our approach and our space in Prague 9 – Hloubětín: training area, consultation room, free parking."
+    },
+    "kontakt": {
+      "title": "Contact",
+      "seoTitle": "Contact & directions – Nademlejnská 651/7, Prague 9 | ARK",
+      "description": "ARK – Síla & Fyzio, Nademlejnská 651/7, Prague 9 – Hloubětín. Tram/bus stop Starý Hloubětín, free on-site parking, phone +420 778 532 174."
+    },
+    "rezervace": {
+      "title": "Booking",
+      "description": "Book an initial consultation or a training session at ARK in Prague 9 – Hloubětín online, or call +420 778 532 174.",
+      "seoTitle": "Book a consultation or training online | ARK Prague 9"
+    },
+    "vop": {
+      "title": "Terms & Conditions",
+      "description": "Terms & Conditions of ARK – Síla & Fyzio",
+      "seoTitle": "Terms & conditions | ARK – Síla & Fyzio"
+    }
+  },
+  "footer": { "nav": "Navigation", "clients": "For clients", "director": "Managing director" },
+  "nav": {
+    "homeLabel": "ARK – home",
+    "home": "Home",
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu",
+    "heroNav": "What we do",
+    "skip": "Skip to content"
+  },
+  "lang": {
+    "label": "Language",
+    "switchTo": "Switch to English",
+    "cs": "CZ",
+    "en": "EN",
+    "suggest": "This site is also in English.",
+    "suggestYes": "Switch",
+    "suggestNo": "Close"
+  },
+  "hero": {
+    "pricing": "Pricing",
+    "bookOnline": "Book online",
+    "book": "Booking"
+  },
+  "team": {
+    "focus": "Focus",
+    "readMore": "Read the full story",
+    "readLess": "Show less"
+  },
+  "reviews": {
+    "sampleName": "Sample",
+    "sampleTopic": "Topic",
+    "sampleText": "A real client review will appear here. Placeholder text for the layout preview only; it never shows on the live site.",
+    "countOne": "review on Google",
+    "countFew": "reviews on Google",
+    "countMany": "reviews on Google",
+    "outOf5": "out of 5 stars",
+    "prev": "Previous review",
+    "next": "Next review",
+    "readMore": "Read the full review",
+    "readLess": "Show less",
+    "translated": "Translated from Czech"
+  },
+  "contact": {
+    "hours": "Opening hours",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "instagram": {
+    "sample": "Instagram post"
+  },
+  "gallery": {
+    "showAll": "Show all {n} photos",
+    "zoom": "Enlarge",
+    "more": "more photos",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "dialog": "Photo gallery of the space"
+  },
+  "terms": {
+    "note": "This is a courtesy translation. The Czech version of these terms is the legally binding one."
+  },
+  "call": {
+    "prompt": "Prefer to call?",
+    "short": "or call"
+  },
+  "values": {
+    "tabs": "ARK values"
+  }
+}

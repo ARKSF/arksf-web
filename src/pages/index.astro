@@ -2,32 +2,54 @@
 import Base from '../layouts/Base.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import Hero from '../components/home/Hero.astro';
+import HomeHero from '../components/home/HomeHero.astro';
 import Services from '../components/home/Services.astro';
-import About from '../components/home/About.astro';
+import ServicePaths from '../components/home/ServicePaths.astro';
+import WhyArk from '../components/home/WhyArk.astro';
+import Reviews from '../components/home/Reviews.astro';
 import Team from '../components/home/Team.astro';
-import Approach from '../components/home/Approach.astro';
-import Quote from '../components/home/Quote.astro';
-import Pricing from '../components/home/Pricing.astro';
-import Process from '../components/home/Process.astro';
+import InstagramFeed from '../components/home/InstagramFeed.astro';
 import Marquee from '../components/home/Marquee.astro';
-import Contact from '../components/home/Contact.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { content } from '../lib/content';
+const { ui } = content(Astro.currentLocale);
 ---
-<Base
-    description="Fyzioterapeuti, kteří vám vrátí vaši sílu zpět. Evidence-based fyzioterapie a osobní tréninky v Praze."
-    path="/"
+<Base seoTitle={ui.meta['index'].seoTitle}
+    description={ui.meta['index'].description}
     layout="home"
 >
-    <Navbar variant="full" />
-    <Hero />
-    <Services />
-    <About />
-    <Team />
-    <Approach />
-    <Quote />
-    <Pricing />
-    <Process />
-    <Marquee />
-    <Contact />
+    <Navbar />
+    <main id="main" tabindex="-1">
+        <!-- The hero stays in place while "Jak vám můžeme pomoci" slides up over it.
+             The wrapper ends after that section, so the hero never shows behind later ones. -->
+        <div class="hero-pair">
+            <div class="hero-stick" data-hero-stick><HomeHero /></div>
+            <Services />
+        </div>
+        <ServicePaths />
+        <WhyArk />
+        <Reviews />
+        <Team preview />
+        <InstagramFeed />
+        <Marquee />
+        <CtaBand />
+    </main>
     <Footer />
 </Base>
+
+<script>
+    // Pin the hero so the next section slides over it. A hero taller than the screen is pinned
+    // by its bottom edge (negative top), so all of it is seen before it gets covered.
+    const stick = document.querySelector('[data-hero-stick]');
+    if (stick) {
+        const fit = () => { stick.style.top = Math.min(0, window.innerHeight - stick.offsetHeight) + 'px'; };
+        fit();
+        window.addEventListener('resize', fit);
+        new ResizeObserver(fit).observe(stick);
+    }
+</script>
+
+<style>
+    .hero-pair { position: relative; }
+    .hero-stick { position: sticky; top: 0; z-index: var(--z-base); }
+</style>

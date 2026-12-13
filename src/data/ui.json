@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "index": {
+      "description": "Bolí vás záda nebo koleno, nebo se vracíte po zranění? Fyzioterapeuti a trenéři ARK vás v Praze 9 – Hloubětíně bezpečně provedou silovým tréninkem.",
+      "seoTitle": "Fyzioterapeuti a silový trénink Praha 9 – Hloubětín | ARK"
+    },
+    "spoluprace": {
+      "title": "Spolupráce",
+      "seoTitle": "Konzultace 1:1, tréninky a ceník | ARK Praha 9 – Hloubětín",
+      "description": "Úvodní konzultace, individuální tréninky a skupinové lekce do 6 osob v Praze 9 – Hloubětíně. Jak spolupráce probíhá, kolik stojí a časté dotazy."
+    },
+    "o-nas": {
+      "title": "O nás",
+      "seoTitle": "Tým fyzioterapeutů a trenérů v Hloubětíně | ARK Praha 9",
+      "description": "Fyzioterapeuti a osobní trenéři ARK, náš přístup a prostor v Praze 9 – Hloubětíně: tréninková zóna, místnost na konzultace, parkování zdarma."
+    },
+    "kontakt": {
+      "title": "Kontakt",
+      "seoTitle": "Kontakt a cesta – Nademlejnská 651/7, Praha 9 | ARK",
+      "description": "ARK – Síla & Fyzio, Nademlejnská 651/7, Praha 9 – Hloubětín. Zastávka Starý Hloubětín, parkování v areálu zdarma, telefon +420 778 532 174."
+    },
+    "rezervace": {
+      "title": "Rezervace",
+      "description": "Rezervujte si úvodní konzultaci nebo trénink v ARK v Praze 9 – Hloubětíně online, nebo zavolejte +420 778 532 174.",
+      "seoTitle": "Rezervace konzultace a tréninku online | ARK Praha 9"
+    },
+    "vop": {
+      "title": "Obchodní podmínky",
+      "description": "Obchodní podmínky ARK – Síla & Fyzio",
+      "seoTitle": "Obchodní podmínky | ARK – Síla & Fyzio"
+    }
+  },
+  "footer": { "nav": "Navigace", "clients": "Pro klienty", "director": "jednatel" },
+  "nav": {
+    "homeLabel": "ARK – úvod",
+    "home": "Úvod",
+    "closeMenu": "Zavřít menu",
+    "openMenu": "Otevřít menu",
+    "heroNav": "Co u nás děláme",
+    "skip": "Přeskočit na obsah"
+  },
+  "lang": {
+    "label": "Jazyk",
+    "switchTo": "Přepnout do češtiny",
+    "cs": "CZ",
+    "en": "EN",
+    "suggest": "Tento web je i v češtině.",
+    "suggestYes": "Přepnout",
+    "suggestNo": "Zavřít"
+  },
+  "hero": {
+    "pricing": "Ceník",
+    "bookOnline": "Rezervace online",
+    "book": "Rezervace"
+  },
+  "team": {
+    "focus": "Zaměření",
+    "readMore": "Číst celý příběh",
+    "readLess": "Sbalit"
+  },
+  "reviews": {
+    "sampleName": "Ukázka",
+    "sampleTopic": "Téma",
+    "sampleText": "Tady bude skutečná recenze klienta. Zástupný text jen pro náhled rozložení, na živém webu se neukáže.",
+    "countOne": "recenze na Googlu",
+    "countFew": "recenze na Googlu",
+    "countMany": "recenzí na Googlu",
+    "outOf5": "z 5 hvězd",
+    "prev": "Předchozí recenze",
+    "next": "Další recenze",
+    "readMore": "Číst celou recenzi",
+    "readLess": "Skrýt",
+    "translated": ""
+  },
+  "contact": {
+    "hours": "Otevírací doba",
+    "address": "Adresa",
+    "phone": "Telefon",
+    "email": "Email"
+  },
+  "instagram": {
+    "sample": "Příspěvek z Instagramu"
+  },
+  "gallery": {
+    "showAll": "Zobrazit všech {n} fotek",
+    "zoom": "Zvětšit",
+    "more": "dalších fotek",
+    "close": "Zavřít",
+    "prev": "Předchozí fotka",
+    "next": "Další fotka",
+    "dialog": "Fotogalerie prostoru"
+  },
+  "terms": {
+    "note": ""
+  },
+  "call": {
+    "prompt": "Raději zavoláte?",
+    "short": "nebo zavolejte"
+  },
+  "values": {
+    "tabs": "Hodnoty ARK"
+  }
+}

@@ -1,7 +1,8 @@
 ---
 // Endless strip of keywords. The list is rendered twice so the loop has no seam.
 import Icon from '../Icon.astro';
-import { home } from '../../lib/content';
+import { content } from '../../lib/content';
+const { home } = content(Astro.currentLocale);
 ---
 <section class="marquee-section">
     <div class="marquee-track">

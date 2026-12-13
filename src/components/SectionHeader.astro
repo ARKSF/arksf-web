@@ -24,4 +24,8 @@ const { label, title, subtitle } = Astro.props;
         margin: 0 auto;
         font-size: var(--text-lg);
     }
+    @media (max-width: 768px) {
+        .section-header { margin-bottom: var(--space-32); }
+        .section-header .section-subtitle { font-size: var(--text-base); }
+    }
 </style>
